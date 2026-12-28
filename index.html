@@ -1260,6 +1260,333 @@
         animation: none !important;
       }
     }
+
+    /* Top-Level Mode Switcher (Coding | Objective) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+      color: var(--accent-ink);
+      box-shadow: 0 3px 10px rgba(116, 0, 1, 0.22);
+    }
+
+    [data-theme="dark"] .mode-tab.active {
+      box-shadow: 0 3px 12px rgba(201, 151, 44, 0.28);
+    }
+
+    /* Objective Category Picker (JAVA | OOP | DSA) */
+    .cat-intro {
+      text-align: center;
+      margin: 4px 0 14px;
+    }
+
+    .cat-intro h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 20px;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .cat-intro p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .cat-card {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      box-shadow: var(--shadow), inset 0 0 0 1px var(--border-gold);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .cat-card:active {
+      transform: scale(0.98);
+      border-color: var(--gold);
+    }
+
+    .cat-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-gold);
+    }
+
+    .cat-icon.java { background: var(--var-bg); }
+    .cat-icon.oop { background: var(--logic-bg); }
+    .cat-icon.dsa { background: var(--ok-bg); }
+
+    .cat-name {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .cat-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cat-count {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .cat-count {
+      color: var(--gold-bright);
+    }
+
+    .cat-prog {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .cat-mini-bar {
+      width: 58px;
+      height: 5px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+      margin-left: auto;
+    }
+
+    .cat-mini-bar span {
+      display: block;
+      height: 100%;
+      background: var(--ok);
+    }
+
+    /* Objective Question Code & MCQ Options */
+    .obj-qtext {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .obj-code {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-left: 3.5px solid var(--logic-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 0 0 13px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--code-ink);
+      white-space: pre;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mcq-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mcq-opt:active {
+      transform: scale(0.985);
+    }
+
+    .mcq-letter {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .mcq-opt.picked-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok-ink);
+    }
+
+    .mcq-opt.picked-ok .mcq-letter {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .mcq-opt.picked-bad {
+      background: var(--miss-bg);
+      border-color: var(--miss);
+      color: var(--miss-ink);
+    }
+
+    .mcq-opt.picked-bad .mcq-letter {
+      background: var(--miss);
+      border-color: var(--miss);
+      color: #fff;
+    }
+
+    .obj-ans-box {
+      background: var(--ok-bg);
+      border: 1.5px solid color-mix(in srgb, var(--ok) 45%, transparent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .obj-ans-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ok-ink);
+      margin-bottom: 4px;
+    }
+
+    .obj-ans-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ok-ink);
+      line-height: 1.38;
+    }
+
+    .obj-explain {
+      background: var(--var-bg);
+      border-left: 4px solid var(--var-border);
+      color: var(--var-ink);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .obj-cat-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .obj-cat-badge.java { background: var(--var-bg); color: var(--var-ink); }
+    .obj-cat-badge.oop { background: var(--logic-bg); color: var(--logic-ink); }
+    .obj-cat-badge.dsa { background: var(--ok-bg); color: var(--ok-ink); }
+
+    .chip.back-chip {
+      background: var(--gold-soft);
+      color: var(--var-ink);
+      border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+    }
+    [data-theme="dark"] .chip.back-chip {
+      color: var(--gold-bright);
+    }
+
   </style>
 </head>
 <body>
@@ -1305,6 +1632,11 @@
         </button>
       </div>
     </header>
+
+    <div class="mode-tabs" role="tablist" aria-label="Study mode">
+      <button class="mode-tab active" id="tabCoding" role="tab" aria-selected="true">⚡ Coding (8)</button>
+      <button class="mode-tab" id="tabObjective" role="tab" aria-selected="false">📜 Objective (51)</button>
+    </div>
 
     <section class="progress-wrap">
       <div class="progress-stats">
@@ -1870,6 +2202,908 @@ b = next;</code>
     ];
 
     // =========================================================================
+    // OBJECTIVE FLASHCARDS (Q1..Q47 + Page 34+ Q1, Q3, Q8, Q10 = 51 cards)
+    // Categories: JAVA (16), OOP (8), DSA (27)
+    // =========================================================================
+    const OBJECTIVE_CARDS = [
+  {
+    "id": "obj-q1",
+    "num": "Q1",
+    "cat": "JAVA",
+    "q": "Which of the following JVM components converts the instructions in bytecode to machine code?",
+    "options": [
+      "Class loader",
+      "Byte code verifier",
+      "Interpreter",
+      "Javac"
+    ],
+    "answer": "Interpreter",
+    "correctIndices": [
+      2
+    ],
+    "explain": "The Interpreter (inside JVM) converts bytecode instructions into machine code line by line at runtime. Class loader loads .class files, Bytecode verifier checks security, and Javac compiles .java into .class bytecode."
+  },
+  {
+    "id": "obj-q2",
+    "num": "Q2",
+    "cat": "JAVA",
+    "q": "Which of the following tools is required to compile Java programs?",
+    "options": [
+      "JDK",
+      "JVM",
+      "JRE",
+      "Interpreter"
+    ],
+    "answer": "JDK (Java Development Kit)",
+    "correctIndices": [
+      0
+    ],
+    "explain": "JDK includes the compiler (javac) needed to turn .java source code into .class bytecode. JRE = JVM + libraries (only runs programs, cannot compile)."
+  },
+  {
+    "id": "obj-q3",
+    "num": "Q3",
+    "cat": "OOP",
+    "q": "How many objects and references are created in the code below?",
+    "code": "class Example {\n  public static void main(String args[]) {\n    Employee emp = new Employee();\n    Employee empOne = new Employee();\n    Employee empTwo = emp;\n    Employee empThree = emp;\n    emp = empOne;\n    Employee empFour = new Employee();\n  }\n}",
+    "options": [
+      "Objects: 3, References: 5",
+      "Objects: 5, References: 3",
+      "Objects: 2, References: 5",
+      "Objects: 3, References: 6"
+    ],
+    "answer": "Objects: 3, References: 5",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Count 'new Employee()' -> 3 objects. Count declared Employee variables -> emp, empOne, empTwo, empThree, empFour = 5 references. (emp = empOne just repoints an existing reference.)"
+  },
+  {
+    "id": "obj-q4",
+    "num": "Q4",
+    "cat": "OOP",
+    "q": "How many Book objects and references are created below?",
+    "code": "Book science = new Book(70, \"Origin of the Species\");\nBook maths = null;\nBook physics = science;\nBook social = science;\nBook english = new Book(50, \"Wren&Martin\");",
+    "options": [
+      "Objects: 2, References: 5",
+      "Objects: 2, References: 4",
+      "Objects: 3, References: 5",
+      "Objects: 5, References: 2"
+    ],
+    "answer": "Objects: 2, References: 5",
+    "correctIndices": [
+      0
+    ],
+    "explain": "2 'new Book(...)' calls -> 2 objects. 5 Book reference variables (science, maths, physics, social, english) — even 'maths = null' still counts as a declared reference!"
+  },
+  {
+    "id": "obj-q5",
+    "num": "Q5",
+    "cat": "OOP",
+    "q": "Which of the following statements is FALSE?",
+    "options": [
+      "final instance variables can be initialized in the constructor of the class",
+      "There is no need to import classes present in the same package",
+      "A parent reference cannot hold a child object",
+      "ClassA in package1 can call method1 of public ClassB in package2 only if ClassA imports ClassB"
+    ],
+    "answer": "A parent reference cannot hold a child object",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Option 3 is FALSE because a parent reference CAN hold a child object (e.g., Parent p = new Child();) — that is runtime polymorphism!"
+  },
+  {
+    "id": "obj-q6",
+    "num": "Q6",
+    "cat": "JAVA",
+    "q": "What is the correct order of evaluation for the expression below?",
+    "code": "float expAnswer = num1 * num2 + num3 % (num2 - num1) - num2;\n\ni.   num2 - num1\nii.  num3 % (num2 - num1)\niii. num1 * num2\nvi.  num1 * num2 + num3 % (num2 - num1)\nvii. num1 * num2 + num3 % (num2 - num1) - num2",
+    "options": [
+      "i, ii, iii, vi, vii",
+      "i, iii, ii, vi, vii",
+      "iii, i, ii, vii, vi",
+      "i, ii, vi, iii, vii"
+    ],
+    "answer": "i, ii, iii, vi, vii",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Parentheses () first (i), then % and * (ii, iii), then + and - from left to right (vi, vii)."
+  },
+  {
+    "id": "obj-q7",
+    "num": "Q7",
+    "cat": "DSA",
+    "q": "Which of the following statement(s) is/are INCORRECT?\na. Stacks follow LIFO\nb. Queues can be constructed using arrays or linked lists\nc. Queue follows LIFO\nd. Stacks can be constructed using arrays or linked lists",
+    "options": [
+      "Only a",
+      "Only b and c",
+      "Only b, c and d",
+      "Only c"
+    ],
+    "answer": "Only c",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Queues follow FIFO (First-In, First-Out), NOT LIFO. Stacks follow LIFO (Last-In, First-Out)."
+  },
+  {
+    "id": "obj-q8",
+    "num": "Q8",
+    "cat": "OOP",
+    "q": "What is the use of the final keyword in Java?",
+    "options": [
+      "When a class is made final, a subclass of it cannot be created",
+      "When a method is final, it cannot be overridden",
+      "When a variable is final, it can be assigned a value only once",
+      "All the given options"
+    ],
+    "answer": "All the given options",
+    "correctIndices": [
+      3
+    ],
+    "explain": "final class -> can't extend; final method -> can't override; final variable -> constant (assigned once)."
+  },
+  {
+    "id": "obj-q9",
+    "num": "Q9",
+    "cat": "JAVA",
+    "q": "byte num = 200; causes a compilation error. Which THREE options fix it?",
+    "options": [
+      "Change the datatype from byte to int",
+      "Change the value from 200 to any positive value less than 128",
+      "Type cast the value 200 to byte",
+      "Replace 200 with 200.0"
+    ],
+    "answer": "Options 1, 2, and 3",
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explain": "A byte only holds -128 to 127. Changing to int, using a value < 128, or casting (byte)200 fixes it. 200.0 is a double (still fails!)."
+  },
+  {
+    "id": "obj-q10",
+    "num": "Q10",
+    "cat": "DSA",
+    "q": "What will be printed by the code below?",
+    "code": "Set<Integer> set = new TreeSet<>();\nset.add(5);\nset.add(2);\nset.add(8);\nset.add(1);\nset.add(5);\nSystem.out.println(set);",
+    "options": [
+      "[5, 2, 8, 1]",
+      "[1, 2, 5, 8]",
+      "[1, 2, 5, 5, 8]",
+      "[8, 5, 2, 1]"
+    ],
+    "answer": "[1, 2, 5, 8]",
+    "correctIndices": [
+      1
+    ],
+    "explain": "TreeSet stores UNIQUE elements in ascending SORTED order. The duplicate 5 is ignored."
+  },
+  {
+    "id": "obj-q11",
+    "num": "Q11",
+    "cat": "DSA",
+    "q": "Queue inQueue (front -> rear): 23, 45, 6, 17, 15 (capacity 7). What is its state after these operations?",
+    "code": "inQueue.enqueue(43);\ninQueue.dequeue();\ninQueue.enqueue(12);\ninQueue.dequeue();",
+    "options": [
+      "23, 45, 6, 17, 15",
+      "6, 17, 15, 43, 12",
+      "12, 43, 23, 45, 6",
+      "23, 45, 6, 43, 12"
+    ],
+    "answer": "6, 17, 15, 43, 12",
+    "correctIndices": [
+      1
+    ],
+    "explain": "FIFO! enq(43) -> 23,45,6,17,15,43; deq() drops 23; enq(12) -> 45,6,17,15,43,12; deq() drops 45 -> 6, 17, 15, 43, 12."
+  },
+  {
+    "id": "obj-q12",
+    "num": "Q12",
+    "cat": "JAVA",
+    "q": "Identify the number of object(s) of wrapper type.",
+    "code": "int val1 = 25;\nFloat val2 = new Float(12.50);\nboolean value3 = true;\nBoolean value4 = false;",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "2",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Float (val2) and Boolean (value4) are wrapper class objects (capitalized). int and boolean are primitive types."
+  },
+  {
+    "id": "obj-q13",
+    "num": "Q13",
+    "cat": "OOP",
+    "q": "Why does AdditionQuiz cause a compilation error?",
+    "code": "class AdditionQuiz {\n  public void add(int num1, int num2) { ... }\n  public void add(int num2, int num1) { ... }\n  public void add(float num1, float num2) { ... }\n  public void add(double num1, float num2) { ... }\n}",
+    "options": [
+      "Two add methods have the same number, order, and datatypes of parameters",
+      "All add methods have the same parameter names and count",
+      "Addition of float with double is not possible without typecasting",
+      "All the given options"
+    ],
+    "answer": "Option 1 (duplicate parameter types/order)",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Method overloading checks parameter COUNT, TYPES, and ORDER — NOT parameter names! add(int, int) appears twice."
+  },
+  {
+    "id": "obj-q14",
+    "num": "Q14",
+    "cat": "DSA",
+    "q": "Binary Search on sorted array {1, 2, 3, 4, 5, 6, 7, 8} (low=0, high=7). How many iterations to find 6?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": "2",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Iter 1: mid=(0+7)/2=3 -> arr[3]=4 < 6 -> low=4. Iter 2: mid=(4+7)/2=5 -> arr[5]=6 == 6 (FOUND!). Total = 2."
+  },
+  {
+    "id": "obj-q15",
+    "num": "Q15",
+    "cat": "DSA",
+    "q": "Binary Search on {1, 3, 7, 9, 14, 19, 45}. How many comparisons to find 14 (index 4)?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": "3",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Iter 1: mid=3 -> 9 < 14 (low=4, high=6). Iter 2: mid=5 -> 19 > 14 (low=4, high=4). Iter 3: mid=4 -> 14 == 14. Total = 3."
+  },
+  {
+    "id": "obj-q16",
+    "num": "Q16",
+    "cat": "DSA",
+    "q": "Binary Search on {116, 124, 135, 150, 167, 184, 212, 250, 280, 290} (low=0, high=9). Which elements are compared to find 116?",
+    "options": [
+      "167, 124, 116",
+      "184, 135, 116",
+      "167, 135, 124, 116",
+      "150, 124, 116"
+    ],
+    "answer": "167, 124, 116",
+    "correctIndices": [
+      0
+    ],
+    "explain": "mid=(0+9)/2=4 -> 167 (>116, high=3); mid=(0+3)/2=1 -> 124 (>116, high=0); mid=0 -> 116 (FOUND!)."
+  },
+  {
+    "id": "obj-q17",
+    "num": "Q17",
+    "cat": "JAVA",
+    "q": "Identify the PMD rules violated in the code below.",
+    "code": "import JAVA.UTIL.*;\nclass Demo {\n  public static void main(String args[]) {\n    new Demo().display();\n  }\n  void display() {\n    String inStr1 = \"Welcome\";\n    System.out.print(\"welcome\");\n  }\n}",
+    "options": [
+      "Unused import & print statement",
+      "Unused variable & package naming convention",
+      "Unused variable & method naming conventions",
+      "Unused import & Class naming convention"
+    ],
+    "answer": "b. Unused variable & package naming convention",
+    "correctIndices": [
+      1
+    ],
+    "explain": "'inStr1' is declared but never used, and 'JAVA.UTIL' violates lowercase package naming convention."
+  },
+  {
+    "id": "obj-q18",
+    "num": "Q18",
+    "cat": "JAVA",
+    "q": "Which programming flaws can be identified by the PMD tool in class Customer?",
+    "code": "class Customer {\n  private int custId;\n  private String custName;\n  public Customer(int custId) { this.custId = custId; }\n  public void ValidateCustomerId() {\n    if (this.custId > 9999) System.out.println(\"Invalid customer id\");\n    else System.out.println(\"Valid customer id\");\n  }\n}",
+    "options": [
+      "Unused variable 'custName'",
+      "Invalid method naming convention (ValidateCustomerId)",
+      "Use of System.out.println()",
+      "All the given options"
+    ],
+    "answer": "All the given options",
+    "correctIndices": [
+      3
+    ],
+    "explain": "PMD flags unused fields (custName), methods starting with uppercase (should be validateCustomerId), and System.out.println()."
+  },
+  {
+    "id": "obj-q19",
+    "num": "Q19",
+    "cat": "JAVA",
+    "q": "What is the term for converting a wrapper class object back to a primitive?",
+    "code": "Integer price = new Integer(34);\nint finalPrice = price;",
+    "options": [
+      "Autoboxing",
+      "Unboxing",
+      "Type casting"
+    ],
+    "answer": "Unboxing",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Wrapper -> primitive is Unboxing (e.g., Integer -> int). Primitive -> wrapper is Autoboxing (e.g., int -> Integer)."
+  },
+  {
+    "id": "obj-q20",
+    "num": "Q20",
+    "cat": "JAVA",
+    "q": "Which expression at Line1 prints true?",
+    "code": "Long value1 = new Long(\"42\");\nLong value2 = new Long(42);\nShort value3 = new Short(\"42\");\nSystem.out.println(_________); // Line1",
+    "options": [
+      "value1.equals(value2)",
+      "value1 == value2",
+      "value1.equals(value3)",
+      "value1 == value3"
+    ],
+    "answer": "value1.equals(value2)",
+    "correctIndices": [
+      0
+    ],
+    "explain": "value1.equals(value2) compares value AND type (both Long 42) -> true. '==' compares memory addresses -> false. Long.equals(Short) -> false (different types!)."
+  },
+  {
+    "id": "obj-q21",
+    "num": "Q21",
+    "cat": "DSA",
+    "q": "You have two $20, three $15, and thirty $1 notes. To make $30 using the GREEDY technique, what does it pick?",
+    "options": [
+      "Two $15",
+      "One $20 and Ten $1",
+      "Thirty $1",
+      "One $15 and Fifteen $1"
+    ],
+    "answer": "One $20 and Ten $1",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Greedy always grabs the largest note that fits first: $20 (leaving $10), then skips $15 (too big), then ten $1 notes! (Even though two $15 is actually fewer notes!)"
+  },
+  {
+    "id": "obj-q22",
+    "num": "Q22",
+    "cat": "DSA",
+    "q": "Finding one lighter counterfeit coin by splitting the bag in half and keeping only the lighter half each time uses which technique?",
+    "options": [
+      "Greedy Technique",
+      "Dynamic Programming",
+      "Divide and Conquer",
+      "Brute Force Technique"
+    ],
+    "answer": "Divide and Conquer",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Splitting a problem into smaller halves and repeating on the relevant half is classic Divide and Conquer."
+  },
+  {
+    "id": "obj-q23",
+    "num": "Q23",
+    "cat": "DSA",
+    "q": "Mr. Peter breaks a 1000-person party into food, decorations, and games and assigns each section to a person. Which design technique is this?",
+    "options": [
+      "Greedy Technique",
+      "Dynamic Programming",
+      "Divide and Conquer",
+      "Brute Force Technique"
+    ],
+    "answer": "Divide and Conquer",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Breaking a big task into independent, manageable sub-problems is Divide and Conquer."
+  },
+  {
+    "id": "obj-q24",
+    "num": "Q24",
+    "cat": "DSA",
+    "q": "A maze game gives the first door; opening each door reveals the location of the next door until the last door. Which data structure models this?",
+    "options": [
+      "Array",
+      "LinkedList",
+      "Stack",
+      "HashSet"
+    ],
+    "answer": "LinkedList",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Each node stores its data plus a pointer/hint to the NEXT node — exact definition of a LinkedList!"
+  },
+  {
+    "id": "obj-q25",
+    "num": "Q25",
+    "cat": "DSA",
+    "q": "In a knapsack problem, repeatedly selecting the item with the maximum profit that still fits uses which technique?",
+    "options": [
+      "Greedy Technique",
+      "Divide and Conquer",
+      "Dynamic Programming",
+      "Brute Force"
+    ],
+    "answer": "Greedy Technique",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Picking the locally best choice (max profit that fits right now) at each step is the Greedy approach."
+  },
+  {
+    "id": "obj-q26",
+    "num": "Q26",
+    "cat": "DSA",
+    "q": "A university tracks enrolled students and must NOT store duplicate student records. Best data structure?",
+    "options": [
+      "LinkedList",
+      "HashSet",
+      "ArrayDeque",
+      "ArrayList"
+    ],
+    "answer": "HashSet",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Whenever a question says 'NO duplicates / unique elements', think HashSet!"
+  },
+  {
+    "id": "obj-q27",
+    "num": "Q27",
+    "cat": "DSA",
+    "q": "A hospital maps each unique patient ID to only their latest blood report. Best data structure?",
+    "options": [
+      "HashMap",
+      "HashSet",
+      "LinkedList",
+      "ArrayDeque"
+    ],
+    "answer": "HashMap",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Key -> Value mapping (unique patient ID -> latest report, overwriting older value on same key) = HashMap!"
+  },
+  {
+    "id": "obj-q28",
+    "num": "Q28",
+    "cat": "DSA",
+    "q": "An airline stores flight details and performs a HUGE number of retrieval (lookup by index) operations. Best data structure?",
+    "options": [
+      "ArrayList",
+      "LinkedList",
+      "ArrayDeque",
+      "Set"
+    ],
+    "answer": "ArrayList",
+    "correctIndices": [
+      0
+    ],
+    "explain": "ArrayList gives O(1) random access via index get(i), making it ideal for heavy retrieval workloads."
+  },
+  {
+    "id": "obj-q29",
+    "num": "Q29",
+    "cat": "OOP",
+    "q": "Identify the INCORRECT statement about Java's Object class:\na. All classes inherit Object\nb. Wrapper classes override equals()\nc. hashCode() must return a float value\nd. Two unequal objects can have the same hash code",
+    "options": [
+      "Only c",
+      "Only d",
+      "a and c",
+      "Only c and d"
+    ],
+    "answer": "Only c",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Object.hashCode() returns an int (NOT a float). And yes, two unequal objects CAN share a hash code (collision)."
+  },
+  {
+    "id": "obj-q30",
+    "num": "Q30",
+    "cat": "JAVA",
+    "q": "Which TWO activities are carried out during the coding phase of software development?",
+    "options": [
+      "Compilation of source code",
+      "Documenting user manual",
+      "Arriving at SRS",
+      "Finding user needs",
+      "Self-testing of implemented code"
+    ],
+    "answer": "Compilation of source code & Self-testing of implemented code",
+    "correctIndices": [
+      0,
+      4
+    ],
+    "explain": "Finding needs & SRS are Requirements phase; user manual is Documentation/Deployment. Coding phase = compiling & self-testing."
+  },
+  {
+    "id": "obj-q31",
+    "num": "Q31",
+    "cat": "JAVA",
+    "q": "In file 'Demo.java' containing class Book and class Demo (with main), how many .class files are created and which class runs?",
+    "code": "class Book { // Class definition }\nclass Demo {\n  public static void main(String[] args) { // Logic }\n}",
+    "options": [
+      "2, Demo",
+      "2, Book",
+      "1, Demo"
+    ],
+    "answer": "2, Demo",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Compiler generates one .class file per class (Book.class + Demo.class = 2). You run Demo because it has main()."
+  },
+  {
+    "id": "obj-q32",
+    "num": "Q32",
+    "cat": "DSA",
+    "q": "What is the WORST-CASE time complexity of this algorithm?",
+    "code": "if (num > 100)\n  for (counter1 = 0; counter1 < n; counter1 = counter1 + 1)\n    print(\"Inside if\");\nelse\n  for (counter2 = 1; counter2 < n; counter2 = counter2 * 2)\n    print(\"Inside else\");",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "correctIndices": [
+      1
+    ],
+    "explain": "The if-branch is O(n) and the else-branch is O(log n). Worst-case takes the slower/larger branch -> O(n)."
+  },
+  {
+    "id": "obj-q33",
+    "num": "Q33",
+    "cat": "DSA",
+    "q": "What is the time complexity of the nested loop below?",
+    "code": "for (int counter1 = 0; counter1 < num; counter1++) {\n  for (int counter2 = 0; counter2 < num; counter2++) {\n    System.out.println(\"success\");\n  }\n}",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n²)",
+      "O(n log n)"
+    ],
+    "answer": "O(n²)",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Outer loop runs n times × inner loop runs n times = n * n = O(n²)."
+  },
+  {
+    "id": "obj-q34",
+    "num": "Q34",
+    "cat": "OOP",
+    "q": "Which call(s) invoke Line 2: public void eatsFood(String food)?",
+    "code": "class Pet {\n  public void eatsFood() { ... }             // Line 1\n  public void eatsFood(String food) { ... }  // Line 2\n}\n// a. cat.eatsFood();\n// b. cat.eatsFood(\"Milk\");\n// c. cat.eatsFood(\"Curd\");",
+    "options": [
+      "Only a",
+      "Only b and c",
+      "Only c",
+      "All a, b and c"
+    ],
+    "answer": "Only b and c",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Method overloading matches arguments! Passing a String calls eatsFood(String food); passing nothing calls Line 1."
+  },
+  {
+    "id": "obj-q35",
+    "num": "Q35",
+    "cat": "JAVA",
+    "q": "String mob = \"1234512345\"; — which regex line(s) compile and print \"valid\" in Java?",
+    "code": "String mob = \"1234512345\";\n// Line1\nif (mob.matches(re)) System.out.println(\"valid\");\nelse System.out.println(\"invalid\");",
+    "options": [
+      "String re = \"\\d{10}\"; (single backslash in code)",
+      "String re = \"[0-9]{10}\";",
+      "String re = \"\\\\d{10}\"; (double backslash in Java literal)",
+      "String re = \"\\D{10}\";"
+    ],
+    "answer": "\"[0-9]{10}\" and \"\\\\d{10}\" (Options 2 & 3)",
+    "correctIndices": [
+      1,
+      2
+    ],
+    "explain": "In Java string literals, backslash must be escaped as \\\\d{10}! [0-9]{10} also matches 10 digits. \\D matches non-digits. (Note: original PDF key wrote 1,2 — in real Java, Option 1 single \\d is a compile error!)"
+  },
+  {
+    "id": "obj-q36",
+    "num": "Q36",
+    "cat": "JAVA",
+    "q": "For matching ONLY lowercase and uppercase letters, which regex suggestion works?",
+    "code": "1. Peter: ^([(?i)a-z]*S)\n2. Smith: ^((?i)[A-Z]*s)",
+    "options": [
+      "Only Peter",
+      "Only Smith",
+      "Both Peter and Smith",
+      "None of the suggestions"
+    ],
+    "answer": "None of the suggestions",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Both have errors (e.g., literal trailing S/s instead of $ end-anchor, and Peter put (?i) inside []). Valid regex would be ^[a-zA-Z]+$."
+  },
+  {
+    "id": "obj-q37",
+    "num": "Q37",
+    "cat": "DSA",
+    "q": "Which asymptotic notation represents the BEST-CASE analysis of an algorithm?",
+    "options": [
+      "Big Theta (Θ)",
+      "Big Omega (Ω)",
+      "Big Oh (O)",
+      "There is no asymptotic notation for best-case"
+    ],
+    "answer": "Big Omega (Ω)",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Big Omega (Ω) = BEST-case (lower bound) | Big Oh (O) = WORST-case (upper bound) | Big Theta (Θ) = TIGHT/AVERAGE bound. (Note: PDF wrongly says Ans=c Big Oh — double check with your trainer!)"
+  },
+  {
+    "id": "obj-q38",
+    "num": "Q38",
+    "cat": "DSA",
+    "q": "What is the time complexity of the code below?",
+    "code": "int number1 = 0, counter = 10;\nwhile (counter > 0) {\n  number1 += counter;\n  counter /= 2;\n}",
+    "options": [
+      "O(n)",
+      "O(sqrt(n))",
+      "O(n/2)",
+      "O(log n)"
+    ],
+    "answer": "O(log n)",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Whenever the loop variable is divided (or multiplied) by 2 each step, complexity is O(log n)!"
+  },
+  {
+    "id": "obj-q39",
+    "num": "Q39",
+    "cat": "DSA",
+    "q": "What is the best-suited condition for using the linear search algorithm?",
+    "options": [
+      "When the array is sorted",
+      "When the array contains huge number of elements",
+      "When the array contains only Integer elements",
+      "When the array contains only few elements"
+    ],
+    "answer": "When the array contains only few elements",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Linear search checks one by one (O(n)), so it's best for small/unsorted arrays. Large sorted arrays -> Binary Search."
+  },
+  {
+    "id": "obj-q40",
+    "num": "Q40",
+    "cat": "DSA",
+    "q": "Consider arr = {12, 16, 17, 19, 23, 35, 40}. How many iterations does binary search take to find 23?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Iter 1: mid=3 (19 < 23, low=4, high=6). Iter 2: mid=5 (35 > 23, high=4). Iter 3: mid=4 (23 == 23). Total = 3."
+  },
+  {
+    "id": "obj-q41",
+    "num": "Q41",
+    "cat": "DSA",
+    "q": "What is the time complexity of bubble sort?",
+    "options": [
+      "O(n*n)",
+      "O(n*log n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "answer": "O(n*n)",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Bubble sort uses two nested loops comparing adjacent pairs -> O(n²) / O(n*n)."
+  },
+  {
+    "id": "obj-q42",
+    "num": "Q42",
+    "cat": "DSA",
+    "q": "What is the minimum number of stacks needed to implement a queue?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "Not possible"
+    ],
+    "answer": "2",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Use 2 stacks: one for enqueue (input) and one reversed stack for dequeue (output) to achieve FIFO order."
+  },
+  {
+    "id": "obj-q43",
+    "num": "Q43",
+    "cat": "DSA",
+    "q": "Which algorithmic approach tries to achieve a localized optimum solution at each step?",
+    "options": [
+      "Dynamic programming",
+      "Divide and conquer",
+      "Brute force",
+      "Greedy approach"
+    ],
+    "answer": "Greedy approach",
+    "correctIndices": [
+      3
+    ],
+    "explain": "Greedy picks the locally optimal choice right now hoping it leads to a good overall solution."
+  },
+  {
+    "id": "obj-q44",
+    "num": "Q44",
+    "cat": "OOP",
+    "q": "Which Line 1 change(s) make Line 2 call the overridden evaluateQuiz() in MultiplicationQuiz?",
+    "code": "class MultiplicationQuiz extends AdditionQuiz {\n  @Override\n  public String evaluateQuiz(int answer) { ... }\n  public static void main(String[] args) {\n    AdditionQuiz quiz1 = new AdditionQuiz(2, 3); // Line 1\n    System.out.println(quiz1.evaluateQuiz(5));   // Line 2\n  }\n}\n// a. AdditionQuiz quiz1 = new MultiplicationQuiz(2, 3);\n// b. MultiplicationQuiz quiz1 = new MultiplicationQuiz(2, 3);\n// c. MultiplicationQuiz quiz1 = new AdditionQuiz(2, 3);",
+    "options": [
+      "Only b",
+      "Only a and b",
+      "Only b and c",
+      "All a, b and c"
+    ],
+    "answer": "Only a and b",
+    "correctIndices": [
+      1
+    ],
+    "explain": "The ACTUAL object (new ...) decides which overridden method runs! (c) won't compile — a child reference cannot hold a parent object."
+  },
+  {
+    "id": "obj-q45",
+    "num": "Q45",
+    "cat": "JAVA",
+    "q": "What is the output of LoopTester?",
+    "code": "int endNum;\nfor (endNum = 1; endNum <= 10; endNum++) {\n  if (endNum > 5) continue;\n}\nfor (int startNum = 0; startNum < endNum; startNum++) {\n  endNum--;\n  System.out.print(startNum + \" \" + endNum + \" \");\n  if (endNum < 8) break;\n}",
+    "options": [
+      "0 10 1 9 2 8",
+      "0 10 1 9 2 8 3 7",
+      "0 5",
+      "1 11 2 10 3 9 4 8"
+    ],
+    "answer": "0 10 1 9 2 8 3 7",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Loop 1 finishes with endNum = 11 (continue still runs endNum++!). Loop 2 prints (0,10), (1,9), (2,8), (3,7) and then breaks because 7 < 8."
+  },
+  {
+    "id": "obj-q46",
+    "num": "Q46",
+    "cat": "JAVA",
+    "q": "What is the output of this code?",
+    "code": "int counter = 1, sum = 0;\nfor (; counter <= 6; counter++) {\n  sum += counter;\n  if (sum == 10) continue;\n  if (sum > counter * 2) break;\n}\ndo {\n  sum -= counter;\n} while (sum > counter);\nSystem.out.println(\"Sum:\" + sum);",
+    "options": [
+      "Sum:1",
+      "Sum:5",
+      "Sum:6",
+      "Sum:10"
+    ],
+    "answer": "Sum:5",
+    "correctIndices": [
+      1
+    ],
+    "explain": "c=1: sum=1; c=2: sum=3; c=3: sum=6; c=4: sum=10 (continue); c=5: sum=15 (15>10 -> break!). do-while: 15-5=10 (>5), 10-5=5 (5>5 false -> stop!). Output: Sum:5."
+  },
+  {
+    "id": "obj-q47",
+    "num": "Q47",
+    "cat": "JAVA",
+    "q": "What is the output of this nested loop + switch code?",
+    "code": "int num1 = 1, num2 = 1, sum = 0, outputNum = 0;\nfor (; num1 < 10; num1 = num1 + 2) {\n  sum += num1;\n  for (; num2 < 5; num2++) sum -= num2;\n}\nswitch (sum) {\n  case 15: outputNum = 15;       // NO break!\n  case 30: outputNum = 10; break;\n  case 35: outputNum = 20; break;\n  default: outputNum = -1;\n}\nSystem.out.println(outputNum);",
+    "options": [
+      "20",
+      "10",
+      "-1",
+      "15"
+    ],
+    "answer": "10",
+    "correctIndices": [
+      1
+    ],
+    "explain": "sum = (1+3+5+7+9) - (1+2+3+4) = 25 - 10 = 15! Inner loop runs ONLY once because num2 stays 5. case 15 has NO break -> falls through to case 30 -> outputNum = 10!"
+  },
+  {
+    "id": "obj-p34-q1",
+    "num": "P34 · Q1",
+    "cat": "DSA",
+    "q": "What is the output of this ArrayList + TreeSet snippet?",
+    "code": "List<Integer> intList = Arrays.asList(35, 40, 45, 50, 55);\nSet<Integer> inSet = new TreeSet<>();\ninSet.add(30); inSet.add(45); inSet.add(65);\ninSet.add(45); inSet.add(55);\nfor (int val = 0; val < intList.size(); val++) {\n  if (inSet.add(intList.get(val)))\n    System.out.println(intList.get(val) + \",\");\n}\nSystem.out.println(\"\" + inSet);",
+    "options": [
+      "35, 40, 50  and  [30, 35, 40, 45, 50, 55, 65]",
+      "35, 40, 45, 50, 55  and  [30, 35, 40, 45, 50, 55, 65]",
+      "45, 55  and  [30, 45, 55, 65]",
+      "35, 40, 50  and  [30, 45, 65, 55, 35, 40, 50]"
+    ],
+    "answer": "35, 40, 50  and  [30, 35, 40, 45, 50, 55, 65]",
+    "correctIndices": [
+      0
+    ],
+    "explain": "set.add(x) returns TRUE only if x was NOT already present! 45 & 55 were already in inSet, so only 35, 40, 50 print. TreeSet prints sorted."
+  },
+  {
+    "id": "obj-p34-q3",
+    "num": "P34 · Q3",
+    "cat": "DSA",
+    "q": "After these operations on an empty Queue, what are the elements (front -> rear)?",
+    "code": "enqueue(7); enqueue(1); enqueue(5);\ndequeue();\nenqueue(2);\ndequeue();\nenqueue(3); enqueue(1);\ndequeue();\nenqueue(4);",
+    "options": [
+      "2, 3, 1, 4",
+      "5, 2, 3, 4",
+      "1, 2, 3, 4",
+      "4, 1, 3, 2"
+    ],
+    "answer": "2, 3, 1, 4",
+    "correctIndices": [
+      0
+    ],
+    "explain": "FIFO trace: [7,1,5] -> [1,5] -> [1,5,2] -> [5,2] -> [5,2,3,1] -> [2,3,1] -> [2,3,1,4]."
+  },
+  {
+    "id": "obj-p34-q8",
+    "num": "P34 · Q8",
+    "cat": "DSA",
+    "q": "What is the time complexity of the nested loop logic below?",
+    "code": "int num = 10;\nfor (int index = 0; index <= num; index++) {\n  for (int index2 = index; index2 <= num; index2++) {\n    System.out.println(\"index\" + index + \"index2\" + index2);\n  }\n}",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n^2)",
+      "O(n log n)"
+    ],
+    "answer": "O(n^2)",
+    "correctIndices": [
+      2
+    ],
+    "explain": "Triangular nested loop runs n + (n-1) + ... + 1 = n(n+1)/2 times -> O(n²). (Note: PDF has a tiny typo writing index++ instead of index2++ in the inner loop.)"
+  },
+  {
+    "id": "obj-p34-q10",
+    "num": "P34 · Q10",
+    "cat": "DSA",
+    "q": "List: 15, 14, 21, 6, 2. What is the list after 2 PASSES of bubble sort (ascending)?",
+    "options": [
+      "14, 6, 2, 15, 21",
+      "6, 2, 14, 15, 21",
+      "14, 15, 6, 2, 21",
+      "2, 6, 14, 15, 21"
+    ],
+    "answer": "14, 6, 2, 15, 21",
+    "correctIndices": [
+      0
+    ],
+    "explain": "Pass 1 bubbles 21 to end: 14, 15, 6, 2, 21. Pass 2 bubbles 15 to 2nd-last: 14, 6, 2, 15, 21!"
+  }
+];
+
+    // =========================================================================
     // PERSONALIZED HARRY POTTER MOTIVATION FOR SWA
     // =========================================================================
     const OK_CHEERS = [
@@ -1923,6 +3157,8 @@ b = next;</code>
       theme: "light"
     };
 
+    let mode = "coding";      // "coding" | "objective"
+    let objCategory = null;   // null (picker) | "JAVA" | "OOP" | "DSA" | "ALL"
     let activeFilter = "all"; // "all" | "miss" | "ok" | topic name
     let deck = [];            // ordered array of card ids for current session
     let index = 0;
@@ -1931,6 +3167,7 @@ b = next;</code>
     let codeView = "core";    // "core" | "full"
     let traceOpen = true;
     let roundDone = false;
+    let pickedOptions = new Set(); // selected MCQ option indices for current card
 
     const stage = document.getElementById("stage");
     const dockInner = document.getElementById("dockInner");
@@ -1939,6 +3176,16 @@ b = next;</code>
     const cheerCard = document.getElementById("cheerCard");
     const cheerBar = document.getElementById("cheerBar");
     const sparkleLayer = document.getElementById("sparkleLayer");
+    const tabCoding = document.getElementById("tabCoding");
+    const tabObjective = document.getElementById("tabObjective");
+
+    function getPool() {
+      if (mode === "coding") return CARDS;
+      if (objCategory && objCategory !== "ALL") {
+        return OBJECTIVE_CARDS.filter(c => c.cat === objCategory);
+      }
+      return OBJECTIVE_CARDS;
+    }
 
     function loadState() {
       try {
@@ -1974,14 +3221,37 @@ b = next;</code>
     }
 
     function getCardById(id) {
-      return CARDS.find(c => c.id === id);
+      return CARDS.find(c => c.id === id) || OBJECTIVE_CARDS.find(c => c.id === id);
     }
 
     function getFilteredIds(filter) {
-      if (filter === "all") return CARDS.map(c => c.id);
-      if (filter === "miss") return CARDS.filter(c => state.status[c.id] === "miss").map(c => c.id);
-      if (filter === "ok") return CARDS.filter(c => state.status[c.id] === "ok").map(c => c.id);
-      return CARDS.filter(c => c.topic === filter).map(c => c.id);
+      const pool = getPool();
+      if (filter === "all") return pool.map(c => c.id);
+      if (filter === "miss") return pool.filter(c => state.status[c.id] === "miss").map(c => c.id);
+      if (filter === "ok") return pool.filter(c => state.status[c.id] === "ok").map(c => c.id);
+      return pool.filter(c => c.topic === filter).map(c => c.id);
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      tabCoding.classList.toggle("active", mode === "coding");
+      tabCoding.setAttribute("aria-selected", String(mode === "coding"));
+      tabObjective.classList.toggle("active", mode === "objective");
+      tabObjective.setAttribute("aria-selected", String(mode === "objective"));
+      if (mode === "coding") {
+        buildDeck("all", false);
+      } else {
+        objCategory = null; // show JAVA / OOP / DSA picker
+        pickedOptions = new Set();
+        flipped = false;
+        roundDone = false;
+        render();
+      }
+    }
+
+    function openObjectiveCategory(cat, shouldShuffle = false) {
+      objCategory = cat;
+      buildDeck("all", shouldShuffle);
     }
 
     function buildDeck(filter, shouldShuffle = false) {
@@ -1993,6 +3263,7 @@ b = next;</code>
       flipped = false;
       showHint = false;
       roundDone = false;
+      pickedOptions = new Set();
       render();
     }
 
@@ -2069,7 +3340,6 @@ b = next;</code>
           ? `+${gainedPoints} House pts · Total: ${state.points} pts`
           : `Saved to Revise Again · Keep going, Swa!`;
 
-      // Restart progress bar animation cleanly
       cheerBar.style.animation = "none";
       void cheerCard.offsetWidth;
       cheerBar.style.animation = "";
@@ -2084,11 +3354,12 @@ b = next;</code>
     }
 
     function renderProgress(bumpPoints = false) {
-      const total = CARDS.length;
-      const ok = CARDS.filter(c => state.status[c.id] === "ok").length;
-      const miss = CARDS.filter(c => state.status[c.id] === "miss").length;
+      const pool = getPool();
+      const total = pool.length || 1;
+      const ok = pool.filter(c => state.status[c.id] === "ok").length;
+      const miss = pool.filter(c => state.status[c.id] === "miss").length;
 
-      document.getElementById("progressText").textContent = `${ok} / ${total} mastered`;
+      document.getElementById("progressText").textContent = `${ok} / ${pool.length} mastered`;
       document.getElementById("okCount").textContent = `✓ ${ok}`;
       document.getElementById("missCount").textContent = `↻ ${miss}`;
       document.getElementById("progOk").style.width = `${(ok / total) * 100}%`;
@@ -2112,9 +3383,39 @@ b = next;</code>
     }
 
     function renderChips() {
-      const missCount = CARDS.filter(c => state.status[c.id] === "miss").length;
-      const okCount = CARDS.filter(c => state.status[c.id] === "ok").length;
       chipsRow.innerHTML = "";
+      if (mode === "objective" && !objCategory) {
+        chipsRow.classList.add("hidden");
+        return;
+      }
+      chipsRow.classList.remove("hidden");
+
+      const pool = getPool();
+      const missCount = pool.filter(c => state.status[c.id] === "miss").length;
+      const okCount = pool.filter(c => state.status[c.id] === "ok").length;
+
+      if (mode === "objective") {
+        const backChip = el("button", "chip back-chip", "← Categories");
+        backChip.addEventListener("click", () => {
+          objCategory = null;
+          flipped = false;
+          roundDone = false;
+          render();
+        });
+        chipsRow.appendChild(backChip);
+
+        const defs = [
+          { key: "all", label: `${objCategory === "ALL" ? "All" : objCategory} (${pool.length})` },
+          { key: "miss", label: `Revise (${missCount})`, cls: "revise-chip" },
+          { key: "ok", label: `Mastered (${okCount})` }
+        ];
+        defs.forEach(d => {
+          const btn = el("button", `chip ${d.cls || ""} ${activeFilter === d.key ? "active" : ""}`, d.label);
+          btn.addEventListener("click", () => buildDeck(d.key, false));
+          chipsRow.appendChild(btn);
+        });
+        return;
+      }
 
       const defs = [
         { key: "all", label: `All (${CARDS.length})` },
@@ -2130,6 +3431,60 @@ b = next;</code>
       });
     }
 
+    function renderObjectivePicker() {
+      const wrap = el("div", "");
+      const intro = el("div", "cat-intro");
+      intro.appendChild(el("h2", "", "Choose Your Objective Deck"));
+      intro.appendChild(el("p", "", "Q1–Q47 + Page 34+ (Q1, Q3, Q8, Q10) · Tap a subject to start!"));
+      wrap.appendChild(intro);
+
+      const grid = el("div", "cat-grid");
+      const metaList = [
+        { key: "JAVA", icon: "☕", cls: "java", name: "JAVA", desc: "JVM, JDK, operators, loops, switch, regex & PMD" },
+        { key: "OOP", icon: "🧩", cls: "oop", name: "OOP", desc: "Objects, refs, final, overriding, overloading & Object" },
+        { key: "DSA", icon: "🌳", cls: "dsa", name: "DSA", desc: "Stacks, Queues, TreeSet, Binary Search, Big-O & Greedy" }
+      ];
+
+      metaList.forEach(m => {
+        const items = OBJECTIVE_CARDS.filter(c => c.cat === m.key);
+        const mastered = items.filter(c => state.status[c.id] === "ok").length;
+        const pct = items.length ? Math.round((mastered / items.length) * 100) : 0;
+
+        const btn = el("button", "cat-card");
+        const left = el("div", "cat-left");
+        left.appendChild(el("div", `cat-icon ${m.cls}`, m.icon));
+        const info = el("div", "");
+        info.appendChild(el("div", "cat-name", m.name));
+        info.appendChild(el("div", "cat-desc", m.desc));
+        left.appendChild(info);
+
+        const right = el("div", "cat-right");
+        right.appendChild(el("div", "cat-count", `${items.length} cards`));
+        right.appendChild(el("div", "cat-prog", `${mastered} mastered`));
+        const bar = el("div", "cat-mini-bar");
+        const fill = el("span", "");
+        fill.style.width = `${pct}%`;
+        bar.appendChild(fill);
+        right.appendChild(bar);
+
+        btn.append(left, right);
+        btn.addEventListener("click", () => openObjectiveCategory(m.key, false));
+        grid.appendChild(btn);
+      });
+
+      wrap.appendChild(grid);
+
+      const allBtn = el("button", "btn btn-primary", `Mix All Objective (${OBJECTIVE_CARDS.length} cards)`);
+      allBtn.style.width = "100%";
+      allBtn.addEventListener("click", () => openObjectiveCategory("ALL", true));
+      wrap.appendChild(allBtn);
+
+      stage.appendChild(wrap);
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+      navRow.classList.add("hidden");
+    }
+
     function renderEmptyState() {
       const card = el("div", "card summary");
       const emoji = activeFilter === "miss" ? "⚡" : "📜";
@@ -2137,14 +3492,14 @@ b = next;</code>
 
       if (activeFilter === "miss") {
         card.appendChild(el("h2", "", "All Clear, Swa!"));
-        card.appendChild(el("p", "", "Zero spells waiting in Revise Again right now. Pure magic!"));
+        card.appendChild(el("p", "", "Zero cards waiting in Revise Again right now. Pure magic!"));
       } else {
-        card.appendChild(el("h2", "", "No scrolls here yet"));
+        card.appendChild(el("h2", "", "No cards here yet"));
         card.appendChild(el("p", "", "Mark a card as mastered or pick another filter to keep revising, Swa."));
       }
 
       const actions = el("div", "summary-actions");
-      const allBtn = el("button", "btn btn-primary", "Study All Spells");
+      const allBtn = el("button", "btn btn-primary", "Study All Cards");
       allBtn.addEventListener("click", () => buildDeck("all", false));
       actions.appendChild(allBtn);
       card.appendChild(actions);
@@ -2156,8 +3511,9 @@ b = next;</code>
     }
 
     function renderSummary() {
-      const missIds = CARDS.filter(c => state.status[c.id] === "miss").map(c => c.id);
-      const okCount = CARDS.filter(c => state.status[c.id] === "ok").length;
+      const pool = getPool();
+      const missIds = pool.filter(c => state.status[c.id] === "miss").map(c => c.id);
+      const okCount = pool.filter(c => state.status[c.id] === "ok").length;
 
       const card = el("div", "card summary");
       card.appendChild(el("div", "summary-emoji", missIds.length === 0 ? "🏆" : "⚡"));
@@ -2169,7 +3525,7 @@ b = next;</code>
           "p",
           "",
           missIds.length === 0
-            ? "You mastered every single spell in this book, Swa. Walk into that exam like you own Hogwarts!"
+            ? "You mastered every single card in this deck, Swa. Walk into that exam like you own Hogwarts!"
             : `So proud of you, Swa! Give those ${missIds.length} card${missIds.length > 1 ? "s" : ""} one more pass and you'll ace every mark.`
         )
       );
@@ -2201,9 +3557,20 @@ b = next;</code>
         actions.appendChild(retryBtn);
       }
 
-      const shufBtn = el("button", "btn btn-primary", "Shuffle & Retest All");
+      const shufBtn = el("button", "btn btn-primary", "Shuffle & Retest Deck");
       shufBtn.addEventListener("click", () => buildDeck("all", true));
       actions.appendChild(shufBtn);
+
+      if (mode === "objective") {
+        const backCatsBtn = el("button", "chip back-chip", "← Back to JAVA / OOP / DSA");
+        backCatsBtn.style.padding = "12px";
+        backCatsBtn.addEventListener("click", () => {
+          objCategory = null;
+          roundDone = false;
+          render();
+        });
+        actions.appendChild(backCatsBtn);
+      }
 
       card.appendChild(actions);
       stage.appendChild(card);
@@ -2213,10 +3580,100 @@ b = next;</code>
       navRow.classList.add("hidden");
     }
 
+    function renderObjectiveFront(data) {
+      const card = el("div", "card");
+
+      const meta = el("div", "card-meta");
+      const left = el("div", "meta-left");
+      left.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat));
+      left.appendChild(el("span", "badge", data.num));
+
+      const st = state.status[data.id];
+      if (st === "ok") left.appendChild(el("span", "badge badge-ok", "Mastered ✓"));
+      else if (st === "miss") left.appendChild(el("span", "badge badge-miss", `Revise ×${state.misses[data.id] || 1}`));
+
+      meta.appendChild(left);
+      meta.appendChild(el("span", "counter", `${index + 1} of ${deck.length}`));
+      card.appendChild(meta);
+
+      card.appendChild(el("p", "obj-qtext", data.q));
+      if (data.code) card.appendChild(el("pre", "obj-code", data.code));
+
+      const multi = data.correctIndices.length > 1;
+      card.appendChild(el("div", "mcq-hint", multi ? `Tap to test yourself (${data.correctIndices.length} correct answers)` : "Tap an option to test yourself"));
+
+      const list = el("div", "mcq-list");
+      const letters = ["A", "B", "C", "D", "E"];
+      data.options.forEach((optText, i) => {
+        let cls = "mcq-opt";
+        if (pickedOptions.has(i)) {
+          cls += data.correctIndices.includes(i) ? " picked-ok" : " picked-bad";
+        }
+        const optBtn = el("button", cls);
+        optBtn.appendChild(el("span", "mcq-letter", letters[i] || String(i + 1)));
+        optBtn.appendChild(el("span", "", optText));
+        optBtn.addEventListener("click", () => {
+          pickedOptions.add(i);
+          render();
+        });
+        list.appendChild(optBtn);
+      });
+      card.appendChild(list);
+
+      stage.appendChild(card);
+
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+      const revealBtn = el("button", "btn btn-primary", "Revelio Answer ✨");
+      revealBtn.addEventListener("click", () => {
+        flipped = true;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      dockInner.appendChild(revealBtn);
+    }
+
+    function renderObjectiveBack(data) {
+      const card = el("div", "card");
+
+      const header = el("div", "back-header");
+      const badgeWrap = el("div", "meta-left");
+      badgeWrap.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat));
+      badgeWrap.appendChild(el("span", "badge", data.num));
+      header.appendChild(badgeWrap);
+
+      const backBtn = el("button", "flip-back-btn", "← Question");
+      backBtn.addEventListener("click", () => {
+        flipped = false;
+        render();
+      });
+      header.appendChild(backBtn);
+      card.appendChild(header);
+
+      const ansBox = el("div", "obj-ans-box");
+      ansBox.appendChild(el("div", "obj-ans-label", "Correct Answer"));
+      ansBox.appendChild(el("div", "obj-ans-val", data.answer));
+      card.appendChild(ansBox);
+
+      const explain = el("div", "obj-explain");
+      explain.appendChild(el("strong", "", "Owl explanation: "));
+      explain.appendChild(document.createTextNode(data.explain));
+      card.appendChild(explain);
+
+      stage.appendChild(card);
+
+      dockInner.className = "dock-inner two";
+      dockInner.innerHTML = "";
+      const missBtn = el("button", "btn btn-miss", "↻ Revise Again");
+      const okBtn = el("button", "btn btn-ok", "✦ Got it!");
+      missBtn.addEventListener("click", () => markCard(data.id, "miss"));
+      okBtn.addEventListener("click", () => markCard(data.id, "ok"));
+      dockInner.append(missBtn, okBtn);
+    }
+
     function renderCardFront(data) {
       const card = el("div", "card");
 
-      // Meta row
       const meta = el("div", "card-meta");
       const left = el("div", "meta-left");
       left.appendChild(el("span", "badge", data.topic));
@@ -2233,11 +3690,9 @@ b = next;</code>
       meta.appendChild(el("span", "counter", `${index + 1} of ${deck.length}`));
       card.appendChild(meta);
 
-      // Question title + prompt
       card.appendChild(el("h2", "card-title", data.title));
       card.appendChild(el("p", "card-prompt", data.prompt));
 
-      // Sample Input / Output
       const io = el("div", "io-grid");
       const inBox = el("div", "io-box");
       inBox.appendChild(el("div", "io-label", "Sample Input"));
@@ -2254,7 +3709,6 @@ b = next;</code>
         card.appendChild(el("div", "io-extra", data.extraExample));
       }
 
-      // Hint toggle
       const hintBtn = el("button", "hint-btn", showHint ? "Hide hint" : "Need a whisper hint? ✨");
       hintBtn.addEventListener("click", () => {
         showHint = !showHint;
@@ -2268,7 +3722,6 @@ b = next;</code>
 
       stage.appendChild(card);
 
-      // Dock: Reveal Answer
       dockInner.className = "dock-inner";
       dockInner.innerHTML = "";
       const revealBtn = el("button", "btn btn-primary", "Revelio Answer ✨");
@@ -2283,7 +3736,6 @@ b = next;</code>
     function renderCardBack(data) {
       const card = el("div", "card");
 
-      // Header
       const header = el("div", "back-header");
       header.appendChild(el("h2", "back-title", data.title));
       const backBtn = el("button", "flip-back-btn", "← Question");
@@ -2296,7 +3748,6 @@ b = next;</code>
 
       card.appendChild(el("div", "mini-io", `${data.sampleInput}  →  ${data.sampleOutput}`));
 
-      // Key variables strip (bold!)
       const varsStrip = el("div", "vars-strip");
       varsStrip.appendChild(el("div", "vars-label", "Key Variables & Starting Values"));
       const varsList = el("div", "vars-list");
@@ -2304,7 +3755,6 @@ b = next;</code>
       varsStrip.appendChild(varsList);
       card.appendChild(varsStrip);
 
-      // Legend
       const legend = el("div", "legend");
       const l1 = el("span", "legend-item");
       l1.appendChild(el("span", "swatch swatch-var"));
@@ -2315,7 +3765,6 @@ b = next;</code>
       legend.append(l1, l2);
       card.appendChild(legend);
 
-      // Segmented toggle
       const seg = el("div", "segmented");
       const coreBtn = el("button", `seg-btn ${codeView === "core" ? "active" : ""}`, "Core Logic Only");
       const fullBtn = el("button", `seg-btn ${codeView === "full" ? "active" : ""}`, "Full Java Code");
@@ -2324,7 +3773,6 @@ b = next;</code>
       seg.append(coreBtn, fullBtn);
       card.appendChild(seg);
 
-      // Highlighted code lines
       const codeWrap = el("div", "code-wrap");
       const lines = codeView === "core" ? data.core : data.full;
       lines.forEach(line => {
@@ -2333,7 +3781,6 @@ b = next;</code>
       });
       card.appendChild(codeWrap);
 
-      // Dry-run trace
       const traceBtn = el("button", "section-toggle");
       traceBtn.appendChild(el("span", "", `Dry-Run Trace (${data.sampleInput})`));
       traceBtn.appendChild(el("span", "", traceOpen ? "−" : "+"));
@@ -2362,7 +3809,6 @@ b = next;</code>
         card.appendChild(scroll);
       }
 
-      // Exam gotcha
       const gotcha = el("div", "gotcha");
       gotcha.appendChild(el("strong", "", "Owl tip: "));
       gotcha.appendChild(document.createTextNode(data.gotcha));
@@ -2370,7 +3816,6 @@ b = next;</code>
 
       stage.appendChild(card);
 
-      // Dock: Revise Again / Got it
       dockInner.className = "dock-inner two";
       dockInner.innerHTML = "";
       const missBtn = el("button", "btn btn-miss", "↻ Revise Again");
@@ -2400,6 +3845,7 @@ b = next;</code>
         index++;
         flipped = false;
         showHint = false;
+        pickedOptions = new Set();
       } else {
         roundDone = true;
       }
@@ -2413,6 +3859,11 @@ b = next;</code>
       renderProgress(bumpPoints);
       renderChips();
       stage.innerHTML = "";
+
+      if (mode === "objective" && !objCategory) {
+        renderObjectivePicker();
+        return;
+      }
 
       if (deck.length === 0) {
         renderEmptyState();
@@ -2429,19 +3880,25 @@ b = next;</code>
       document.getElementById("nextBtn").disabled = index >= deck.length - 1;
 
       const data = getCardById(deck[index]);
-      if (flipped) {
-        renderCardBack(data);
+      if (mode === "objective") {
+        if (flipped) renderObjectiveBack(data);
+        else renderObjectiveFront(data);
       } else {
-        renderCardFront(data);
+        if (flipped) renderCardBack(data);
+        else renderCardFront(data);
       }
     }
 
     // Event Listeners
+    tabCoding.addEventListener("click", () => switchMode("coding"));
+    tabObjective.addEventListener("click", () => switchMode("objective"));
+
     document.getElementById("prevBtn").addEventListener("click", () => {
       if (index > 0) {
         index--;
         flipped = false;
         showHint = false;
+        pickedOptions = new Set();
         render();
       }
     });
@@ -2451,11 +3908,16 @@ b = next;</code>
         index++;
         flipped = false;
         showHint = false;
+        pickedOptions = new Set();
         render();
       }
     });
 
     document.getElementById("shuffleBtn").addEventListener("click", () => {
+      if (mode === "objective" && !objCategory) {
+        openObjectiveCategory("ALL", true);
+        return;
+      }
       buildDeck(activeFilter, true);
     });
 
@@ -2465,14 +3927,15 @@ b = next;</code>
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("Reset Swa's mastered counts, revise counts, and House Points?")) return;
+      if (!confirm("Reset Swa's mastered counts, revise counts, and House Points for all tabs?")) return;
       state.status = {};
       state.misses = {};
       state.points = 0;
       state.streak = 0;
       state.bestStreak = 0;
       saveState();
-      buildDeck("all", false);
+      if (mode === "objective" && !objCategory) render();
+      else buildDeck("all", false);
     });
 
     // Cheer banner dismiss
@@ -2505,6 +3968,7 @@ b = next;</code>
         return;
       }
       if (e.target.tagName === "BUTTON") return;
+      if (mode === "objective" && !objCategory) return;
       if (deck.length === 0 || roundDone) return;
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
