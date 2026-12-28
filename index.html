@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3E8D0" id="themeColorMeta" />
+  <title>Swa's Java Spellbook ⚡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Hogwarts Parchment & Gryffindor Gold (Light) */
+      --bg: #F3E8D0;
+      --bg-glow-1: rgba(211, 166, 37, 0.22);
+      --bg-glow-2: rgba(116, 0, 1, 0.08);
+      --surface: #FCF6E8;
+      --surface-soft: #E9DAC0;
+      --ink: #261812;
+      --ink-muted: #6A5240;
+      --border: #D6BE94;
+      --border-gold: rgba(194, 138, 22, 0.55);
+
+      --gold: #A9770A;
+      --gold-bright: #E5B53A;
+      --gold-soft: #F9E9B8;
+
+      /* Felix Felicis Amber — Variables / Setup */
+      --var-bg: #FBE8B0;
+      --var-border: #C2820A;
+      --var-ink: #5A3204;
+      --var-pill-bg: #F6D884;
+
+      /* Ravenclaw Sapphire — Core Logic */
+      --logic-bg: #DCE8FA;
+      --logic-border: #1B4D8E;
+      --logic-ink: #102A54;
+
+      --code-bg: #F7EFE0;
+      --code-border: #D6BE94;
+      --code-ink: #32241C;
+
+      /* Emerald — Mastered / Got it */
+      --ok: #1A6E42;
+      --ok-bg: #D3F0DE;
+      --ok-ink: #0D4A2A;
+      --ok-glow: rgba(26, 110, 66, 0.3);
+
+      /* Warm Phoenix Crimson — Revise Again */
+      --miss: #9C2F2B;
+      --miss-bg: #F8DCD5;
+      --miss-ink: #6D1D1A;
+      --miss-glow: rgba(156, 47, 43, 0.24);
+
+      /* Gryffindor Crimson Primary Accent */
+      --accent: #740001;
+      --accent-hover: #5C0001;
+      --accent-ink: #FFF6E0;
+
+      --shadow: 0 12px 32px rgba(58, 34, 14, 0.14), 0 2px 6px rgba(58, 34, 14, 0.08);
+      --radius: 20px;
+    }
+
+    [data-theme="dark"] {
+      /* Great Hall Midnight & Candlelight Gold (Dark) */
+      --bg: #0C101A;
+      --bg-glow-1: rgba(229, 181, 58, 0.14);
+      --bg-glow-2: rgba(58, 86, 152, 0.18);
+      --surface: #151B2A;
+      --surface-soft: #1F273B;
+      --ink: #F5EBD4;
+      --ink-muted: #B6A689;
+      --border: #3E3321;
+      --border-gold: rgba(229, 181, 58, 0.45);
+
+      --gold: #E5B53A;
+      --gold-bright: #F7D774;
+      --gold-soft: rgba(229, 181, 58, 0.16);
+
+      --var-bg: rgba(229, 181, 58, 0.2);
+      --var-border: #EAB949;
+      --var-ink: #FCE498;
+      --var-pill-bg: rgba(229, 181, 58, 0.26);
+
+      --logic-bg: rgba(74, 134, 224, 0.2);
+      --logic-border: #6CA5F5;
+      --logic-ink: #CBE0FF;
+
+      --code-bg: #101522;
+      --code-border: #332B1D;
+      --code-ink: #E5D9C3;
+
+      --ok: #2EAD6F;
+      --ok-bg: rgba(46, 173, 111, 0.18);
+      --ok-ink: #8CE8BB;
+      --ok-glow: rgba(46, 173, 111, 0.35);
+
+      --miss: #E27868;
+      --miss-bg: rgba(226, 120, 104, 0.18);
+      --miss-ink: #FFC3B8;
+      --miss-glow: rgba(226, 120, 104, 0.28);
+
+      --accent: #C9972C;
+      --accent-hover: #E0AE3E;
+      --accent-ink: #1B1105;
+
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(229, 181, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Subtle floating magical dust in background */
+    .magic-sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .magic-sky span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      opacity: 0;
+      box-shadow: 0 0 8px var(--gold-bright);
+      animation: twinkle 6s ease-in-out infinite;
+    }
+
+    .magic-sky span:nth-child(1) { top: 8%; left: 12%; animation-delay: 0s; animation-duration: 5.5s; }
+    .magic-sky span:nth-child(2) { top: 18%; left: 84%; animation-delay: 1.4s; animation-duration: 6.8s; width: 4px; height: 4px; }
+    .magic-sky span:nth-child(3) { top: 34%; left: 6%; animation-delay: 2.6s; animation-duration: 6.2s; }
+    .magic-sky span:nth-child(4) { top: 48%; left: 92%; animation-delay: 0.7s; animation-duration: 5.8s; }
+    .magic-sky span:nth-child(5) { top: 68%; left: 14%; animation-delay: 3.1s; animation-duration: 7.2s; width: 4px; height: 4px; }
+    .magic-sky span:nth-child(6) { top: 76%; left: 86%; animation-delay: 2s; animation-duration: 5.4s; }
+    .magic-sky span:nth-child(7) { top: 12%; left: 52%; animation-delay: 3.8s; animation-duration: 6.4s; }
+    .magic-sky span:nth-child(8) { top: 86%; left: 42%; animation-delay: 1.1s; animation-duration: 7s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.08; transform: translateY(0) scale(0.8); }
+      50% { opacity: 0.7; transform: translateY(-10px) scale(1.25); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(162px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .crest {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #8B0000, #4A0000);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(116, 0, 1, 0.25);
+    }
+
+    [data-theme="dark"] .crest {
+      background: linear-gradient(145deg, #27203A, #161B2E);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(229, 181, 58, 0.2);
+    }
+
+    .crest svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      border-color: var(--gold);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* House Points + Progress */
+    .progress-wrap {
+      margin-bottom: 12px;
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--ink-muted);
+    }
+
+    .points-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--gold-soft);
+      color: var(--var-ink);
+      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+    }
+
+    [data-theme="dark"] .points-pill {
+      color: var(--gold-bright);
+    }
+
+    .points-pill.bump {
+      animation: pillBump 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    @keyframes pillBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    [data-theme="dark"] .streak-pill {
+      color: var(--gold-bright);
+    }
+
+    .stat-group {
+      display: flex;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    .stat-ok { color: var(--ok); }
+    .stat-miss { color: var(--miss); }
+
+    .progress-bar {
+      height: 8px;
+      width: 100%;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prog-ok {
+      background: linear-gradient(90deg, var(--ok), #38A169);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .prog-miss {
+      background: var(--miss);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(116, 0, 1, 0.22);
+    }
+
+    [data-theme="dark"] .chip.active {
+      box-shadow: 0 3px 12px rgba(201, 151, 44, 0.28);
+    }
+
+    .chip.revise-chip.active {
+      background: var(--miss);
+      border-color: var(--miss);
+      color: #fff;
+    }
+
+    /* Parchment Card */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow), inset 0 0 0 1px var(--border-gold);
+      padding: 20px 18px;
+      animation: cardEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle gold diamond corners */
+    .card::before,
+    .card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 10px;
+      color: var(--gold);
+      opacity: 0.55;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .card::before { top: 8px; left: 10px; }
+    .card::after { top: 8px; right: 10px; }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+    }
+
+    .badge-miss {
+      background: var(--miss-bg);
+      color: var(--miss-ink);
+      border-color: color-mix(in srgb, var(--miss) 30%, transparent);
+    }
+
+    .counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .card-prompt {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+
+    /* Sample IO */
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .io-box {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .io-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .io-value {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .io-extra {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* Hint */
+    .hint-btn {
+      width: 100%;
+      border: 1.5px dashed var(--border-gold);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .hint-btn:active {
+      background: var(--gold-soft);
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      background: var(--var-bg);
+      border-left: 4px solid var(--var-border);
+      color: var(--var-ink);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* Back face */
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .back-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .flip-back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-io {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Key Variables Strip */
+    .vars-strip {
+      background: var(--var-bg);
+      border: 1px solid color-mix(in srgb, var(--var-border) 40%, transparent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .vars-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--var-ink);
+      margin-bottom: 7px;
+    }
+
+    .vars-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .var-pill {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--var-ink);
+      background: var(--var-pill-bg);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    /* Legend + View Toggle */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border-left: 3px solid transparent;
+    }
+
+    .swatch-var {
+      background: var(--var-bg);
+      border-left-color: var(--var-border);
+    }
+
+    .swatch-logic {
+      background: var(--logic-bg);
+      border-left-color: var(--logic-border);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Code block */
+    .code-wrap {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 14px;
+      padding: 8px 0;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .code-line {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 12.5px;
+      line-height: 1.62;
+      padding: 1px 12px;
+      white-space: pre;
+      min-width: max-content;
+      border-left: 3.5px solid transparent;
+      color: var(--code-ink);
+    }
+
+    .code-line.var {
+      background: var(--var-bg);
+      border-left-color: var(--var-border);
+      color: var(--var-ink);
+      font-weight: 700;
+    }
+
+    .code-line.logic {
+      background: var(--logic-bg);
+      border-left-color: var(--logic-border);
+      color: var(--logic-ink);
+      font-weight: 600;
+    }
+
+    .code-line.blank {
+      height: 8px;
+    }
+
+    /* Dry run */
+    .section-toggle {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .trace-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-weight: 700;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .gotcha {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .gotcha strong {
+      color: var(--gold);
+    }
+
+    /* Bottom Action Bar */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 12px 16px calc(68px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 80%, transparent);
+      pointer-events: none;
+    }
+
+    .dock-inner {
+      width: 100%;
+      max-width: 468px;
+      display: grid;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .dock-inner.two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 15px;
+      min-height: 52px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+      color: var(--accent-ink);
+      border: 1.5px solid color-mix(in srgb, var(--gold-bright) 55%, transparent);
+      box-shadow: 0 6px 18px rgba(116, 0, 1, 0.25);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      box-shadow: 0 6px 20px rgba(201, 151, 44, 0.28);
+    }
+
+    .btn-miss {
+      background: var(--miss-bg);
+      color: var(--miss-ink);
+      border: 1.5px solid color-mix(in srgb, var(--miss) 45%, transparent);
+    }
+
+    .btn-ok {
+      background: linear-gradient(180deg, var(--ok), color-mix(in srgb, var(--ok) 82%, #000));
+      color: #fff;
+      border: 1.5px solid color-mix(in srgb, var(--gold-bright) 38%, transparent);
+      box-shadow: 0 6px 18px var(--ok-glow);
+    }
+
+    /* Summary Screen */
+    .summary {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .summary-emoji {
+      font-size: 48px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 10px rgba(229, 181, 58, 0.4));
+    }
+
+    .summary h2 {
+      margin: 0 0 8px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sum-box {
+      border-radius: 14px;
+      padding: 13px 6px;
+    }
+
+    .sum-box.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .sum-box.miss { background: var(--miss-bg); color: var(--miss-ink); }
+    .sum-box.pts { background: var(--gold-soft); color: var(--var-ink); }
+    [data-theme="dark"] .sum-box.pts { color: var(--gold-bright); }
+
+    .sum-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .sum-label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       MOTIVATIONAL POP-UP BANNER FOR SWA
+       ============================================================ */
+    .cheer-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .cheer-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      text-align: center;
+      overflow: hidden;
+      pointer-events: auto;
+      cursor: pointer;
+      transform: translateY(20px) scale(0.84);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.2, 1.35, 0.35, 1), opacity 0.24s ease;
+    }
+
+    .cheer-card.show {
+      transform: translateY(-28px) scale(1);
+      opacity: 1;
+    }
+
+    .cheer-card.ok {
+      background: linear-gradient(160deg, #103A27 0%, #0A271B 100%);
+      border: 2px solid var(--gold-bright);
+      color: #FFF7DF;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(229, 181, 58, 0.35);
+    }
+
+    .cheer-card.miss {
+      background: linear-gradient(160deg, #521417 0%, #370E11 100%);
+      border: 2px solid #E9C170;
+      color: #FFF4E4;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.38),
+        0 0 22px rgba(229, 181, 58, 0.22);
+    }
+
+    .cheer-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF5DC;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cheer-icon {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: iconPop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+
+    @keyframes iconPop {
+      0% { transform: scale(0.4) rotate(-14deg); }
+      65% { transform: scale(1.18) rotate(6deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .cheer-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: #FBE08C;
+      margin: 0 0 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .cheer-msg {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.48;
+      margin: 0 0 10px;
+      color: #FFF8E9;
+    }
+
+    .cheer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(247, 215, 116, 0.18);
+      border: 1px solid rgba(247, 215, 116, 0.48);
+      color: #FCE69C;
+    }
+
+    .cheer-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #F7D774, #E5A92A);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .cheer-card.show .cheer-bar {
+      animation: shrinkBar 2.9s linear forwards;
+    }
+
+    @keyframes shrinkBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Sparkle burst particles */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 65;
+    }
+
+    .spark {
+      position: fixed;
+      font-size: 16px;
+      line-height: 1;
+      animation: sparkFly var(--dur, 900ms) cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    /* Bottom Sheet Modal (Cheat Sheet / Quick Spells) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 8, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      animation: sheetUp 0.22s ease;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .pattern-item {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pattern-item h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .pattern-item code {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .text-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .magic-sky span,
+      .spark,
+      .cheer-icon,
+      .points-pill.bump {
+        animation: none !important;
+      }
+      .card,
+      .cheer-card {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="magic-sky" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <!-- Minimal lightning bolt emblem -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Swa's Spellbook</h1>
+          <span class="brand-sub" id="deckSub">Java O.W.L. Prep for Swa</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="cheatBtn" title="Quick Spells Cheat Sheet" aria-label="Quick Spells Cheat Sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="shuffleBtn" title="Shuffle cards" aria-label="Shuffle cards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Switch Parchment / Great Hall Night" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="progress-wrap">
+      <div class="progress-stats">
+        <div class="points-row">
+          <span id="progressText">0 / 5 mastered</span>
+          <span class="points-pill" id="pointsPill">✦ 0 pts</span>
+          <span class="streak-pill hidden" id="streakPill">🔥 0</span>
+        </div>
+        <div class="stat-group">
+          <span class="stat-ok" id="okCount">✓ 0</span>
+          <span class="stat-miss" id="missCount">↻ 0</span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="prog-ok" id="progOk" style="width: 0%"></div>
+        <div class="prog-miss" id="progMiss" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <nav class="chips" id="chipsRow" aria-label="Filter flashcards"></nav>
+
+    <main id="stage"></main>
+
+    <div class="nav-row" id="navRow">
+      <button class="text-btn" id="prevBtn">← Prev</button>
+      <button class="text-btn" id="resetBtn">Reset progress</button>
+      <button class="text-btn" id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <!-- Fixed thumb-friendly bottom dock -->
+  <div class="dock" id="dock">
+    <div class="dock-inner" id="dockInner"></div>
+  </div>
+
+  <!-- Motivational Pop-Up for Swa -->
+  <div class="cheer-layer" aria-live="polite" aria-atomic="true">
+    <div class="cheer-card" id="cheerCard" role="status">
+      <button class="cheer-close" id="cheerCloseBtn" aria-label="Dismiss message">×</button>
+      <div class="cheer-icon" id="cheerIcon">⚡</div>
+      <h3 class="cheer-title" id="cheerTitle"></h3>
+      <p class="cheer-msg" id="cheerMsg"></p>
+      <div class="cheer-tag" id="cheerTag"></div>
+      <div class="cheer-bar" id="cheerBar"></div>
+    </div>
+  </div>
+
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- Cheat Sheet Modal -->
+  <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="cheatTitle">Quick Spells Cheat Sheet</h3>
+        <button class="flip-back-btn" id="closeCheatBtn">Close</button>
+      </div>
+
+      <div class="pattern-item">
+        <h4>1. Digit Peel Charm (% 10 &amp; / 10)</h4>
+        <code>digit = n % 10;   // grab last digit
+n = n / 10;       // drop last digit</code>
+      </div>
+
+      <div class="pattern-item">
+        <h4>2. Build a Reversed Number</h4>
+        <code>reversed = reversed * 10 + digit;</code>
+      </div>
+
+      <div class="pattern-item">
+        <h4>3. Not Equal To (!=) &amp; n &gt; 0 vs n != 0</h4>
+        <code>a != b  // "a is not equal to b" (no space in !=)
+n != 0  // positive AND negative numbers (-123 → -321)
+n &gt; 0   // positive numbers only</code>
+      </div>
+
+      <div class="pattern-item">
+        <h4>4. String Comparison Curse</h4>
+        <code>str.equals(reversed)           // RIGHT (equal)
+!str.equals(reversed)          // RIGHT (not equal)
+str.equalsIgnoreCase(reversed) // ignores case
+str == reversed / str != reversed // WRONG for Strings</code>
+      </div>
+
+      <div class="pattern-item">
+        <h4>5. Two-Variable Shift (Fibonacci)</h4>
+        <code>next = a + b;
+a = b;
+b = next;</code>
+      </div>
+
+      <div class="pattern-item">
+        <h4>6. Check Array Fibonacci Pattern</h4>
+        <code>for (int i = 2; i &lt; arr.length; i++) {
+    if (arr[i] != arr[i - 1] + arr[i - 2]) {
+        isFib = false;
+        break;
+    }
+}</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FLASHCARD DATA
+    // To add more questions, just append a new object to CARDS below.
+    // Line types:
+    //   "var"    -> BOLD + Liquid Gold highlight (declared / assigned variables)
+    //   "logic"  -> Ravenclaw Blue highlight (main loop / core logic)
+    //   "normal" -> Regular boilerplate code
+    //   "blank"  -> Empty spacer line
+    // =========================================================================
+    const CARDS = [
+      {
+        id: "digit-pos-sum",
+        topic: "Digit Loop",
+        title: "Sum of Digits × Position",
+        prompt: "Multiply each digit by its position from the right (starting at 1) and print the total sum.",
+        sampleInput: "253",
+        sampleOutput: "19",
+        extraExample: "45 → (5×1) + (4×2) = 13",
+        hint: "Declare position = 1 and sum = 0. Use % 10 to peel the rightmost digit, multiply by position, then increment position++.",
+        vars: ["position = 1", "sum = 0", "digit = n % 10"],
+        gotcha: "Rightmost digit is position 1. Increment position++ AFTER multiplying by digit.",
+        core: [
+          { type: "var", text: "int position = 1;" },
+          { type: "var", text: "int sum = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "while (n > 0) {" },
+          { type: "var", text: "    int digit = n % 10;" },
+          { type: "logic", text: "    sum = sum + digit * position;" },
+          { type: "logic", text: "    n = n / 10;" },
+          { type: "logic", text: "    position++;" },
+          { type: "logic", text: "}" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class Main {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "normal", text: "        if (n < 0) n = -n;" },
+          { type: "blank", text: "" },
+          { type: "var", text: "        int position = 1;" },
+          { type: "var", text: "        int sum = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        while (n > 0) {" },
+          { type: "var", text: "            int digit = n % 10;" },
+          { type: "logic", text: "            sum = sum + digit * position;" },
+          { type: "logic", text: "            n = n / 10;" },
+          { type: "logic", text: "            position++;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "        System.out.println(sum);" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["n", "digit", "pos", "sum", "n / 10"],
+        traceRows: [
+          ["253", "3", "1", "3", "25"],
+          ["25", "5", "2", "13", "2"],
+          ["2", "2", "3", "19", "0"]
+        ]
+      },
+      {
+        id: "reverse-number",
+        topic: "Digit Loop",
+        title: "Reverse a Number",
+        prompt: "Reverse the digits of the given integer using a while loop.",
+        sampleInput: "1234",
+        sampleOutput: "4321",
+        extraExample: "-123 → -321  |  1200 → 21",
+        hint: "Use while (n != 0) so both positive and negative numbers work. Shift reversed left using * 10 before adding digit.",
+        vars: ["reversed = 0", "digit = n % 10"],
+        gotcha: "Write n != 0 (no space in != — means 'not equal to') instead of n > 0 so negatives like -123 reverse to -321. Trailing zeros disappear in an int.",
+        core: [
+          { type: "var", text: "int reversed = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "while (n != 0) {" },
+          { type: "var", text: "    int digit = n % 10;" },
+          { type: "logic", text: "    reversed = reversed * 10 + digit;" },
+          { type: "logic", text: "    n = n / 10;" },
+          { type: "logic", text: "}" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class ReverseNumber {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "var", text: "        int reversed = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        while (n != 0) {" },
+          { type: "var", text: "            int digit = n % 10;" },
+          { type: "logic", text: "            reversed = reversed * 10 + digit;" },
+          { type: "logic", text: "            n = n / 10;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "        System.out.println(reversed);" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["n", "digit", "reversed", "n / 10"],
+        traceRows: [
+          ["1234", "4", "4", "123"],
+          ["123", "3", "43", "12"],
+          ["12", "2", "432", "1"],
+          ["1", "1", "4321", "0"]
+        ]
+      },
+      {
+        id: "palindrome-number",
+        topic: "Digit Loop",
+        title: "Palindrome Number",
+        prompt: "Check whether a number reads the same forward and backward.",
+        sampleInput: "121",
+        sampleOutput: "Palindrome",
+        extraExample: "123 → Not a palindrome  |  -121 → Not a palindrome",
+        hint: "Save original = n BEFORE the loop, because n becomes 0 after the loop finishes!",
+        vars: ["original = n", "reversed = 0", "digit = n % 10"],
+        gotcha: "Always compare original == reversed (NOT n == reversed). Negative numbers are not palindromes.",
+        core: [
+          { type: "var", text: "int original = n;" },
+          { type: "var", text: "int reversed = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "while (n > 0) {" },
+          { type: "var", text: "    int digit = n % 10;" },
+          { type: "logic", text: "    reversed = reversed * 10 + digit;" },
+          { type: "logic", text: "    n = n / 10;" },
+          { type: "logic", text: "}" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "if (original == reversed)" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class Palindrome {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "normal", text: "        if (n < 0) {" },
+          { type: "normal", text: "            System.out.println(\"Not a palindrome\");" },
+          { type: "normal", text: "            sc.close();" },
+          { type: "normal", text: "            return;" },
+          { type: "normal", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "var", text: "        int original = n;" },
+          { type: "var", text: "        int reversed = 0;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        while (n > 0) {" },
+          { type: "var", text: "            int digit = n % 10;" },
+          { type: "logic", text: "            reversed = reversed * 10 + digit;" },
+          { type: "logic", text: "            n = n / 10;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        if (original == reversed) {" },
+          { type: "normal", text: "            System.out.println(\"Palindrome\");" },
+          { type: "logic", text: "        } else {" },
+          { type: "normal", text: "            System.out.println(\"Not a palindrome\");" },
+          { type: "logic", text: "        }" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["n", "digit", "reversed", "n / 10"],
+        traceRows: [
+          ["121", "1", "1", "12"],
+          ["12", "2", "12", "1"],
+          ["1", "1", "121", "0"]
+        ]
+      },
+      {
+        id: "fibonacci",
+        topic: "Series",
+        title: "Fibonacci Series",
+        prompt: "Print the first n terms of the Fibonacci series (each number is the sum of the two before it).",
+        sampleInput: "7",
+        sampleOutput: "0 1 1 2 3 5 8",
+        extraExample: "5 → 0 1 1 2 3  |  1 → 0",
+        hint: "Start with a = 0 and b = 1. Print a, store next = a + b, then shift a and b forward.",
+        vars: ["a = 0", "b = 1", "next = a + b"],
+        gotcha: "Calculate next = a + b FIRST, then a = b, then b = next — otherwise old a is overwritten.",
+        core: [
+          { type: "var", text: "int a = 0, b = 1;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "for (int i = 1; i <= n; i++) {" },
+          { type: "logic", text: "    System.out.print(a + \" \");" },
+          { type: "var", text: "    int next = a + b;" },
+          { type: "logic", text: "    a = b;" },
+          { type: "logic", text: "    b = next;" },
+          { type: "logic", text: "}" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class Fibonacci {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "var", text: "        int a = 0, b = 1;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        for (int i = 1; i <= n; i++) {" },
+          { type: "logic", text: "            System.out.print(a + \" \");" },
+          { type: "var", text: "            int next = a + b;" },
+          { type: "logic", text: "            a = b;" },
+          { type: "logic", text: "            b = next;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["i", "print a", "b", "next"],
+        traceRows: [
+          ["1", "0", "1", "1"],
+          ["2", "1", "1", "2"],
+          ["3", "1", "2", "3"],
+          ["4", "2", "3", "5"],
+          ["5", "3", "5", "8"]
+        ]
+      },
+      {
+        id: "check-fibonacci-number",
+        topic: "Series",
+        title: "Check if Number is Fibonacci",
+        prompt: "Check whether a single integer belongs to the Fibonacci series (0, 1, 1, 2, 3, 5, 8, ...).",
+        sampleInput: "8",
+        sampleOutput: "Fibonacci",
+        extraExample: "13 → Fibonacci  |  14 → Not Fibonacci  |  -5 → Not Fibonacci",
+        hint: "Reuse a = 0, b = 1, and keep shifting while (a < n). When the loop stops, check if a == n.",
+        vars: ["a = 0", "b = 1", "next = a + b"],
+        gotcha: "Handle n < 0 first. Don't loop n times — stop using while (a < n), then compare a == n.",
+        core: [
+          { type: "var", text: "int a = 0, b = 1;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "while (a < n) {" },
+          { type: "var", text: "    int next = a + b;" },
+          { type: "logic", text: "    a = b;" },
+          { type: "logic", text: "    b = next;" },
+          { type: "logic", text: "}" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "if (a == n) // Fibonacci" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class CheckFibonacciNumber {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "normal", text: "        if (n < 0) {" },
+          { type: "normal", text: "            System.out.println(\"Not Fibonacci\");" },
+          { type: "normal", text: "            sc.close();" },
+          { type: "normal", text: "            return;" },
+          { type: "normal", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "var", text: "        int a = 0, b = 1;" },
+          { type: "logic", text: "        while (a < n) {" },
+          { type: "var", text: "            int next = a + b;" },
+          { type: "logic", text: "            a = b;" },
+          { type: "logic", text: "            b = next;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        if (a == n) {" },
+          { type: "normal", text: "            System.out.println(\"Fibonacci\");" },
+          { type: "logic", text: "        } else {" },
+          { type: "normal", text: "            System.out.println(\"Not Fibonacci\");" },
+          { type: "logic", text: "        }" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["a (before)", "b", "next", "a (after)"],
+        traceRows: [
+          ["0", "1", "1", "1"],
+          ["1", "1", "2", "1"],
+          ["1", "2", "3", "2"],
+          ["2", "3", "5", "3"],
+          ["3", "5", "8", "5"],
+          ["5", "8", "13", "8"]
+        ]
+      },
+      {
+        id: "check-fibonacci-array",
+        topic: "Arrays",
+        title: "Check if Series is Fibonacci",
+        prompt: "Given an array of integers, verify whether every term from index 2 onward equals the sum of the previous two.",
+        sampleInput: "0 1 1 2 3 5",
+        sampleOutput: "Fibonacci series",
+        extraExample: "0 1 1 2 4 → Not Fibonacci  |  2 3 5 8 → Fibonacci-like",
+        hint: "Start a boolean isFib = true flag and loop from i = 2. If arr[i] != arr[i - 1] + arr[i - 2], flip isFib to false and break.",
+        vars: ["isFib = true", "i = 2"],
+        gotcha: "Start at i = 2 so arr[i - 2] never goes out of bounds. If the prompt demands starting at 0, 1, also check arr[0] == 0 && arr[1] == 1.",
+        core: [
+          { type: "var", text: "boolean isFib = true;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "for (int i = 2; i < arr.length; i++) {" },
+          { type: "logic", text: "    if (arr[i] != arr[i - 1] + arr[i - 2]) {" },
+          { type: "logic", text: "        isFib = false;" },
+          { type: "logic", text: "        break;" },
+          { type: "logic", text: "    }" },
+          { type: "logic", text: "}" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class CheckFibonacciSeries {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        int n = sc.nextInt();" },
+          { type: "var", text: "        int[] arr = new int[n];" },
+          { type: "normal", text: "        for (int i = 0; i < n; i++) {" },
+          { type: "normal", text: "            arr[i] = sc.nextInt();" },
+          { type: "normal", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "var", text: "        boolean isFib = n >= 3; // adjust if <3 allowed" },
+          { type: "logic", text: "        for (int i = 2; i < arr.length; i++) {" },
+          { type: "logic", text: "            if (arr[i] != arr[i - 1] + arr[i - 2]) {" },
+          { type: "logic", text: "                isFib = false;" },
+          { type: "logic", text: "                break;" },
+          { type: "logic", text: "            }" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "        System.out.println(isFib ? \"Fibonacci series\" : \"Not Fibonacci\");" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["i", "prev two", "arr[i]", "isFib"],
+        traceRows: [
+          ["2", "0 + 1 = 1", "1", "true"],
+          ["3", "1 + 1 = 2", "2", "true"],
+          ["4", "1 + 2 = 3", "3", "true"],
+          ["5", "2 + 3 = 5", "5", "true"]
+        ]
+      },
+      {
+        id: "palindrome-string",
+        topic: "Strings",
+        title: "Palindrome String",
+        prompt: "Check whether a string reads the same forward and backward.",
+        sampleInput: "madam",
+        sampleOutput: "Palindrome",
+        extraExample: "hello → Not a palindrome  |  Madam → use equalsIgnoreCase()",
+        hint: "Start index i at str.length() - 1 and loop down to 0, adding each charAt(i) to reversed.",
+        vars: ['reversed = ""', "i = str.length() - 1"],
+        gotcha: "Use str.equals(reversed) / !str.equals(reversed), NOT == or !=. And last index is length() - 1, not length().",
+        core: [
+          { type: "var", text: "String reversed = \"\";" },
+          { type: "var", text: "int i = str.length() - 1;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "while (i >= 0) {" },
+          { type: "logic", text: "    reversed = reversed + str.charAt(i);" },
+          { type: "logic", text: "    i--;" },
+          { type: "logic", text: "}" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "if (str.equals(reversed))" }
+        ],
+        full: [
+          { type: "normal", text: "import java.util.Scanner;" },
+          { type: "blank", text: "" },
+          { type: "normal", text: "public class StringPalindrome {" },
+          { type: "normal", text: "    public static void main(String[] args) {" },
+          { type: "normal", text: "        Scanner sc = new Scanner(System.in);" },
+          { type: "var", text: "        String str = sc.nextLine();" },
+          { type: "var", text: "        String reversed = \"\";" },
+          { type: "var", text: "        int i = str.length() - 1;" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        while (i >= 0) {" },
+          { type: "logic", text: "            reversed = reversed + str.charAt(i);" },
+          { type: "logic", text: "            i--;" },
+          { type: "logic", text: "        }" },
+          { type: "blank", text: "" },
+          { type: "logic", text: "        if (str.equals(reversed)) {" },
+          { type: "normal", text: "            System.out.println(\"Palindrome\");" },
+          { type: "logic", text: "        } else {" },
+          { type: "normal", text: "            System.out.println(\"Not a palindrome\");" },
+          { type: "logic", text: "        }" },
+          { type: "normal", text: "        sc.close();" },
+          { type: "normal", text: "    }" },
+          { type: "normal", text: "}" }
+        ],
+        traceHeaders: ["i", "charAt(i)", "reversed"],
+        traceRows: [
+          ["4", "'m'", '"m"'],
+          ["3", "'a'", '"ma"'],
+          ["2", "'d'", '"mad"'],
+          ["1", "'a'", '"mada"'],
+          ["0", "'m'", '"madam"']
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // PERSONALIZED HARRY POTTER MOTIVATION FOR SWA
+    // =========================================================================
+    const OK_CHEERS = [
+      { icon: "⚡", title: "10 Points to Swa!", msg: "Pure magic, Swa! That spell landed perfectly — you're crushing this exam prep!" },
+      { icon: "✨", title: "Brilliant, Swa!", msg: "Hermione would literally be smiling right now. Keep that wand steady!" },
+      { icon: "🏆", title: "Accio Full Marks!", msg: "Look at you go, Swa! That logic is locked right into your spellbook." },
+      { icon: "🦉", title: "Owl Post: You Nailed It!", msg: "Dumbledore just stood up and clapped for you, Swa. Seriously unstoppable!" },
+      { icon: "🌟", title: "Expecto Master-um!", msg: "Another question conquered, Swa! You are way smarter than you realize." },
+      { icon: "🪄", title: "Flawless Spellwork!", msg: "Swish and flick — nailed on the first thought, Swa! So proud of you!" },
+      { icon: "💛", title: "Felix Felicis Energy!", msg: "Lucky potion? Nope — that was 100% YOUR hard work, Swa!" },
+      { icon: "🔥", title: "Brightest Witch Energy!", msg: "If O.W.L. exams had a leaderboard, Swa would be right at the top!" },
+      { icon: "⭐", title: "Lumos! You Got It!", msg: "Everything just clicked like magic, Swa. Keep riding this golden wave!" },
+      { icon: "🎓", title: "Outstanding (O) Grade!", msg: "Professor McGonagall is officially impressed with you, Swa!" }
+    ];
+
+    const MISS_CHEERS = [
+      { icon: "💛", title: "You've Got This, Swa!", msg: "Even Hermione revised her charms twice before exams. Saving this for a quick glow-up pass!" },
+      { icon: "⏳", title: "Time-Turner Saved!", msg: "No stress at all, Swa — every missed card now is easy marks in the real exam!" },
+      { icon: "🪄", title: "Practice Makes Magic!", msg: "Harry didn't cast a Patronus on try one either. You're literally one step closer, Swa!" },
+      { icon: "✨", title: "Proud of You, Swa!", msg: "Catching what needs revision is the real superpower. We'll master this one together!" },
+      { icon: "🕯️", title: "Keep Going, Swa!", msg: "Take a deep breath — tricky now, effortless in 5 minutes. You're doing amazing!" },
+      { icon: "🦉", title: "Added to Revision List!", msg: "Zero guilt, Swa! One more look at those gold variables and it'll stick forever." },
+      { icon: "🌟", title: "Almost There, Swa!", msg: "Every great wizard misses a spell in practice. Watch how easy this feels next round!" },
+      { icon: "💫", title: "Don't Give Up, Swa!", msg: "You're already ahead just by showing up and studying. So, so proud of your effort!" },
+      { icon: "📜", title: "Note Taken, Swa!", msg: "Read the bold lines once more when it pops back up — you'll smile when you crush it!" }
+    ];
+
+    let okDeck = [];
+    let missDeck = [];
+    let cheerTimer = null;
+
+    function nextCheer(type) {
+      if (type === "ok") {
+        if (okDeck.length === 0) okDeck = shuffleArray(OK_CHEERS.map((_, i) => i));
+        return OK_CHEERS[okDeck.pop()];
+      } else {
+        if (missDeck.length === 0) missDeck = shuffleArray(MISS_CHEERS.map((_, i) => i));
+        return MISS_CHEERS[missDeck.pop()];
+      }
+    }
+
+    const STORAGE_KEY = "java_exam_flashcards_v1";
+
+    // App State
+    let state = {
+      status: {},   // id -> "ok" | "miss"
+      misses: {},   // id -> number of times marked revise again
+      points: 0,    // House points earned by Swa
+      streak: 0,    // Current consecutive "Got it" streak
+      bestStreak: 0,
+      theme: "light"
+    };
+
+    let activeFilter = "all"; // "all" | "miss" | "ok" | topic name
+    let deck = [];            // ordered array of card ids for current session
+    let index = 0;
+    let flipped = false;
+    let showHint = false;
+    let codeView = "core";    // "core" | "full"
+    let traceOpen = true;
+    let roundDone = false;
+
+    const stage = document.getElementById("stage");
+    const dockInner = document.getElementById("dockInner");
+    const navRow = document.getElementById("navRow");
+    const chipsRow = document.getElementById("chipsRow");
+    const cheerCard = document.getElementById("cheerCard");
+    const cheerBar = document.getElementById("cheerBar");
+    const sparkleLayer = document.getElementById("sparkleLayer");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.status = parsed.status || {};
+          state.misses = parsed.misses || {};
+          state.points = Number.isFinite(parsed.points) ? parsed.points : 0;
+          state.streak = Number.isFinite(parsed.streak) ? parsed.streak : 0;
+          state.bestStreak = Number.isFinite(parsed.bestStreak) ? parsed.bestStreak : 0;
+          state.theme = parsed.theme || "light";
+        }
+      } catch (e) {}
+      applyTheme(state.theme);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0C101A" : "#F3E8D0");
+    }
+
+    function getTopics() {
+      return Array.from(new Set(CARDS.map(c => c.topic)));
+    }
+
+    function getCardById(id) {
+      return CARDS.find(c => c.id === id);
+    }
+
+    function getFilteredIds(filter) {
+      if (filter === "all") return CARDS.map(c => c.id);
+      if (filter === "miss") return CARDS.filter(c => state.status[c.id] === "miss").map(c => c.id);
+      if (filter === "ok") return CARDS.filter(c => state.status[c.id] === "ok").map(c => c.id);
+      return CARDS.filter(c => c.topic === filter).map(c => c.id);
+    }
+
+    function buildDeck(filter, shouldShuffle = false) {
+      activeFilter = filter;
+      let ids = getFilteredIds(filter);
+      if (shouldShuffle) ids = shuffleArray(ids);
+      deck = ids;
+      index = 0;
+      flipped = false;
+      showHint = false;
+      roundDone = false;
+      render();
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function burstSparkles(type) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.44;
+      const symbols = type === "ok"
+        ? ["✨", "⭐", "⚡", "💛", "🌟", "✦"]
+        : ["💛", "✨", "🌟", "🕯️"];
+      const count = type === "ok" ? 20 : 10;
+
+      for (let i = 0; i < count; i++) {
+        const sp = document.createElement("span");
+        sp.className = "spark";
+        sp.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = (type === "ok" ? 95 : 65) + Math.random() * (type === "ok" ? 95 : 55);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+        const rot = (Math.random() - 0.5) * 260;
+        const dur = 680 + Math.random() * 480;
+
+        sp.style.left = `${cx}px`;
+        sp.style.top = `${cy}px`;
+        sp.style.setProperty("--dx", `${dx.toFixed(0)}px`);
+        sp.style.setProperty("--dy", `${dy.toFixed(0)}px`);
+        sp.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+        sp.style.setProperty("--dur", `${dur.toFixed(0)}ms`);
+        sp.style.fontSize = `${type === "ok" ? 14 + Math.random() * 10 : 13 + Math.random() * 7}px`;
+
+        sparkleLayer.appendChild(sp);
+        setTimeout(() => sp.remove(), dur + 50);
+      }
+    }
+
+    function hideCheer() {
+      cheerCard.classList.remove("show");
+      if (cheerTimer) {
+        clearTimeout(cheerTimer);
+        cheerTimer = null;
+      }
+    }
+
+    function showCheer(type, gainedPoints, streakNow) {
+      hideCheer();
+      const data = nextCheer(type);
+      const isStreakBonus = type === "ok" && streakNow >= 3;
+
+      cheerCard.className = `cheer-card ${type}`;
+      document.getElementById("cheerIcon").textContent = isStreakBonus ? "🔥" : data.icon;
+      document.getElementById("cheerTitle").textContent = isStreakBonus
+        ? `${streakNow} in a row, Swa!`
+        : data.title;
+      document.getElementById("cheerMsg").textContent = data.msg;
+      document.getElementById("cheerTag").textContent =
+        type === "ok"
+          ? `+${gainedPoints} House pts · Total: ${state.points} pts`
+          : `Saved to Revise Again · Keep going, Swa!`;
+
+      // Restart progress bar animation cleanly
+      cheerBar.style.animation = "none";
+      void cheerCard.offsetWidth;
+      cheerBar.style.animation = "";
+
+      cheerCard.classList.add("show");
+      burstSparkles(type);
+
+      cheerTimer = setTimeout(() => {
+        cheerCard.classList.remove("show");
+        cheerTimer = null;
+      }, 2900);
+    }
+
+    function renderProgress(bumpPoints = false) {
+      const total = CARDS.length;
+      const ok = CARDS.filter(c => state.status[c.id] === "ok").length;
+      const miss = CARDS.filter(c => state.status[c.id] === "miss").length;
+
+      document.getElementById("progressText").textContent = `${ok} / ${total} mastered`;
+      document.getElementById("okCount").textContent = `✓ ${ok}`;
+      document.getElementById("missCount").textContent = `↻ ${miss}`;
+      document.getElementById("progOk").style.width = `${(ok / total) * 100}%`;
+      document.getElementById("progMiss").style.width = `${(miss / total) * 100}%`;
+
+      const pill = document.getElementById("pointsPill");
+      pill.textContent = `✦ ${state.points} pts`;
+      if (bumpPoints) {
+        pill.classList.remove("bump");
+        void pill.offsetWidth;
+        pill.classList.add("bump");
+      }
+
+      const streakPill = document.getElementById("streakPill");
+      if (state.streak >= 2) {
+        streakPill.classList.remove("hidden");
+        streakPill.textContent = `🔥 ${state.streak}`;
+      } else {
+        streakPill.classList.add("hidden");
+      }
+    }
+
+    function renderChips() {
+      const missCount = CARDS.filter(c => state.status[c.id] === "miss").length;
+      const okCount = CARDS.filter(c => state.status[c.id] === "ok").length;
+      chipsRow.innerHTML = "";
+
+      const defs = [
+        { key: "all", label: `All (${CARDS.length})` },
+        { key: "miss", label: `Revise Again (${missCount})`, cls: "revise-chip" },
+        { key: "ok", label: `Mastered (${okCount})` },
+        ...getTopics().map(t => ({ key: t, label: t }))
+      ];
+
+      defs.forEach(d => {
+        const btn = el("button", `chip ${d.cls || ""} ${activeFilter === d.key ? "active" : ""}`, d.label);
+        btn.addEventListener("click", () => buildDeck(d.key, false));
+        chipsRow.appendChild(btn);
+      });
+    }
+
+    function renderEmptyState() {
+      const card = el("div", "card summary");
+      const emoji = activeFilter === "miss" ? "⚡" : "📜";
+      card.appendChild(el("div", "summary-emoji", emoji));
+
+      if (activeFilter === "miss") {
+        card.appendChild(el("h2", "", "All Clear, Swa!"));
+        card.appendChild(el("p", "", "Zero spells waiting in Revise Again right now. Pure magic!"));
+      } else {
+        card.appendChild(el("h2", "", "No scrolls here yet"));
+        card.appendChild(el("p", "", "Mark a card as mastered or pick another filter to keep revising, Swa."));
+      }
+
+      const actions = el("div", "summary-actions");
+      const allBtn = el("button", "btn btn-primary", "Study All Spells");
+      allBtn.addEventListener("click", () => buildDeck("all", false));
+      actions.appendChild(allBtn);
+      card.appendChild(actions);
+
+      stage.appendChild(card);
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+      navRow.classList.add("hidden");
+    }
+
+    function renderSummary() {
+      const missIds = CARDS.filter(c => state.status[c.id] === "miss").map(c => c.id);
+      const okCount = CARDS.filter(c => state.status[c.id] === "ok").length;
+
+      const card = el("div", "card summary");
+      card.appendChild(el("div", "summary-emoji", missIds.length === 0 ? "🏆" : "⚡"));
+      card.appendChild(
+        el("h2", "", missIds.length === 0 ? "Outstanding O.W.L., Swa!" : "Brilliant Practice, Swa!")
+      );
+      card.appendChild(
+        el(
+          "p",
+          "",
+          missIds.length === 0
+            ? "You mastered every single spell in this book, Swa. Walk into that exam like you own Hogwarts!"
+            : `So proud of you, Swa! Give those ${missIds.length} card${missIds.length > 1 ? "s" : ""} one more pass and you'll ace every mark.`
+        )
+      );
+
+      const stats = el("div", "summary-stats");
+      const okBox = el("div", "sum-box ok");
+      okBox.appendChild(el("div", "sum-num", String(okCount)));
+      okBox.appendChild(el("div", "sum-label", "Mastered"));
+
+      const missBox = el("div", "sum-box miss");
+      missBox.appendChild(el("div", "sum-num", String(missIds.length)));
+      missBox.appendChild(el("div", "sum-label", "Revise Again"));
+
+      const ptsBox = el("div", "sum-box pts");
+      ptsBox.appendChild(el("div", "sum-num", String(state.points)));
+      ptsBox.appendChild(el("div", "sum-label", "House Pts"));
+
+      stats.append(okBox, missBox, ptsBox);
+      card.appendChild(stats);
+
+      const actions = el("div", "summary-actions");
+      if (missIds.length > 0) {
+        const retryBtn = el(
+          "button",
+          "btn btn-miss",
+          `↻ Revise ${missIds.length} Missed Card${missIds.length > 1 ? "s" : ""} →`
+        );
+        retryBtn.addEventListener("click", () => buildDeck("miss", true));
+        actions.appendChild(retryBtn);
+      }
+
+      const shufBtn = el("button", "btn btn-primary", "Shuffle & Retest All");
+      shufBtn.addEventListener("click", () => buildDeck("all", true));
+      actions.appendChild(shufBtn);
+
+      card.appendChild(actions);
+      stage.appendChild(card);
+
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+      navRow.classList.add("hidden");
+    }
+
+    function renderCardFront(data) {
+      const card = el("div", "card");
+
+      // Meta row
+      const meta = el("div", "card-meta");
+      const left = el("div", "meta-left");
+      left.appendChild(el("span", "badge", data.topic));
+
+      const st = state.status[data.id];
+      if (st === "ok") {
+        left.appendChild(el("span", "badge badge-ok", "Mastered ✓"));
+      } else if (st === "miss") {
+        const count = state.misses[data.id] || 1;
+        left.appendChild(el("span", "badge badge-miss", `Revise ×${count}`));
+      }
+
+      meta.appendChild(left);
+      meta.appendChild(el("span", "counter", `${index + 1} of ${deck.length}`));
+      card.appendChild(meta);
+
+      // Question title + prompt
+      card.appendChild(el("h2", "card-title", data.title));
+      card.appendChild(el("p", "card-prompt", data.prompt));
+
+      // Sample Input / Output
+      const io = el("div", "io-grid");
+      const inBox = el("div", "io-box");
+      inBox.appendChild(el("div", "io-label", "Sample Input"));
+      inBox.appendChild(el("div", "io-value", data.sampleInput));
+
+      const outBox = el("div", "io-box");
+      outBox.appendChild(el("div", "io-label", "Sample Output"));
+      outBox.appendChild(el("div", "io-value", data.sampleOutput));
+
+      io.append(inBox, outBox);
+      card.appendChild(io);
+
+      if (data.extraExample) {
+        card.appendChild(el("div", "io-extra", data.extraExample));
+      }
+
+      // Hint toggle
+      const hintBtn = el("button", "hint-btn", showHint ? "Hide hint" : "Need a whisper hint? ✨");
+      hintBtn.addEventListener("click", () => {
+        showHint = !showHint;
+        render();
+      });
+      card.appendChild(hintBtn);
+
+      if (showHint) {
+        card.appendChild(el("div", "hint-box", data.hint));
+      }
+
+      stage.appendChild(card);
+
+      // Dock: Reveal Answer
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+      const revealBtn = el("button", "btn btn-primary", "Revelio Answer ✨");
+      revealBtn.addEventListener("click", () => {
+        flipped = true;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      dockInner.appendChild(revealBtn);
+    }
+
+    function renderCardBack(data) {
+      const card = el("div", "card");
+
+      // Header
+      const header = el("div", "back-header");
+      header.appendChild(el("h2", "back-title", data.title));
+      const backBtn = el("button", "flip-back-btn", "← Question");
+      backBtn.addEventListener("click", () => {
+        flipped = false;
+        render();
+      });
+      header.appendChild(backBtn);
+      card.appendChild(header);
+
+      card.appendChild(el("div", "mini-io", `${data.sampleInput}  →  ${data.sampleOutput}`));
+
+      // Key variables strip (bold!)
+      const varsStrip = el("div", "vars-strip");
+      varsStrip.appendChild(el("div", "vars-label", "Key Variables & Starting Values"));
+      const varsList = el("div", "vars-list");
+      data.vars.forEach(v => varsList.appendChild(el("span", "var-pill", v)));
+      varsStrip.appendChild(varsList);
+      card.appendChild(varsStrip);
+
+      // Legend
+      const legend = el("div", "legend");
+      const l1 = el("span", "legend-item");
+      l1.appendChild(el("span", "swatch swatch-var"));
+      l1.appendChild(el("strong", "", "Bold = Variables / Setup"));
+      const l2 = el("span", "legend-item");
+      l2.appendChild(el("span", "swatch swatch-logic"));
+      l2.appendChild(el("span", "", "Core Logic"));
+      legend.append(l1, l2);
+      card.appendChild(legend);
+
+      // Segmented toggle
+      const seg = el("div", "segmented");
+      const coreBtn = el("button", `seg-btn ${codeView === "core" ? "active" : ""}`, "Core Logic Only");
+      const fullBtn = el("button", `seg-btn ${codeView === "full" ? "active" : ""}`, "Full Java Code");
+      coreBtn.addEventListener("click", () => { codeView = "core"; render(); });
+      fullBtn.addEventListener("click", () => { codeView = "full"; render(); });
+      seg.append(coreBtn, fullBtn);
+      card.appendChild(seg);
+
+      // Highlighted code lines
+      const codeWrap = el("div", "code-wrap");
+      const lines = codeView === "core" ? data.core : data.full;
+      lines.forEach(line => {
+        const div = el("div", `code-line ${line.type}`, line.type === "blank" ? " " : line.text);
+        codeWrap.appendChild(div);
+      });
+      card.appendChild(codeWrap);
+
+      // Dry-run trace
+      const traceBtn = el("button", "section-toggle");
+      traceBtn.appendChild(el("span", "", `Dry-Run Trace (${data.sampleInput})`));
+      traceBtn.appendChild(el("span", "", traceOpen ? "−" : "+"));
+      traceBtn.addEventListener("click", () => {
+        traceOpen = !traceOpen;
+        render();
+      });
+      card.appendChild(traceBtn);
+
+      if (traceOpen) {
+        const scroll = el("div", "trace-scroll");
+        const table = el("table");
+        const thead = el("thead");
+        const hrow = el("tr");
+        data.traceHeaders.forEach(h => hrow.appendChild(el("th", "", h)));
+        thead.appendChild(hrow);
+
+        const tbody = el("tbody");
+        data.traceRows.forEach(r => {
+          const tr = el("tr");
+          r.forEach(cell => tr.appendChild(el("td", "", cell)));
+          tbody.appendChild(tr);
+        });
+        table.append(thead, tbody);
+        scroll.appendChild(table);
+        card.appendChild(scroll);
+      }
+
+      // Exam gotcha
+      const gotcha = el("div", "gotcha");
+      gotcha.appendChild(el("strong", "", "Owl tip: "));
+      gotcha.appendChild(document.createTextNode(data.gotcha));
+      card.appendChild(gotcha);
+
+      stage.appendChild(card);
+
+      // Dock: Revise Again / Got it
+      dockInner.className = "dock-inner two";
+      dockInner.innerHTML = "";
+      const missBtn = el("button", "btn btn-miss", "↻ Revise Again");
+      const okBtn = el("button", "btn btn-ok", "✦ Got it!");
+      missBtn.addEventListener("click", () => markCard(data.id, "miss"));
+      okBtn.addEventListener("click", () => markCard(data.id, "ok"));
+      dockInner.append(missBtn, okBtn);
+    }
+
+    function markCard(id, status) {
+      let gained = 0;
+      state.status[id] = status;
+
+      if (status === "ok") {
+        state.streak = (state.streak || 0) + 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = state.streak >= 3 ? 20 : 10;
+        state.points = (state.points || 0) + gained;
+      } else {
+        state.streak = 0;
+        state.misses[id] = (state.misses[id] || 0) + 1;
+      }
+
+      saveState();
+
+      if (index + 1 < deck.length) {
+        index++;
+        flipped = false;
+        showHint = false;
+      } else {
+        roundDone = true;
+      }
+
+      render(status === "ok");
+      showCheer(status, gained, state.streak);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render(bumpPoints = false) {
+      renderProgress(bumpPoints);
+      renderChips();
+      stage.innerHTML = "";
+
+      if (deck.length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      if (roundDone) {
+        renderSummary();
+        return;
+      }
+
+      navRow.classList.remove("hidden");
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index >= deck.length - 1;
+
+      const data = getCardById(deck[index]);
+      if (flipped) {
+        renderCardBack(data);
+      } else {
+        renderCardFront(data);
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (index > 0) {
+        index--;
+        flipped = false;
+        showHint = false;
+        render();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (index + 1 < deck.length) {
+        index++;
+        flipped = false;
+        showHint = false;
+        render();
+      }
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      buildDeck(activeFilter, true);
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      saveState();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset Swa's mastered counts, revise counts, and House Points?")) return;
+      state.status = {};
+      state.misses = {};
+      state.points = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      saveState();
+      buildDeck("all", false);
+    });
+
+    // Cheer banner dismiss
+    cheerCard.addEventListener("click", hideCheer);
+    document.getElementById("cheerCloseBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideCheer();
+    });
+
+    // Cheat Sheet Modal
+    const cheatModal = document.getElementById("cheatModal");
+    document.getElementById("cheatBtn").addEventListener("click", () => {
+      cheatModal.classList.add("open");
+    });
+    document.getElementById("closeCheatBtn").addEventListener("click", () => {
+      cheatModal.classList.remove("open");
+    });
+    cheatModal.addEventListener("click", (e) => {
+      if (e.target === cheatModal) cheatModal.classList.remove("open");
+    });
+
+    // Keyboard shortcuts for desktop revision
+    document.addEventListener("keydown", (e) => {
+      if (cheatModal.classList.contains("open")) {
+        if (e.key === "Escape") cheatModal.classList.remove("open");
+        return;
+      }
+      if (e.key === "Escape" && cheerCard.classList.contains("show")) {
+        hideCheer();
+        return;
+      }
+      if (e.target.tagName === "BUTTON") return;
+      if (deck.length === 0 || roundDone) return;
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        flipped = !flipped;
+        render();
+      } else if (flipped && e.key === "ArrowLeft") {
+        markCard(deck[index], "miss");
+      } else if (flipped && e.key === "ArrowRight") {
+        markCard(deck[index], "ok");
+      }
+    });
+
+    // Boot
+    loadState();
+    buildDeck("all", false);
+  </script>
+</body>
+</html>
