@@ -1653,6 +1653,7 @@
           <span id="progressText">0 / 5 mastered</span>
           <span class="points-pill" id="pointsPill">✦ 0 pts</span>
           <span class="streak-pill hidden" id="streakPill">🔥 0</span>
+          <button class="sync-btn" id="syncPill" title="Cloud Sync Secret Code">☁ Set Code</button>
         </div>
         <div class="stat-group">
           <span class="stat-ok" id="okCount">✓ 0</span>
@@ -1694,6 +1695,27 @@
   </div>
 
   <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- Secret Code Unlock Gate (0521) -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle" style="align-items:center; background:rgba(12,10,8,0.86); backdrop-filter:blur(6px);">
+    <div class="sheet" style="max-width:360px; text-align:center;">
+      <div class="crest" style="margin:0 auto 10px; width:46px; height:46px;" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px;"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"></path></svg>
+      </div>
+      <h3 id="syncTitle" style="font-family:'Cinzel',Georgia,serif; font-size:20px; margin:0 0 6px;">Swa's Spellbook</h3>
+      <p class="sync-help" id="syncHelpText">Enter the 4-digit secret code to unlock your flashcards &amp; sync your progress to Supabase.</p>
+      <div class="sync-meta-box hidden" id="syncStatusBox" style="text-align:left;"></div>
+      <input type="password" inputmode="numeric" maxlength="4" id="syncCodeInput" class="sync-input" placeholder="••••" autocomplete="off" style="text-align:center; font-size:24px; letter-spacing:0.45em;" />
+      <div class="sync-err" id="syncErr"></div>
+      <div class="sync-actions">
+        <button class="btn btn-primary" id="syncSaveBtn">Unlock &amp; Sync ⚡</button>
+        <button class="chip back-chip hidden" id="syncNowBtn" style="padding:11px;">↻ Sync Now</button>
+        <button class="text-btn hidden" id="syncDisconnectBtn" style="color:var(--miss);">Lock this device</button>
+        <button class="flip-back-btn hidden" id="closeSyncBtn" style="width:100%; padding:10px;">Close</button>
+      </div>
+      <button class="text-btn hidden" id="syncSkipBtn"></button>
+    </div>
+  </div>
 
   <!-- Cheat Sheet Modal -->
   <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
@@ -4608,6 +4630,127 @@ b = next;</code>
     }
 
     const STORAGE_KEY = "java_exam_flashcards_v1";
+    const SYNC_KEY_STORAGE = "swa_sync_key_hash_v1";
+    const SYNC_HINT_STORAGE = "swa_sync_hint_v1";
+    const SYNC_SKIP_STORAGE = "swa_sync_skipped_v1";
+
+    // Public Supabase project URL & publishable key (safe client-side; send ONLY in apikey header!)
+    const SUPABASE_URL = "https://tcprpxnuxdkipcearaed.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_O4OlVJFIlTMiPiJr4XVvdA_hd99fBNA";
+
+    let syncKeyHash = null;
+    let syncLabel = "";
+    let syncState = "none"; // "none" | "saving" | "synced" | "offline"
+    let syncPushTimer = null;
+
+    async function hashSyncCode(rawCode) {
+      const normalized = rawCode.trim().toLowerCase();
+      const buf = new TextEncoder().encode("swa-spellbook::" + normalized);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function updateSyncPill(nextState, text) {
+      syncState = nextState;
+      const pill = document.getElementById("syncPill");
+      if (!pill) return;
+      pill.className = "sync-btn";
+      if (nextState === "synced") {
+        pill.classList.add("synced");
+        pill.textContent = text || "☁ Synced ✓";
+      } else if (nextState === "saving") {
+        pill.classList.add("saving");
+        pill.textContent = text || "☁ Saving…";
+      } else if (nextState === "offline") {
+        pill.classList.add("offline");
+        pill.textContent = text || "☁ Offline";
+      } else {
+        pill.textContent = text || "☁ Set Code";
+      }
+    }
+
+    async function callSupabaseRpc(fnName, bodyObj) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    function loadSyncMeta() {
+      try {
+        syncKeyHash = localStorage.getItem(SYNC_KEY_STORAGE) || null;
+        syncLabel = localStorage.getItem(SYNC_HINT_STORAGE) || "";
+      } catch (e) {}
+      if (syncKeyHash) updateSyncPill("saving", "☁ Syncing…");
+      else updateSyncPill("none", "☁ Set Code");
+    }
+
+    async function pullFromCloud(hash, silent = true) {
+      if (!hash) return null;
+      try {
+        const rows = await callSupabaseRpc("get_flashcard_progress", { p_key_hash: hash });
+        if (Array.isArray(rows) && rows.length > 0) {
+          const row = rows[0];
+          state.status = row.status && typeof row.status === "object" ? row.status : {};
+          state.misses = row.misses && typeof row.misses === "object" ? row.misses : {};
+          state.added = row.added && typeof row.added === "object" ? row.added : {};
+          state.newMiss = row.new_miss && typeof row.new_miss === "object" ? row.new_miss : {};
+          state.points = Number.isFinite(row.points) ? row.points : 0;
+          state.streak = Number.isFinite(row.streak) ? row.streak : 0;
+          state.bestStreak = Number.isFinite(row.best_streak) ? row.best_streak : 0;
+          if (row.theme === "dark" || row.theme === "light") applyTheme(row.theme);
+          saveLocalOnly();
+          updateSyncPill("synced");
+          render();
+          return row;
+        }
+        updateSyncPill("synced");
+        return null;
+      } catch (err) {
+        updateSyncPill("offline");
+        if (!silent) throw err;
+        return undefined;
+      }
+    }
+
+    async function pushToCloud(hash, silent = true) {
+      if (!hash) return false;
+      updateSyncPill("saving");
+      try {
+        await callSupabaseRpc("save_flashcard_progress", {
+          p_key_hash: hash,
+          p_status: state.status || {},
+          p_misses: state.misses || {},
+          p_added: state.added || {},
+          p_new_miss: state.newMiss || {},
+          p_points: state.points || 0,
+          p_streak: state.streak || 0,
+          p_best_streak: state.bestStreak || 0,
+          p_theme: state.theme === "dark" ? "dark" : "light"
+        });
+        updateSyncPill("synced");
+        return true;
+      } catch (err) {
+        updateSyncPill("offline");
+        if (!silent) throw err;
+        return false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!syncKeyHash) return;
+      updateSyncPill("saving");
+      if (syncPushTimer) clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(() => {
+        pushToCloud(syncKeyHash, true);
+      }, 280);
+    }
 
     // App State
     let state = {
@@ -4678,10 +4821,15 @@ b = next;</code>
       applyTheme(state.theme);
     }
 
-    function saveState() {
+    function saveLocalOnly() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function saveState() {
+      saveLocalOnly();
+      scheduleCloudPush();
     }
 
     function applyTheme(theme) {
@@ -5704,6 +5852,10 @@ b = next;</code>
 
     // Keyboard shortcuts for desktop revision
     document.addEventListener("keydown", (e) => {
+      if (syncModal.classList.contains("open")) {
+        if (e.key === "Escape") closeSyncModal();
+        return;
+      }
       if (cheatModal.classList.contains("open")) {
         if (e.key === "Escape") cheatModal.classList.remove("open");
         return;
@@ -5726,9 +5878,144 @@ b = next;</code>
       }
     });
 
+    // Secret Code Gate (hardcoded 0521) + Supabase Auto-Sync
+    const UNLOCK_CODE = "0521";
+    const syncModal = document.getElementById("syncModal");
+    const syncPill = document.getElementById("syncPill");
+    const syncCodeInput = document.getElementById("syncCodeInput");
+    const syncErr = document.getElementById("syncErr");
+    const syncStatusBox = document.getElementById("syncStatusBox");
+    const syncHelpText = document.getElementById("syncHelpText");
+    const syncNowBtn = document.getElementById("syncNowBtn");
+    const syncDisconnectBtn = document.getElementById("syncDisconnectBtn");
+    const closeSyncBtn = document.getElementById("closeSyncBtn");
+    const syncSaveBtn = document.getElementById("syncSaveBtn");
+
+    function openSyncModal() {
+      syncErr.textContent = "";
+      syncCodeInput.value = "";
+      if (syncKeyHash) {
+        // Already unlocked: show status & sync controls
+        syncHelpText.classList.add("hidden");
+        syncCodeInput.classList.add("hidden");
+        syncSaveBtn.classList.add("hidden");
+        syncStatusBox.classList.remove("hidden");
+        syncStatusBox.textContent = `Unlocked ✓ · Cloud Status: ${syncState === "synced" ? "Synced with Supabase" : syncState === "offline" ? "Offline (saved locally)" : "Syncing…"}. All your cards, House Points & streaks auto-save!`;
+        syncNowBtn.classList.remove("hidden");
+        syncDisconnectBtn.classList.remove("hidden");
+        closeSyncBtn.classList.remove("hidden");
+      } else {
+        // Locked gate: must enter 0521
+        syncHelpText.classList.remove("hidden");
+        syncCodeInput.classList.remove("hidden");
+        syncSaveBtn.classList.remove("hidden");
+        syncStatusBox.classList.add("hidden");
+        syncNowBtn.classList.add("hidden");
+        syncDisconnectBtn.classList.add("hidden");
+        closeSyncBtn.classList.add("hidden");
+      }
+      syncModal.classList.add("open");
+      if (!syncKeyHash) setTimeout(() => syncCodeInput.focus(), 100);
+    }
+
+    function closeSyncModal() {
+      if (!syncKeyHash) return; // keep gate locked until code entered
+      syncModal.classList.remove("open");
+    }
+
+    async function handleSyncConnect() {
+      const raw = syncCodeInput.value.trim();
+      if (raw !== UNLOCK_CODE) {
+        syncErr.textContent = "Wrong code, try again! (Hint: 4 digits)";
+        syncCodeInput.value = "";
+        syncCodeInput.focus();
+        return;
+      }
+      syncErr.textContent = "";
+      syncSaveBtn.disabled = true;
+      syncSaveBtn.textContent = "Unlocking…";
+      try {
+        const hash = await hashSyncCode(UNLOCK_CODE);
+        syncKeyHash = hash;
+        syncLabel = "0521";
+        try {
+          localStorage.setItem(SYNC_KEY_STORAGE, hash);
+          localStorage.setItem(SYNC_HINT_STORAGE, syncLabel);
+        } catch (e) {}
+
+        const existing = await pullFromCloud(hash, true);
+        if (existing === null) {
+          await pushToCloud(hash, true);
+        }
+        closeSyncModal();
+        showSyncToast(
+          existing ? "Welcome back, Swa!" : "Spellbook Unlocked!",
+          existing ? "Synced your saved progress from Supabase ✨" : "Your progress now auto-saves to Supabase ⚡"
+        );
+      } catch (err) {
+        // Unlock still succeeds offline using localStorage cache
+        updateSyncPill("offline");
+        closeSyncModal();
+      } finally {
+        syncSaveBtn.disabled = false;
+        syncSaveBtn.textContent = "Unlock & Sync ⚡";
+      }
+    }
+
+    function showSyncToast(title, msg) {
+      hideCheer();
+      cheerCard.className = "cheer-card ok";
+      document.getElementById("cheerIcon").textContent = "☁️";
+      document.getElementById("cheerTitle").textContent = title;
+      document.getElementById("cheerMsg").textContent = msg;
+      document.getElementById("cheerTag").textContent = "Supabase Cloud Sync Active ✓";
+      cheerBar.style.animation = "none";
+      void cheerCard.offsetWidth;
+      cheerBar.style.animation = "";
+      cheerCard.classList.add("show");
+      cheerTimer = setTimeout(() => {
+        cheerCard.classList.remove("show");
+        cheerTimer = null;
+      }, 2800);
+    }
+
+    syncPill.addEventListener("click", openSyncModal);
+    closeSyncBtn.addEventListener("click", closeSyncModal);
+    syncModal.addEventListener("click", (e) => {
+      if (e.target === syncModal && syncKeyHash) closeSyncModal();
+    });
+    syncSaveBtn.addEventListener("click", handleSyncConnect);
+    syncCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSyncConnect();
+    });
+    syncNowBtn.addEventListener("click", async () => {
+      if (!syncKeyHash) return;
+      await pullFromCloud(syncKeyHash, true);
+      closeSyncModal();
+    });
+    syncDisconnectBtn.addEventListener("click", () => {
+      if (!confirm("Lock this device? (Your Supabase progress stays safe!)")) return;
+      syncKeyHash = null;
+      syncLabel = "";
+      try {
+        localStorage.removeItem(SYNC_KEY_STORAGE);
+        localStorage.removeItem(SYNC_HINT_STORAGE);
+      } catch (e) {}
+      updateSyncPill("none", "🔒 Locked");
+      openSyncModal();
+    });
+
     // Boot
     loadState();
+    loadSyncMeta();
     buildDeck("all", false);
+
+    if (syncKeyHash) {
+      pullFromCloud(syncKeyHash, true);
+    } else {
+      updateSyncPill("none", "🔒 Locked");
+      openSyncModal();
+    }
   </script>
 </body>
 </html>
