@@ -1006,7 +1006,7 @@
       padding: 20px 20px 18px;
       text-align: center;
       overflow: hidden;
-      pointer-events: auto;
+      pointer-events: none;
       cursor: pointer;
       transform: translateY(20px) scale(0.84);
       opacity: 0;
@@ -1014,6 +1014,7 @@
     }
 
     .cheer-card.show {
+      pointer-events: auto;
       transform: translateY(-28px) scale(1);
       opacity: 1;
     }
@@ -3167,7 +3168,7 @@ b = next;</code>
     let codeView = "core";    // "core" | "full"
     let traceOpen = true;
     let roundDone = false;
-    let pickedOptions = new Set(); // selected MCQ option indices for current card
+    let quizPicks = new Map();     // card id -> option indices picked in this deck
 
     const stage = document.getElementById("stage");
     const dockInner = document.getElementById("dockInner");
@@ -3242,7 +3243,6 @@ b = next;</code>
         buildDeck("all", false);
       } else {
         objCategory = null; // show JAVA / OOP / DSA picker
-        pickedOptions = new Set();
         flipped = false;
         roundDone = false;
         render();
@@ -3255,6 +3255,7 @@ b = next;</code>
     }
 
     function buildDeck(filter, shouldShuffle = false) {
+      quizPicks = new Map();
       activeFilter = filter;
       let ids = getFilteredIds(filter);
       if (shouldShuffle) ids = shuffleArray(ids);
@@ -3263,7 +3264,7 @@ b = next;</code>
       flipped = false;
       showHint = false;
       roundDone = false;
-      pickedOptions = new Set();
+      
       render();
     }
 
@@ -3580,8 +3581,68 @@ b = next;</code>
       navRow.classList.add("hidden");
     }
 
+    function isSolved(data) {
+      const picks = quizPicks.get(data.id);
+      return !!picks && data.correctIndices.every(i => picks.has(i));
+    }
+
+    // Score an objective question the moment an option is tapped.
+    function pickOption(data, i) {
+      if (isSolved(data)) return;
+      const picks = quizPicks.get(data.id) || new Set();
+      if (picks.has(i)) return;
+      const hadWrong = [...picks].some(p => !data.correctIndices.includes(p));
+      picks.add(i);
+      quizPicks.set(data.id, picks);
+
+      let gained = false;
+      if (!data.correctIndices.includes(i)) {
+        if (!hadWrong) {
+          state.status[data.id] = "miss";
+          state.misses[data.id] = (state.misses[data.id] || 0) + 1;
+          state.streak = 0;
+          saveState();
+        }
+      } else if (isSolved(data) && !hadWrong && state.status[data.id] !== "ok") {
+        state.status[data.id] = "ok";
+        state.streak = (state.streak || 0) + 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.points = (state.points || 0) + (state.streak >= 3 ? 20 : 10);
+        saveState();
+        gained = true;
+      }
+
+      render(gained);
+      if (gained) burstSparkles("ok");
+      if (isSolved(data)) {
+        const box = stage.querySelector(".obj-explain");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function goNextQuestion() {
+      if (index + 1 < deck.length) {
+        index++;
+        flipped = false;
+        showHint = false;
+      } else {
+        roundDone = true;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextQuestionButton() {
+      const btn = el("button", "btn btn-primary", index + 1 < deck.length ? "Next →" : "Finish ✨");
+      btn.addEventListener("click", goNextQuestion);
+      return btn;
+    }
+
     function renderObjectiveFront(data) {
+      const picks = quizPicks.get(data.id) || new Set();
+      const solved = isSolved(data);
       const card = el("div", "card");
+      if (picks.size) card.style.animation = "none"; // no re-entry animation on each tap
 
       const meta = el("div", "card-meta");
       const left = el("div", "meta-left");
@@ -3606,19 +3667,25 @@ b = next;</code>
       const letters = ["A", "B", "C", "D", "E"];
       data.options.forEach((optText, i) => {
         let cls = "mcq-opt";
-        if (pickedOptions.has(i)) {
+        if (picks.has(i)) {
           cls += data.correctIndices.includes(i) ? " picked-ok" : " picked-bad";
         }
         const optBtn = el("button", cls);
         optBtn.appendChild(el("span", "mcq-letter", letters[i] || String(i + 1)));
         optBtn.appendChild(el("span", "", optText));
-        optBtn.addEventListener("click", () => {
-          pickedOptions.add(i);
-          render();
-        });
+        optBtn.addEventListener("click", () => pickOption(data, i));
         list.appendChild(optBtn);
       });
       card.appendChild(list);
+
+      if (solved) {
+        const why = el("div", "obj-explain");
+        why.style.marginTop = "12px";
+        why.style.scrollMarginBottom = "170px";
+        why.appendChild(el("strong", "", "Owl explanation: "));
+        why.appendChild(document.createTextNode(data.explain));
+        card.appendChild(why);
+      }
 
       stage.appendChild(card);
 
@@ -3630,7 +3697,7 @@ b = next;</code>
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      dockInner.appendChild(revealBtn);
+      dockInner.appendChild(solved ? nextQuestionButton() : revealBtn);
     }
 
     function renderObjectiveBack(data) {
@@ -3661,6 +3728,14 @@ b = next;</code>
       card.appendChild(explain);
 
       stage.appendChild(card);
+
+      // Already scored by tapping: just move on, so it is not counted twice.
+      if (quizPicks.has(data.id)) {
+        dockInner.className = "dock-inner";
+        dockInner.innerHTML = "";
+        dockInner.appendChild(nextQuestionButton());
+        return;
+      }
 
       dockInner.className = "dock-inner two";
       dockInner.innerHTML = "";
@@ -3845,7 +3920,6 @@ b = next;</code>
         index++;
         flipped = false;
         showHint = false;
-        pickedOptions = new Set();
       } else {
         roundDone = true;
       }
@@ -3898,7 +3972,6 @@ b = next;</code>
         index--;
         flipped = false;
         showHint = false;
-        pickedOptions = new Set();
         render();
       }
     });
@@ -3908,7 +3981,6 @@ b = next;</code>
         index++;
         flipped = false;
         showHint = false;
-        pickedOptions = new Set();
         render();
       }
     });
