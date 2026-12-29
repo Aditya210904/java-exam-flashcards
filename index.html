@@ -1588,7 +1588,15 @@
       color: var(--gold-bright);
     }
 
-  </style>
+      .obj-code { overflow-x: hidden; white-space: normal; }
+    .obj-code > div, .code-line { white-space: pre-wrap !important; overflow-wrap: anywhere; min-width: 0 !important; }
+    .code-wrap { overflow-x: hidden; }
+    .obj-explain { white-space: pre-line; }
+      .mcq-tag { margin-left: auto; flex-shrink: 0; align-self: center; font-size: 10.5px; font-weight: 800; }
+    /* long answer options wrap on narrow phones */
+  .mcq-opt { overflow-wrap: anywhere; }
+  .mcq-opt > * { min-width: 0; overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
   <div class="magic-sky" aria-hidden="true">
@@ -1636,7 +1644,7 @@
 
     <div class="mode-tabs" role="tablist" aria-label="Study mode">
       <button class="mode-tab active" id="tabCoding" role="tab" aria-selected="true">⚡ Coding (8)</button>
-      <button class="mode-tab" id="tabObjective" role="tab" aria-selected="false">📜 Objective (51)</button>
+      <button class="mode-tab" id="tabObjective" role="tab" aria-selected="false">📜 Objective (128)</button>
     </div>
 
     <section class="progress-wrap">
@@ -2203,8 +2211,8 @@ b = next;</code>
     ];
 
     // =========================================================================
-    // OBJECTIVE FLASHCARDS (Q1..Q47 + Page 34+ Q1, Q3, Q8, Q10 = 51 cards)
-    // Categories: JAVA (16), OOP (8), DSA (27)
+    // OBJECTIVE FLASHCARDS (Q1..Q47 + Page 34+ Q1, Q3, Q8, Q10 = 51 cards, + P39/P40 = 57)
+    // Categories: JAVA (47), OOP (33), DSA (48); isNew = not yet studied
     // =========================================================================
     const OBJECTIVE_CARDS = [
   {
@@ -3101,6 +3109,1459 @@ b = next;</code>
       0
     ],
     "explain": "Pass 1 bubbles 21 to end: 14, 15, 6, 2, 21. Pass 2 bubbles 15 to 2nd-last: 14, 6, 2, 15, 21!"
+  },
+  {
+    "id": "obj-p39-q14",
+    "num": "P39 · Q14",
+    "cat": "DSA",
+    "q": "What will the linked list contain after updateList runs? (LinkedList and Node are already implemented.)",
+    "code": "LinkedList linkedList = new LinkedList();\nlinkedList.addAtEnd(\"1\");\nlinkedList.addAtEnd(\"2\");\nlinkedList.addAtEnd(\"3\");\nlinkedList.addAtEnd(\"4\");\nlinkedList.addAtEnd(\"5\");\nupdateList(linkedList.getHead());\nlinkedList.display();\n\npublic static void updateList(Node head) {\n  Node temp = head;\n  while (temp.getNext().getNext() != null) {\n    int val = Integer.parseInt(temp.getNext().getData());\n    temp = temp.getNext();\n    val += Integer.parseInt(temp.getData());\n    temp.setData(\"\" + val);\n  }\n  head.setData(temp.getData());\n}",
+    "options": [
+      "1, 4, 6, 8, 5",
+      "8, 4, 6, 8, 5",
+      "3, 5, 7, 9, 5",
+      "8, 4, 6, 8, 10"
+    ],
+    "answer": "8, 4, 6, 8, 5",
+    "correctIndices": [
+      1
+    ],
+    "explain": "val reads the next node's value BEFORE temp moves to it, then adds that same value again, so nodes 2, 3 and 4 double to 4, 6, 8. The loop stops at node 4, and the head takes its value (8). Node 5 is unchanged."
+  },
+  {
+    "id": "obj-p39-q15",
+    "num": "P39 · Q15",
+    "cat": "JAVA",
+    "q": "Which values are printed, in order? (println puts each on its own line.)",
+    "code": "double arrNum[] = {10.5, 5.0, 15.0, 3.5, 2.5};\nfor (int i = 0; i < arrNum.length; i = i + 2) {\n  arrNum[i] = arrNum[i] + i;\n}\nfor (int i = 0; i < arrNum.length; i++) {\n  System.out.println(arrNum[i] + \" \");\n}",
+    "options": [
+      "10.5 5.0 15.0 3.5 2.5",
+      "10.5 6.0 17.0 6.5 6.5",
+      "10.5 5.0 17.0 3.5 6.5",
+      "11.5 5.0 18.0 3.5 7.5"
+    ],
+    "answer": "10.5 5.0 17.0 3.5 6.5",
+    "correctIndices": [
+      2
+    ],
+    "explain": "The first loop steps by 2, so only indexes 0, 2 and 4 change: 10.5+0, 15.0+2 = 17.0, 2.5+4 = 6.5."
+  },
+  {
+    "id": "obj-p39-q18",
+    "num": "P39 · Q18",
+    "cat": "OOP",
+    "q": "What is the output?",
+    "code": "class Parent {\n  private int num1 = 5;\n  public int modifyNum() {\n    return ++num1;\n  }\n}\nclass Child extends Parent {\n  private int num2 = 10;\n  public int modifyNum() {\n    this.num2 = this.num2 + super.modifyNum();\n    return num2;\n  }\n}\n// in main:\nParent parent = new Child();\nSystem.out.println(parent.modifyNum());",
+    "options": [
+      "6",
+      "15",
+      "16",
+      "Compilation error"
+    ],
+    "answer": "16",
+    "correctIndices": [
+      2
+    ],
+    "explain": "The object is a Child, so Child's modifyNum() runs (runtime polymorphism). super.modifyNum() pre-increments num1 to 6, then num2 = 10 + 6 = 16."
+  },
+  {
+    "id": "obj-p39-q21",
+    "num": "P40 · Q21",
+    "cat": "JAVA",
+    "q": "What is the output?",
+    "code": "int num1 = 9;\ndouble num2 = 4.5;\nfloat num3 = 2F;\nint res = num1 + (int) (num2 / num3);\nSystem.out.println(res);",
+    "options": [
+      "11",
+      "11.25",
+      "12",
+      "Compilation error"
+    ],
+    "answer": "11",
+    "correctIndices": [
+      0
+    ],
+    "explain": "4.5 / 2 = 2.25. The (int) cast drops the decimals to give 2, and 9 + 2 = 11."
+  },
+  {
+    "id": "obj-p39-q22",
+    "num": "P40 · Q22",
+    "cat": "JAVA",
+    "q": "What is the output?",
+    "code": "char ch = '*';\nswitch (ch) {\n  case '#': System.out.println(\"#\");\n  case '*': System.out.println(\"*\");\n  case '$': System.out.println(\"$\");\n    break;\n  default: System.out.println(\"no match\");\n}",
+    "options": [
+      "*",
+      "* then $",
+      "# then * then $",
+      "* then $ then no match"
+    ],
+    "answer": "* then $",
+    "correctIndices": [
+      1
+    ],
+    "explain": "Execution starts at case '*'. It has no break, so it falls through to case '$', where break exits the switch."
+  },
+  {
+    "id": "obj-p39-q24",
+    "num": "P40 · Q24",
+    "cat": "JAVA",
+    "q": "What is the output?",
+    "code": "public class Tester {\n  private static final int MAX_VAL;\n  static {\n    MAX_VAL = 100;\n    System.out.println(\"Static\");\n  }\n  public static void main(String args[]) {\n    System.out.println(\"main\");\n    System.out.println(MAX_VAL + \"\");\n    System.out.println(\"end\");\n  }\n}",
+    "options": [
+      "main, 100, end",
+      "main, Static, 100, end",
+      "Static, main, 100, end",
+      "Compilation error"
+    ],
+    "answer": "Static, main, 100, end",
+    "correctIndices": [
+      2
+    ],
+    "explain": "A static block runs once when the class is loaded, before main(). A static final variable may be assigned inside a static block."
+  },
+  {
+    "id": "obj-q48",
+    "num": "Q48",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Student {\n  protected int rollNo;\n  protected String studentName;\n  public Student() {\n    this.rollNo = 1001;\n    this.studentName = \"Roger\";\n  }\n  public Student(int rollNo, String studentName) {\n    this.rollNo = rollNo;\n    this.studentName = studentName;\n  }\n  protected void display() {\n    System.out.println(this.rollNo + \" \" + this.studentName);\n  }\n}\nclass Hostelite extends Student {\n  private int hostelId;\n  private String blockName;\n  public Hostelite( int hostelId, String blockName) {\n    this.hostelId = hostelId;\n    this.blockName = blockName;\n  }\n  public void display() {\n    super.display();\n    System.out.println(this.hostelId + \" \" + this.blockName);\n  }\n  public static void main(String[] args) {\n    Hostelite ben = new Hostelite( 2001, \"Arthur\");\n    ben.display();\n  }\n}",
+    "options": [
+      "Compilation error: Student's constructor is not invoked",
+      "1001 Roger, then 2001 Arthur",
+      "0 null, then 2001 Arthur",
+      "2001 Arthur, then 1001 Roger"
+    ],
+    "answer": "1001 Roger, then 2001 Arthur",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. new Hostelite(2001, \"Arthur\") runs the Hostelite constructor.\n2. It does not call super(...), so Java inserts super() as its first step.\n3. Student() sets rollNo = 1001 and studentName = \"Roger\".\n4. The child then sets hostelId = 2001 and blockName = \"Arthur\".\n5. display() calls super.display() (1001 Roger), then prints 2001 Arthur.\nRemember: a parent constructor always runs before the child's body."
+  },
+  {
+    "id": "obj-q49",
+    "num": "Q49",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What should replace //Line1 to get the output 26?",
+    "code": "class ClassA{\n  private int num;\n  public ClassA(int num){\n    this.num=num;\n  }\n  public void setNum(int num){\n    this.num=num;\n  }\n  public int method1(int var){\n    return var+this.num;\n  }\n}\nclass ClassB{\n  private ClassA refA;\n  private int num1;\n  public ClassB(ClassA refA){\n    this.refA=refA;\n    this.num1=10;\n  }\n  public int method3(int val){\n    this.refA.setNum(this.num1+val);\n    return ________;   //Line1\n  }\n}\nclass Tester{\n    public static void main(String[] args){\n      ClassA objA=new ClassA(5);\n      ClassB objB=new ClassB(objA);\n      System.out.println(objB.method3(3));\n    }\n  }",
+    "options": [
+      "this.refA.method1(16)+this.num1;",
+      "this.refA.method1(3)+this.num1;",
+      "this.refA.method1(11)+this.num1;",
+      "this.refA.method1(6)+this.num1;"
+    ],
+    "answer": "this.refA.method1(3)+this.num1;",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. objA starts with num = 5, and objB sets num1 = 10.\n2. method3(3) calls setNum(10 + 3), so num changes from 5 to 13.\n3. method1(x) returns x + num, which is x + 13.\n4. We need 26 = x + 13 + num1 = x + 23, so x = 3.\nRemember: objA and refA are the same object, so the change is seen through both."
+  },
+  {
+    "id": "obj-q50",
+    "num": "Q50",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "abstract class PrintRequest {\n  int noOfPages;\n  private double price;\n  public PrintRequest(int noOfPages) {\n    this.noOfPages = noOfPages;\n  }\n  public void setPrice(double price) {\n    this.price = price;\n  }\n  public double getPrice() {\n    return this.price;\n  }\n  public abstract void calculatePrice();\n}\nclass InvitationPrintRequest extends PrintRequest {\n  int noOfCopies;\n  public InvitationPrintRequest(int noOfPages, int noOfCopies) {\n    super(noOfPages);\n    this.noOfCopies = noOfCopies;\n  }\n  public void calculatePrice() {\n    double basicPrice = this.noOfPages * 2;\n    double finalPrice = basicPrice * 50;\n    double discount = this.calculateDiscount(finalPrice);\n    this.setPrice(finalPrice - discount);\n  }\n  public double calculateDiscount(double finalPrice) {\n    double baseDiscount;\n    if (this.noOfCopies >= 25 && this.noOfPages > 15) {\n      baseDiscount = finalPrice * 0.20;\n    } else {\n      baseDiscount = finalPrice * 0.10;\n    }\n    return baseDiscount;\n  }\n  public static void main(String[] args) {\n    InvitationPrintRequest invitationObj = new\n    InvitationPrintRequest(20, 20);\n    invitationObj.calculatePrice();\n    System.out.println(invitationObj.getPrice());\n  }\n}",
+    "options": [
+      "Compilation error: an abstract class cannot have a concrete method",
+      "1800.0",
+      "1600.0",
+      "2000.0"
+    ],
+    "answer": "1800.0",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. basicPrice = 20 pages x 2 = 40.\n2. finalPrice = 40 x 50 = 2000.\n3. The 20% discount needs copies >= 25 AND pages > 15. Copies is only 20, so it is 10%.\n4. The price is 2000 - 200 = 1800.0 (printed with .0 because it is a double).\nWhy not option A: an abstract class can have normal methods."
+  },
+  {
+    "id": "obj-q51",
+    "num": "Q51",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What should replace the println at Line1 to print 'G002 is available for use' and then 'false, true'?",
+    "code": "class ClassRoom {\n  public String classRoomNo;\n  private boolean available;\n  public ClassRoom(String classRoomNo) {\n    this.classRoomNo = classRoomNo;\n    this.available = true;\n  }\n  public boolean getAvailable() {\n    //**\n    return this.available;\n  }\n  public void setAvailable(boolean available) {\n    this.available = available;\n  }\n}\nclass Educator {\n  public void checkClassRoomAvailability(ClassRoom classRoom) {\n    if (classRoom.getAvailable()) {\n      System.out.println(classRoom.classRoomNo + \" is available for use\");\n      classRoom.setAvailable(false);\n    } else {\n      System.out.println(classRoom.classRoomNo + \" is unavailable\");\n    }\n  }\n}\nclass Tester {\n  public static void main(String[] args) {\n    ClassRoom classRoomRef1 = new ClassRoom(\"G002\");\n    ClassRoom classRoomRef2 = new ClassRoom(\"L1002\");\n    new Educator().checkClassRoomAvailability(classRoomRef1);\n    System.out.println(); // Line1\n  }\n}",
+    "options": [
+      "classRoomRef1.getAvailable()+\", \"+classRoomRef2.getAvailable()",
+      "classRoomRef1.getAvailable()+\", \"+classRoomRef1.getAvailable()",
+      "classRoomRef2.getAvailable()+\", \"+classRoomRef1.getAvailable()",
+      "classRoomRef2.getAvailable()+\", \"+classRoomRef2.getAvailable()"
+    ],
+    "answer": "classRoomRef1.getAvailable()+\", \"+classRoomRef2.getAvailable()",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Both rooms start with available = true.\n2. Only classRoomRef1 is checked, so it prints 'G002 is available for use'.\n3. The check then calls setAvailable(false) on that room.\n4. So the next line must print room 1 (false), then room 2 (true).\nRemember: each object has its own copy of an instance variable."
+  },
+  {
+    "id": "obj-q52",
+    "num": "Q52",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is printed for std2? (std1 prints null, null, 0.)",
+    "code": "class Student {\n  public String stdName;\n  public int stdld;\n  public String stdBranch;\n  public Student() {\n  }\n  public Student(String stdName, int studentld, String stdBranch) {\n    this.stdName = stdName;\n    stdld = studentld;\n    stdBranch = stdBranch;\n  }\n}\nclass Demo {\n  public static void main(String args[]) {\n    Student std1 = new Student();\n    System.out.println(\"stdName:\" + std1.stdName + \", \" + \"stdBranch:\" +\n    std1.stdBranch + \", \" + \"stdld:\" + std1.stdld);\n    Student std2 = new Student(\"John\", 1234, \"CSE\");\n    System.out.println(\"stdName:\" + std2.stdName + \", \" + \"stdBranch:\" +\n    std2.stdBranch + \", \" + \"stdld:\" + std2.stdld);\n  }\n}",
+    "options": [
+      "John, null, 1234",
+      "John, null, 0",
+      "null, null, 0",
+      "John, CSE, 1234"
+    ],
+    "answer": "John, null, 1234",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. The constructor's third parameter has the same name as the field: stdBranch.\n2. Without 'this.', the line stdBranch = stdBranch assigns the parameter to itself.\n3. The field is never changed, so it stays null.\n4. stdName uses this., and stdld has a different name from studentld, so both are set.\nRemember: use this.field when a parameter has the same name."
+  },
+  {
+    "id": "obj-q53",
+    "num": "Q53",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What happens when these tests run with the default JUnit runner?",
+    "code": "class Computation {\n  public int add(int num1, int num2) {\n    return num1 + num2;\n  }\n  public int divide(int num1, int num2) {\n    return num1 / num2;\n  }\n}\npublic class TestComputation {\n  Computation comput = new Computation();\n  @Test\n  public void testAdd1()\n  {\n    int expected = 5;\n    int actual = comput.add(2, 3);\n    Assert.assertEquals(expected, actual);\n  }\n  @Test\n  public void testAdd2() {\n    int expected = 7;\n    int actual = comput.add(2, 5);\n    Assert.assertEquals(expected, actual);\n  }\n}",
+    "options": [
+      "Both tests fail",
+      "testAdd1 fails, testAdd2 passes",
+      "Both tests pass",
+      "testAdd1 passes, testAdd2 fails"
+    ],
+    "answer": "Both tests pass",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. assertEquals(expected, actual) passes when the two values are equal.\n2. testAdd1: add(2, 3) = 5 and expected is 5, so it passes.\n3. testAdd2: add(2, 5) = 7 and expected is 7, so it passes.\n4. divide() is never called, so it affects nothing."
+  },
+  {
+    "id": "obj-q54",
+    "num": "Q54",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the result?",
+    "code": "abstract class Demo\n{\n  public int num;\n  Demo(){\n    num = 10;\n  }\n  abstract public void setNum();\n  abstract final public void getNum();\n}\nclass Test extends Demo\n{\n  public void setNum(int num){\n    this.num = num;\n  }\n  final public void getNum(){\n    System.out.println(\"num = \" + num);\n  }\n  public static void main(String[] args){\n    Test obj = new Test();\n    obj.setNum(30);\n    obj.getNum();\n  }\n}",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "Compilation error"
+    ],
+    "answer": "Compilation error",
+    "correctIndices": [
+      3
+    ],
+    "explain": "1. An abstract method has no body; a subclass must override it.\n2. A final method cannot be overridden.\n3. 'abstract final' asks for both at once, so the compiler rejects it.\n4. Also, setNum(int) has a different parameter list from setNum(), so it does not implement it.\nResult: the program never runs."
+  },
+  {
+    "id": "obj-q55",
+    "num": "Q55",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String args[]){\n    String tempStr = \"ItsAVerySimpleProblem\";\n    tempStr = tempStr.toLowerCase();\n    String tempOne = tempStr.substring(3,tempStr.length()-2);\n    String finalValue = \"\";\n    int index1 = 3;\n    if(tempOne.substring(tempOne.length()-1).equals(\"e\")){\n      for(int counter1 =0;counter1 <tempOne.length()-5;counter1++){\n        finalValue += tempOne.substring(counter1-6);\n      }\n    }\n    else{\n      finalValue += tempOne.substring(index1-2);\n    }\n    System.out.println(finalValue);\n  }\n}",
+    "options": [
+      "avery",
+      "verysimple",
+      "verysimpleprobl",
+      "simple"
+    ],
+    "answer": "verysimpleprobl",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. toLowerCase() gives \"itsaverysimpleproblem\" (21 characters).\n2. substring(3, 19) takes indexes 3 to 18: \"averysimpleprobl\".\n3. Its last letter is 'l', not 'e', so the else block runs.\n4. index1 - 2 = 1, so substring(1) drops the first letter.\nResult: verysimpleprobl.\nRemember: substring's end index is not included."
+  },
+  {
+    "id": "obj-q57",
+    "num": "Q57",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Toy{\n  protected int toyId;\n  protected float price;\n  public Toy(){\n    this.toyId=3001;\n    this.price=100.0f;\n  }\n  protected void displayDetails(){\n    System.out.println(\"Toy Id:\"+this.toyId+\" Price:\"+this.price);\n  }\n}\npublic class SoftToy extends Toy{\n  private int discount;\n  SoftToy(int discount, float price){\n    this.toyId++;\n    this.price=price;\n    this.discount=discount;\n  }\n  public void calculateTotalPrice(){\n    this.price=this.price-(this.price*(float)this.discount)/100;\n  }\n  public static void main(String args[]){\n    Toy car=new Toy();\n    car.displayDetails();\n    SoftToy teddyBear=new SoftToy(10, 300);\n    teddyBear.calculateTotalPrice();\n    teddyBear.displayDetails();\n  }\n}",
+    "options": [
+      "3001 100.0, then 3002 270.0",
+      "3001 100.0, then 3001 270.0",
+      "3002 100.0, then 3002 270.0",
+      "3001 300.0, then 3002 270.0"
+    ],
+    "answer": "3001 100.0, then 3002 270.0",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. car = new Toy() gives id 3001 and price 100.0, which is printed first.\n2. new SoftToy(10, 300) first runs Toy() (id 3001, price 100).\n3. toyId++ makes it 3002, price becomes 300, discount becomes 10.\n4. calculateTotalPrice(): 300 - (300 x 10 / 100) = 270.0.\nNote: the PDF shows (10.300), which is a typo and would not compile."
+  },
+  {
+    "id": "obj-q58",
+    "num": "Q58",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class ClassX {\n  private int val;\n  public ClassX(int val) {\n    this.val = val;\n  }\n  public int method1() {\n    return this.val / 2;\n  }\n}\nclass ClassA {\n  protected static int counter = 0;\n  private int num1;\n  public ClassA(int val1){\n    ClassA.counter += 1;\n    this.num1 = val1;\n  }\n  public int method2() {\n    this.num1 *= 3;\n    return this.num1;\n  }\n  public int getNum1() {\n    return this.num1;\n  }\n}\nclass ClassB extends ClassA {\n  private static int variable = 100;\n  private int num2;\n  private ClassX objX;\n  public ClassB(int val1, int val2, ClassX obj){\n    super(val1);\n    ClassA.counter -= 1;\n    this.num2 = val2 + ClassB.variable;\n    this.objX = obj;\n  }\n  public int method1() {\n    return this.objX.method1() + this.getNum1() + this.num2;\n  }\n}\nclass Tester {\n  public static void main(String args[]){\n    ClassX obj1 = new ClassX(20);\n    ClassB obj2 = new ClassB(15, 20, obj1);\n    System.out.println(obj2.method1() + obj2.method2() +\n    ClassA.counter);\n  }\n}",
+    "options": [
+      "145",
+      "190",
+      "191",
+      "235"
+    ],
+    "answer": "190",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. new ClassB(15, 20, obj1): super(15) sets num1 = 15 and counter = 1, then counter goes back to 0.\n2. num2 = 20 + 100 = 120.\n3. method1() = (20 / 2) + 15 + 120 = 145. It runs first.\n4. method2() then triples num1: 45.\n5. 145 + 45 + counter (0) = 190.\nRemember: + evaluates from left to right."
+  },
+  {
+    "id": "obj-q59",
+    "num": "Q59",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Demo {\n  private static int var1 = 40;\n  final int var3 = 40;\n  private int var2 = 40;\n  public Demo(int var2) {\n    this.var2 = var2;\n    this.var2 = ++this.var2 - var3;\n    Demo.var1 = Demo.var1--;\n    Demo.var1--;\n  }\n  public int method1() {\n    return Demo.var1 + this.var2;\n  }\n  public static void main(String args[]) {\n    Demo.var1--;\n    Demo obj1 = new Demo(40);\n    Demo obj2 = new Demo(30);\n    System.out.println(obj1.method1() + obj2.method1());\n  }\n}",
+    "options": [
+      "66",
+      "70",
+      "64",
+      "76"
+    ],
+    "answer": "66",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. main does var1-- : 40 becomes 39.\n2. var1 = var1-- puts the old value back, so it changes nothing.\n3. obj1: var2 = 40, then ++var2 - 40 = 1. var1 drops to 38.\n4. obj2: var2 = 30, then ++var2 - 40 = -9. var1 drops to 37.\n5. var1 is static, so both objects use 37: (37 + 1) + (37 - 9) = 38 + 28 = 66."
+  },
+  {
+    "id": "obj-q60",
+    "num": "Q60",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Patient {\n  private int patientId;\n  public Patient(int patientId) {\n    this.patientId = patientId;\n  }\n  public int identifyAmt(double[] amountArr, int[] patientIdArr) {\n    double amt = 0.0;\n    int counter = 0;\n    for (int index = 0; index < patientIdArr.length; index++) {\n      if (patientIdArr[index] == this.patientId) {\n        amt = amountArr[index];\n        break;\n      }\n    }\n    for (int index = 0; index < patientIdArr.length; index++) {\n      if (amountArr[index] > amt) {\n        counter++;\n        break;\n      }\n    }\n    return counter;\n  }\n}\nclass Demo {\n  public static void main(String[] args){\n    double[] amountArr = {12,13,16,16,19,20,10,9};\n    int[] patientIdArr = {1002,1004,1001,1003,1005,1009,1011,1008};\n    Patient patientObj = new Patient(1001);\n    System.out.println(patientObj.identifyAmt(amountArr, patientIdArr));\n  }\n}",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "ArrayIndexOutOfBoundsException"
+    ],
+    "answer": "1",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. The first loop finds 1001 at index 2, so amt = amountArr[2] = 16.\n2. The second loop looks for values greater than 16.\n3. 12, 13, 16, 16 are not greater. 19 is, so counter = 1.\n4. break stops the loop at once, so 20 is never counted.\nWithout the break, the answer would be 2."
+  },
+  {
+    "id": "obj-q61",
+    "num": "Q61",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the result?",
+    "code": "class DailyWager {\n  public String wagerName;\n  public String wagerAddress;\n  public DailyWager() {\n    this();\n    System.out.println(\"Parameterless constructor called\");\n  }\n  public DailyWager(String wagerName, String wagerAddress) {\n    this.wagerName = wagerName;\n    this.wagerAddress = wagerAddress;\n  }\n  public void displayWagerName() {\n    System.out.println(\"Wager Name: \" + this.wagerName);\n  }\n  public void displayDetails() {\n    this.displayWagerName();\n    System.out.println(\"Address: \" + this.wagerAddress);\n  }\n}\npublic class Demo {\n  public static void main(String[] args) {\n    DailyWager wager1 = new DailyWager(\"Hales\", \"Canada\");\n    wager1.displayDetails();\n  }\n}",
+    "options": [
+      "Hales, Canada, then 'Parameterless constructor called'",
+      "Hales, Canada",
+      "null, null",
+      "Compilation error: recursive constructor invocation"
+    ],
+    "answer": "Compilation error: recursive constructor invocation",
+    "correctIndices": [
+      3
+    ],
+    "explain": "1. this(...) calls another constructor of the same class.\n2. this() with no arguments means the no-argument constructor, which is the one we are already in.\n3. That would call itself forever.\n4. Java detects this while compiling and reports 'recursive constructor invocation'.\nIt does not matter that main uses the other constructor."
+  },
+  {
+    "id": "obj-q62",
+    "num": "Q62",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "abstract class AbstractClass {\n  private String str1;\n  String value1;\n  AbstractClass(String label, int num) {\n    str1 = \"\" + num;\n    value1 = label;\n  }\n  String getLabel() {\n    return str1;\n  }\n  abstract String getNumber();\n}\nclass ConcreteClass extends AbstractClass {\n  ConcreteClass(String label, int num) {\n    super(label, num);\n  }\n  String getNumber() {\n    return value1;\n  }\n}\nclass Tester {\n  public static void main(String args[]) {\n    ConcreteClass obj = new ConcreteClass(\"AJ\", 1);\n    System.out.println(obj.getNumber());\n    System.out.println(obj.getLabel());\n  }\n}",
+    "options": [
+      "AJ then 1",
+      "1 then AJ",
+      "AJ then AJ",
+      "Compilation error"
+    ],
+    "answer": "AJ then 1",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. super(\"AJ\", 1) runs the abstract class constructor.\n2. str1 = \"\" + 1 gives the text \"1\", and value1 = \"AJ\".\n3. getNumber() is overridden to return value1, so AJ prints.\n4. getLabel() is inherited and returns str1, so 1 prints.\nRemember: str1 is private, but an inherited method can still read it."
+  },
+  {
+    "id": "obj-q63",
+    "num": "Q63",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Student {\n  private int studentId;\n  private int yearOfEnrollment;\n  private static int counter1 = 2014101;\n  private static int counter2 = 101;\n  public Student(int yearOfEnrollment) {\n    this.yearOfEnrollment = yearOfEnrollment;\n    if (this.yearOfEnrollment == 2014) {\n      this.studentId = Student.counter1++;\n    } else {\n      this.studentId = Student.counter2++;\n    }\n  }\n  public static int totalNumberOfStudents() {\n    return (Student.counter2 - 101);\n  }\n  public static int totalNumberOfStudents(int year) {\n    return (Student.counter1 - 2014100);\n  }\n}\npublic class Demo {\n  public static void main(String[] args) {\n    Student studentObj1 = new Student(2014);\n    System.out.println(Student.totalNumberOfStudents(2014));\n  }\n}",
+    "options": [
+      "Compilation error",
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": "2",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. counter1 is static and starts at 2014101.\n2. The year is 2014, so studentId = counter1++ (2014101), then counter1 is 2014102.\n3. main passes an argument, so the overloaded method with int year runs.\n4. It returns 2014102 - 2014100 = 2.\nNote: it shows 2 even though only one student exists."
+  },
+  {
+    "id": "obj-q64",
+    "num": "Q64",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Demo {\n  public static void main(String[] args) {\n    String stringOne=\"Sachin \";\n    String stringTwo=\"Tendulkar\";\n    String stringThree=stringOne.concat(stringTwo);\n    String stringFour=new String(\"Sachin Tendulkar\");\n    if(stringThree.equalsIgnoreCase(stringFour)){\n      System.out.println(\"Equal\");\n    }\n    else if(stringThree == stringFour){\n      System.out.println(\"Equal\");\n    }\n    else{\n      System.out.println(\"Not Equal\");\n    }\n    System.out.println(stringThree);\n  }\n}",
+    "options": [
+      "Equal, then Sachin Tendulkar",
+      "Equal, then SachinTendulkar",
+      "Not Equal, then Sachin Tendulkar",
+      "Equal, Equal, then Sachin Tendulkar"
+    ],
+    "answer": "Equal, then Sachin Tendulkar",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. concat joins the strings: \"Sachin Tendulkar\" (the space is in stringOne).\n2. equalsIgnoreCase compares the letters, so it is true and prints Equal.\n3. In an if / else if chain only the first true branch runs, so == is never checked.\n4. The last line prints Sachin Tendulkar.\nRemember: == compares references, equals compares contents."
+  },
+  {
+    "id": "obj-q65",
+    "num": "Q65",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "IDs must start at 501 and getNoOfStudent() must return the number enrolled. What goes in Lines 1, 2 and 3?",
+    "code": "class Student {\n  private int studentld;\n  private String studentName;\n  private int yearOfEnrollment;\n  public static int counter;\n  static {\n    //Line 1\n  }\n  public Student(String name, int yearOfEnrollment) {\n    this.studentName = name;\n    this.yearOfEnrollment = yearOfEnrollment;\n    // Line 2\n  }\n  public static int getNoOfStudent() {\n    // Line 3\n  }\n}",
+    "options": [
+      "counter=501; id=counter++; return counter-500;",
+      "counter=501; id=++counter; return counter-501;",
+      "counter=500; id=counter++; return counter-500;",
+      "counter=500; id=++counter; return counter-500;"
+    ],
+    "answer": "counter=500; id=++counter; return counter-500;",
+    "correctIndices": [
+      3
+    ],
+    "explain": "1. The first student must get ID 501.\n2. With counter = 500, ++counter adds 1 first and returns 501.\n3. After one student counter is 501; after two it is 502.\n4. So the number of students is counter - 500.\nWhy not C: counter++ returns the old value, so the first ID would be 500."
+  },
+  {
+    "id": "obj-q66",
+    "num": "Q66",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "Which catch block runs?",
+    "code": "class ExceptionExample {\n  public void checkForExceptions(int num1, int num2) {\n    int intArr[] = { 1, 2, 3 };\n    String str = null;\n    try {\n      str.charAt(0);\n      System.out.println(num1 / num2);\n      System.out.println(\"Enjoy no exception\");\n    } catch (ArithmeticException e) { // Line 1\n      System.out.println(\"ArithmeticException handler!\");\n    } catch (NullPointerException e) { // Line 2\n      System.out.println(\"NullPointerException handler!\");\n    } catch (Exception e) { // Line 3\n      System.out.println(\"Default exception handler!\");\n    }\n  }\n}\nclass Tester {\n  public static void main(String[] args) {\n    ExceptionExample exceptionExample = new ExceptionExample();\n    exceptionExample.checkForExceptions(2, 0);\n  }\n}",
+    "options": [
+      "Only Line 1",
+      "Only Line 2",
+      "Only Line 3",
+      "Lines 2 and 3"
+    ],
+    "answer": "Only Line 2",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. str is null.\n2. str.charAt(0) is the first line in try, so it throws NullPointerException.\n3. The rest of try is skipped, so num1 / num2 never runs.\n4. Java uses the first matching catch: Line 2. Only one catch block runs.\nTrap: num2 = 0 suggests ArithmeticException, but that line is never reached."
+  },
+  {
+    "id": "obj-q67",
+    "num": "Q67",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Demo{\n  public static int specialAdd(int num1){\n    if (num1!=0)\n    return (num1+2)+specialAdd(num1-1);\n    else\n    return 3;\n  }\n  public static int extraordinaryAdd(int num2){\n    if (num2!=0)\n    return specialAdd(num2)+extraordinaryAdd(num2-1);\n    else\n    return 0;\n  }\n  public static void main(String[] args){\n    System.out.println(extraordinaryAdd(5));\n  }\n}",
+    "options": [
+      "80",
+      "52",
+      "70",
+      "25"
+    ],
+    "answer": "80",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. specialAdd(0) returns 3.\n2. Each step adds (n + 2): s1 = 6, s2 = 10, s3 = 15, s4 = 21, s5 = 28.\n3. extraordinaryAdd(5) = s5 + s4 + s3 + s2 + s1 + 0.\n4. 28 + 21 + 15 + 10 + 6 = 80.\nTip: for recursion, work upwards from the base case."
+  },
+  {
+    "id": "obj-q68",
+    "num": "Q68",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Demo{\n  public static void main(String args[]){\n    Demo obj=new Demo();\n    System.out.println(obj.test(4, \"Sam\"));\n  }\n  public String test(int num, String name){\n    if(num == 0){\n      return name;\n    }\n    else if(name.equals(name+\"43\")){\n      num = num + 1;\n      return test(num, name);\n    }\n    else{\n      name = name + \"\" + num;\n      num = num - 1;\n      return test(num, name);\n    }\n  }\n}",
+    "options": [
+      "Sam4321",
+      "Sam434321",
+      "Sam",
+      "4321Sam"
+    ],
+    "answer": "Sam4321",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. name.equals(name + \"43\") is always false, because the right side is longer.\n2. So the else block runs each time: add num to name, then reduce num.\n3. Sam4, then Sam43, Sam432, Sam4321.\n4. num is now 0, so name is returned."
+  },
+  {
+    "id": "obj-q69",
+    "num": "Q69",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Demo {\n  public static int count(int chocolate, int wrap) {\n    if (chocolate < wrap)\n    return 0;\n    int newChocolates = chocolate / wrap;\n    return newChocolates + count(newChocolates + chocolate % wrap,\n    wrap);\n  }\n  public static int findMaxChocolates(int money, int price, int wrap) {\n    int chocolate = (money / price);\n    return chocolate + count(chocolate, wrap);\n  }\n  public static void main(String[] args) {\n    int money = 45;\n    int price = 5;\n    int wrap = 3;\n    System.out.println(findMaxChocolates(money, price, wrap));\n  }\n}",
+    "options": [
+      "14",
+      "13",
+      "9",
+      "15"
+    ],
+    "answer": "13",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. money / price = 45 / 5 = 9 chocolates.\n2. count(9, 3): 9 / 3 = 3 free. Next call has 3 + 0 = 3.\n3. count(3, 3): 1 free. Next call has 1 + 0 = 1.\n4. count(1, 3): 1 < 3, so 0.\n5. Total = 9 + 3 + 1 = 13."
+  },
+  {
+    "id": "obj-q70",
+    "num": "Q70",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inQueue (front to rear) = [2, 14, 3], inStack (top to bottom) = [2, 2, 7, 5]. What is outStack?",
+    "code": "public static ArrayDeque<Integer> findNumbers(ArrayDeque<Integer> inQueue,\nArrayDeque<Integer> inStack){\n  ArrayDeque<Integer> outStack = new ArrayDeque<Integer>();\n  for(Integer num: inQueue){\n    Integer sum = 0;\n    while (inStack.peek()!=null){\n      sum += inStack.pop();\n      if (sum == num){\n        outStack.push(num);\n        break;\n      }\n    }\n    if (sum < num){\n      outStack.pop();\n    }\n  }\n  return outStack;\n}",
+    "options": [
+      "[14, 2]",
+      "[2]",
+      "[2, 14]",
+      "[14]"
+    ],
+    "answer": "[2]",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. num = 2: pop 2, sum = 2. It matches, so push 2.\n2. num = 14: pop 2, 7, 5. Sum = 14 matches, so push 14.\n3. num = 3: inStack is now empty, so sum stays 0.\n4. 0 < 3, so outStack.pop() removes the top (14).\nResult: only 2 is left."
+  },
+  {
+    "id": "obj-q71",
+    "num": "Q71",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inArrayList = [10,20,30,40,50,60,70,80]. What is outList?",
+    "code": "public static ArrayList<Integer> getModifiedList(ArrayList<Integer> inArrayList)\n{\n  ArrayList<Integer> outList = new ArrayList<>();\n  ArrayList<Integer> tempList = new ArrayList<>();\n  for(int index=0;index<inArrayList.size();index++){\n    if(inArrayList.get(index)%(index+1)==0){\n      int temp = inArrayList.remove(index);\n      tempList.add(temp);\n    }\n  }\n  ListIterator<Integer> iter = tempList.listIterator();\n  while(iter.hasNext()){\n    outList.add(iter.next());\n    if(iter.nextIndex()%3==0){\n      iter.remove();\n    }\n    iter.next();\n  }\n  outList.addAll(tempList);\n  return outList;\n}",
+    "options": [
+      "[10, 30, 60, 80]",
+      "[10, 60]",
+      "[10, 60, 10, 30, 80]",
+      "ConcurrentModificationException"
+    ],
+    "answer": "[10, 60, 10, 30, 80]",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. The first loop removes elements when value % (index + 1) == 0. Removing shifts the rest left.\n2. 10, 30, 60 and 80 are removed into tempList.\n3. Iterator round 1: next() adds 10, then the second next() skips 30.\n4. Round 2: next() adds 60; nextIndex is 3, so 60 is removed; next() skips 80.\n5. tempList is now [10, 30, 80], appended to [10, 60]."
+  },
+  {
+    "id": "obj-q72",
+    "num": "Q72",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "List (head to tail): 10, 40, 17, 6, 24, 38. What are the sum and final list?",
+    "code": "public void processLinkedList(LinkedList inIntLinkedLst){\n  Node head=inIntLinkedLst.getHead();\n  Node tail=inIntLinkedLst.getTail();\n  int tempSum=0;\n  while(head.getNext().getNext() != null){\n    if(head.getData()%5 == 0){\n      tempSum+=head.getData();\n    }\n    else{\n      tempSum -= head.getNext().getData();\n    }\n    head=head.getNext();\n  }\n  inIntLinkedLst.delete(tail.getData());\n  inIntLinkedLst.addAtBeginning(tail.getData());\n  System.out.println(\"sum:\" +tempSum);\n}",
+    "options": [
+      "20; 24 10 40 17 6 38",
+      "20; 38 10 40 17 6 24",
+      "-27; 38 10 40 17 6 24",
+      "6; 10 38 40 17 6 24"
+    ],
+    "answer": "20; 38 10 40 17 6 24",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The loop stops when head is the second-last node (24).\n2. 10 is divisible by 5: sum = 10. 40 is too: sum = 50.\n3. 17 is not: subtract the NEXT value (6): sum = 44.\n4. 6 is not: subtract 24: sum = 20.\n5. The tail (38) is deleted and added to the front."
+  },
+  {
+    "id": "obj-q73",
+    "num": "Q73",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What is the result?",
+    "code": "import java.util.ArrayDeque;\npublic class QueueConverter {\n  public static ArrayDeque<Integer> convertStructure(ArrayDeque<String>\n  inQueue) {\n    ArrayDeque<Integer> outArrayDeque = new ArrayDeque<>();\n    while (!inQueue.isEmpty()) {\n      String str = inQueue.remove();\n      outArrayDeque.push(str.length());\n      if (str.length() > inQueue.peek().length()) {\n        outArrayDeque.offer(inQueue.remove().length());\n      }\n    }\n    if (outArrayDeque.peek() > 5) {\n      outArrayDeque.remove();\n    }\n    return outArrayDeque;\n  }\n  public static void main(String[] args) {\n    ArrayDeque<String> inQueue = new ArrayDeque<>();\n    inQueue.offer(\"George\");\n    inQueue.offer(\"Larry\");\n    inQueue.offer(\"Martin\");\n    inQueue.offer(\"Melissa\");\n    inQueue.offer(\"Karen\");\n    inQueue.offer(\"Caley\");\n    ArrayDeque<Integer> outQueue = convertStructure(inQueue);\n    System.out.println(outQueue);\n  }\n}",
+    "options": [
+      "[6, 6, 5]",
+      "[7, 6, 6]",
+      "NullPointerException at runtime",
+      "Compilation error"
+    ],
+    "answer": "NullPointerException at runtime",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. George is removed (6); peek shows Larry (5). 6 > 5, so Larry is removed too.\n2. Martin is removed; peek shows Melissa (7). 6 > 7 is false.\n3. Melissa is removed; peek shows Karen (5). 7 > 5, so Karen is removed.\n4. Caley is removed and the queue is now empty.\n5. peek() returns null, and null.length() throws NullPointerException."
+  },
+  {
+    "id": "obj-q74",
+    "num": "Q74",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inQueue = George, Larry, Martin, Melissa, Karen, Caley. What is returned (front to rear)?",
+    "code": "public static ArrayDeque < Integer> convertStructure(ArrayDeque <String>\ninQueue) {\n  ArrayDeque<Integer> outArrayDeque = new ArrayDeque<>();\n  while(!inQueue.isEmpty()) {\n    String str = inQueue.remove();\n    outArrayDeque.push(str.length());\n    if(str.length() != inQueue.remove().length()) {\n      outArrayDeque.offer(inQueue.remove().length());\n    }\n  }\n  if(outArrayDeque.peek()>5){\n    outArrayDeque.remove();\n  }\n  return outArrayDeque;\n}",
+    "options": [
+      "[7, 6, 6]",
+      "[7, 6, 6, 5]",
+      "[6, 6, 5]",
+      "[6, 6, 7]"
+    ],
+    "answer": "[6, 6, 5]",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. George: push 6. Larry is removed; 6 != 5, so Martin's 6 is added at the rear: [6, 6].\n2. Melissa: push 7 at the front: [7, 6, 6].\n3. Karen is removed; 7 != 5, so Caley's 5 goes to the rear: [7, 6, 6, 5].\n4. The front is 7, which is more than 5, so it is removed.\nRemember: push adds at the front, offer adds at the rear."
+  },
+  {
+    "id": "obj-q75",
+    "num": "Q75",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inArrayDeque = [1,2,3,4,5], inQueue = Apple, Bat, Cotton, Desert, English. What is outStack (top to bottom)?",
+    "code": "public Stack convertToStack(ArrayDeque<Integer> inArrayDeque, Queue inQueue) {\n  List<Integer> interList = new ArrayList<>();\n  Stack outStack = new Stack(5);\n  do {\n    interList.add(inArrayDeque.remove() + inArrayDeque.size());\n  } while (inArrayDeque.poll() != null);\n  for (int num : interList) {\n    if (!inQueue.isEmpty()) {\n      String str = inQueue.dequeue();\n      outStack.push(num + str.length());\n    } else {\n      outStack.push(num);\n    }\n  }\n  outStack.display();\n  return outStack;\n}",
+    "options": [
+      "[11, 8, 10]",
+      "NoSuchElementException",
+      "[10, 8, 11]",
+      "[7, 8, 14]"
+    ],
+    "answer": "[11, 8, 10]",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. remove() takes 1, then size() is 4: add 5. poll() discards 2.\n2. remove() takes 3, size 2: add 5. poll() discards 4.\n3. remove() takes 5, size 0: add 5. poll() returns null, so the loop ends.\n4. Add word lengths: 5+5 = 10, 5+3 = 8, 5+6 = 11.\n5. A stack shows the last push on top: [11, 8, 10]."
+  },
+  {
+    "id": "obj-q76",
+    "num": "Q76",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inHashMap = {Cut=3, Roman=5, Car=3, Yard=6}, inArray = Car, Lower, Yard, Cat, Milo. What is outHashMap?",
+    "code": "public static HashMap<Integer,String> formHashMap(HashMap<String,Integer>\ninHashMap, String[] inArray){\n  HashMap<Integer,String> outHashMap= new HashMap<Integer,String>();\n  for (String word : inArray){\n    boolean flag =false;\n    for (Map.Entry<String,Integer> entry: inHashMap.entrySet()){\n      if (word.equals(entry.getKey())){\n        outHashMap.put(entry.getValue(),entry.getKey());\n        flag=true;\n        break;\n      }\n    }if(!flag)\n    {\n      outHashMap.put(word.length(), word);\n    }\n  }return outHashMap;\n}",
+    "options": [
+      "{3=Cat, 5=Roman, 6=Yard}",
+      "{3=Cat, 4=Milo, 5=Lower, 6=Yard}",
+      "{3=Car, 4=Yard, 5=Lower}",
+      "{3=Car, 4=Milo, 5=Lower, 6=Yard}"
+    ],
+    "answer": "{3=Cat, 4=Milo, 5=Lower, 6=Yard}",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. Car is a key with value 3, so put 3 = Car.\n2. Lower is not a key, so put its length: 5 = Lower.\n3. Yard is a key with value 6: 6 = Yard.\n4. Cat is not a key; length 3, so 3 = Cat replaces Car.\n5. Milo: 4 = Milo.\nRemember: a map keeps only one value per key."
+  },
+  {
+    "id": "obj-q77",
+    "num": "Q77",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "inArray = 25, 14, 5, 62, 79 and numStr = '2'. What is returned?",
+    "code": "public static ArrayList<String> parseArray(ArrayList<String> inArray, char\nnumStr){\n  ArrayList<String> outArray = new ArrayList<String>();\n  for(String elem: inArray){\n    Boolean flag = true;\n    for (int index=0; index<elem.length(); index++){\n      if (elem.charAt(index)==numStr){\n        outArray.add(0, elem + \":\" + index);\n        flag=false;\n        break;\n      }\n    }\n    if (flag){\n      outArray.add(elem);\n    }\n  }\n  return outArray;\n}",
+    "options": [
+      "[25:0, 62:1, 14, 5, 79]",
+      "[79, 5, 14, 25:0, 62:1]",
+      "[62:1, 25:0, 14, 5, 79]",
+      "[79, 5, 14, 62:1, 25:0]"
+    ],
+    "answer": "[62:1, 25:0, 14, 5, 79]",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. \"25\" has '2' at index 0: insert \"25:0\" at the front.\n2. \"14\" and \"5\" have no '2': add them at the end.\n3. \"62\" has '2' at index 1: insert \"62:1\" at the front, ahead of 25:0.\n4. \"79\" goes to the end.\nRemember: add(0, x) inserts at the start of a list."
+  },
+  {
+    "id": "obj-q78",
+    "num": "Q78",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "Queue capacity is 3. What are inIntQueue1 and inIntQueue2 (front to rear)?",
+    "code": "class Tester\n{\n  public static void main(String args[]){\n    Queue inIntQueue1 = new Queue(3);\n    Queue inIntQueue2 = new Queue(3);\n    for(int counter1 =0;counter1<=2;counter1++){\n      inIntQueue1.enqueue(counter1*3);\n    }\n    for(int counter2=0;counter2<=2;counter2++) {\n      if(counter2 == 2){\n        break;\n      }\n      inIntQueue2.enqueue(inIntQueue1.dequeue());\n    }\n    inIntQueue2.enqueue(12);\n    System.out.println(\"inIntQueue2 elements are:\");\n    inIntQueue2.display();\n  }\n}",
+    "options": [
+      "Q1: 0,3,6 and Q2: 0,3,12",
+      "Q1: 6 and Q2: 0,3",
+      "Q1: 6 and Q2: 0,3,12",
+      "Q1: empty and Q2: 0,3,6"
+    ],
+    "answer": "Q1: 6 and Q2: 0,3,12",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. Queue 1 receives 0, 3, 6.\n2. The second loop moves one item per round and breaks when counter2 is 2.\n3. So 0 and 3 move to queue 2, and 6 stays in queue 1.\n4. 12 is added; queue 2 has room for three items.\nNote: the PDF marks B, which misses the 12."
+  },
+  {
+    "id": "obj-q79",
+    "num": "Q79",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "Which lines at Line1 and Line2 reverse the linked list correctly?",
+    "code": "public LinkedList reverseLinkedList(LinkedList originalList){\n  LinkedList reverseList=new LinkedList();\n  Node temp1=originalList.getHead();\n  Node temp2=originalList.getTail();\n  int count=0;\n  while(temp1!=null){\n    count+=1;\n    temp1=temp1.getNext();\n  }\n  while(count>0){\n    temp2=originalList.getTail();\n    ________________________//Line1\n    ________________________//Line2\n    count-=1;\n  }\n  originalList=reverseList;\n  return originalList;\n}",
+    "options": [
+      "reverseList.addAtEnd(temp2.getData()); originalList.delete(temp2.getData());",
+      "originalList.addAtEnd(temp2.getData()); reverseList.delete(temp2.getData());",
+      "reverseList.addAtEnd(temp2); originalList.delete(temp2);",
+      "originalList.addAtEnd(temp2); reverseList.delete(temp2);"
+    ],
+    "answer": "reverseList.addAtEnd(temp2.getData()); originalList.delete(temp2.getData());",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. To reverse, take items from the end of the original one at a time.\n2. Line 1: add the tail's data to the end of reverseList.\n3. Line 2: delete that value from originalList, so the tail moves back.\n4. Elements are unique, so deleting by value removes the right node.\nWhy not C: it passes the node itself, not its data."
+  },
+  {
+    "id": "obj-a2",
+    "num": "A · Q2",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Demo\n{\n  int count = 5;\n  public void methodOne()\n  {\n    this.count++;\n  }\n  public void methodTwo(int num)\n  {\n    count = count + num ;\n  }\n  public int getCount()\n  {\n    return count;\n  }\n}\npublic class Tester{\n  public static void main(String args[])\n  {\n    Demo demo1 = new Demo();\n    Demo demo2 = new Demo();\n    demo1.methodOne();\n    demo2.methodTwo(demo1.getCount());\n    System.out.println(demo2.getCount());\n  }\n}",
+    "options": [
+      "6",
+      "10",
+      "11",
+      "12"
+    ],
+    "answer": "11",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. Both objects start with count = 5.\n2. demo1.methodOne() makes demo1's count 6.\n3. demo2.methodTwo(6) adds 6 to demo2's own count: 5 + 6 = 11.\nRemember: each object has its own count."
+  },
+  {
+    "id": "obj-a4a",
+    "num": "A · Q4a",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "AbsChild does not compile. Which TWO changes fix it?",
+    "code": "interface interfaceOne\n{\n  void methodOne();\n}\nabstract class AbstractClass implements interfaceOne {\n  public abstract void methodTwo();\n  public void methodThree()\n  {\n    System.out.println(\"method 3\");\n  }\n}\nclass AbsChild extends AbstractClass\n{\n}",
+    "options": [
+      "Implement methodOne() and methodTwo() inside AbstractClass",
+      "Override only methodTwo() inside AbsChild",
+      "Override methodTwo() and methodThree() inside AbsChild",
+      "Declare AbsChild as abstract"
+    ],
+    "answer": "Implement methodOne() and methodTwo() inside AbstractClass; Declare AbsChild as abstract",
+    "correctIndices": [
+      0,
+      3
+    ],
+    "explain": "1. AbsChild inherits two methods with no body: methodOne() and methodTwo().\n2. A concrete class needs a body for both.\n3. A gives both a body in the parent. D lets AbsChild leave them unimplemented.\n4. B and C still leave methodOne() missing.\nNote: the PDF marks B, D, which does not fit this wording."
+  },
+  {
+    "id": "obj-a4b",
+    "num": "A · Q4b",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public static void main(String[] args) {\n  int total = 1;\n  for(int i=1;i<10;i++)\n  {\n    if(i/4==0.75 || i % 4==2)\n    {\n      continue;\n    }\n    total = total + i ;\n  }\n  System.out.println(total);\n}",
+    "options": [
+      "37",
+      "38",
+      "45",
+      "46"
+    ],
+    "answer": "38",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. total starts at 1.\n2. i/4 is integer division, so it never equals 0.75.\n3. i % 4 == 2 skips 2 and 6.\n4. 1 + (45 - 8) = 38."
+  },
+  {
+    "id": "obj-a5",
+    "num": "A · Q5",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public static void main(String[] args) {\n  double n1=7;\n  double n2=5;\n  if((n1/n2 >=1) &&(n2/n1 < 0.5))\n  {\n    System.out.println(\"One\");\n  }\n  else if((n1+n2 )>=10 &&(n2/n1 >= 0.5))\n  {\n    System.out.println(\"Two\");\n  }\n  else\n  {\n    System.out.println(\"three\");\n  }\n}",
+    "options": [
+      "One",
+      "Two",
+      "three",
+      "Compilation error"
+    ],
+    "answer": "Two",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. n1/n2 = 1.4 and n2/n1 is about 0.71.\n2. First test: 0.71 < 0.5 is false, so the whole && is false.\n3. Second test: 12 >= 10 and 0.71 >= 0.5 are both true.\nResult: Two."
+  },
+  {
+    "id": "obj-a7",
+    "num": "A · Q7",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Cale\n{\n  public int div(int num1,int num2)\n  {\n    try\n    {\n      return num1/num2;\n    }\n    catch(ArithmeticException exp)\n    {\n      System.out.println(\"AE\");\n    }\n    return -1;\n  }\n}\npublic class Tester{\n  public static void main(String args[])\n  {\n    Cale cale = new Cale();\n    int arr[] = {20,10,5,0};\n    System.out.println(cale.div(arr[1],arr[3]));\n  }\n}",
+    "options": [
+      "AE then -1",
+      "AE only",
+      "-1 only",
+      "0"
+    ],
+    "answer": "AE then -1",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. div(arr[1], arr[3]) means 10 / 0.\n2. int division by zero throws ArithmeticException.\n3. catch prints AE, then the method continues to return -1.\n4. main prints -1."
+  },
+  {
+    "id": "obj-a9",
+    "num": "A · Q9",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public static void main(String args[])\n{\n  int num=0;\n  for(int index=1;index<=5;index++)\n  {\n    for(int index2=index;index2<=5;index2++)\n    {\n      if(index % index2 ==0)\n      {\n        continue;\n      }\n      num++;\n    }\n  }\n  System.out.println(\"num\"+num);\n}",
+    "options": [
+      "num5",
+      "num10",
+      "num15",
+      "num25"
+    ],
+    "answer": "num10",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. index2 starts at index, and index % index == 0, so that case is skipped.\n2. For bigger index2, index % index2 equals index, never 0.\n3. So it counts 4 + 3 + 2 + 1 + 0 = 10."
+  },
+  {
+    "id": "obj-a12",
+    "num": "A · Q12",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Swap {\n  private int num1=10;\n  private int num2=20;\n  public void swap(Swap s2)\n  {\n    int temp = this.num1;\n    this.num1=s2.num2;\n    s2.num2=temp;\n  }\n  public void disp()\n  {\n    System.out.println(num1+\" \"+num2);\n  }\n}\npublic class Tester{\n  public static void main(String args[])\n  {\n    Swap swap1 = new Swap();\n    Swap swap2 = new Swap();\n    swap1.disp();\n    swap2.disp();\n  }\n}",
+    "options": [
+      "10 20 then 10 20",
+      "20 10 then 20 10",
+      "10 10 then 20 20",
+      "20 20 then 10 10"
+    ],
+    "answer": "10 20 then 10 20",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Two Swap objects are created with 10 and 20.\n2. swap() is defined but never called.\n3. So both disp() calls print 10 20.\nTip: check that a method is actually called."
+  },
+  {
+    "id": "obj-a13",
+    "num": "A · Q13",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Shape {\n  public void draw()\n  {\n    System.out.println(\"drawing a shape\");\n  }\n}\nclass Rectange extends Shape\n{\n  public void draw()\n  {\n    System.out.println(\"drawing a rect\");\n  }\n}\npublic class Tester{\n  public static void main(String args[])\n  {\n    Shape s1=new Shape();\n    s1.draw();\n  }\n}",
+    "options": [
+      "drawing a rect",
+      "drawing a shape",
+      "Both lines",
+      "Compilation error"
+    ],
+    "answer": "drawing a shape",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The object is new Shape(), not a Rectange.\n2. So Shape's draw() runs.\nOverriding only matters when the object is the child class."
+  },
+  {
+    "id": "obj-a20",
+    "num": "A · Q20",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "Which word matches the regular expression [r(a|e|i|o|u)]+n ?",
+    "options": [
+      "ran",
+      "ram",
+      "bat",
+      "man"
+    ],
+    "answer": "ran",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Inside [ ], the characters are just a list: r ( a | e i o u ).\n2. + means one or more of them, then an n is needed.\n3. 'ran' is r, a, then n.\nNote: the PDF prints '|' where '[' was clearly meant."
+  },
+  {
+    "id": "obj-b1",
+    "num": "B · Q1",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What does the queue display (front to rear)?",
+    "code": "public class Demo {\n  public static void main(String[] args)\n  {\n    Stack stack1 = new Stack(5);\n    stack1.push(44);\n    stack1.push(40);\n    stack1.push(24);\n    Stack stack2 = new Stack(5);\n    stack2.push(23);\n    stack2.push(24);\n    stack2.push(52);\n    Queue outputQueue = returnQueue(stack1,stack2);\n    outputQueue.display();\n  }\n  public static Queue returnQueue(Stack stack1, Stack stack2)\n  {\n    Queue outputQueue = new Queue(10);\n    while(!stack1.isEmpty())\n    {\n      Stack tempStack = new Stack(10);\n      int element1 = stack1.pop();\n      while(!stack2.isEmpty())\n      {\n        int element2 = stack2.pop();\n        if(element1%10 == element2%10)\n        {\n          outputQueue.enqueue(element1);\n        }\n        tempStack.push(element2);\n      }\n      stack2 = tempStack;\n    }\n    return outputQueue;\n  }\n}",
+    "options": [
+      "24, 44",
+      "44, 24",
+      "24, 40, 44",
+      "44, 40, 24"
+    ],
+    "answer": "24, 44",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. stack1 pops 24, 40, 44 in that order.\n2. Each is compared with every stack2 value by its last digit.\n3. 24 matches 24, 40 matches nothing, 44 matches 24.\n4. So the queue holds 24, 44.\nstack2 is kept by moving values into tempStack."
+  },
+  {
+    "id": "obj-b2",
+    "num": "B · Q2",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Demo1 {\n  public static void main(String[] args) {\n    // TODO Auto-generated method stub\n    List<String> strList = new ArrayList<String>();\n    strList.add(\"Welcome\");\n    strList.add(\"to\");\n    strList.set(1,\"in\");\n    strList.add(\"Java\");\n    Iterator<String> iterator = strList.iterator();\n    while(iterator.hasNext())\n    {\n      System.out.println(iterator.next());\n      if(strList.contains(\"to\"))\n      {\n        strList.set(1, \"Programming\");\n      }\n      else\n      {\n        strList.add(\"World\");\n      }\n      System.err.println(iterator.next());\n    }\n  }\n}",
+    "options": [
+      "Welcome, in, Java",
+      "Welcome, then ConcurrentModificationException",
+      "Welcome, World",
+      "Compilation error"
+    ],
+    "answer": "Welcome, then ConcurrentModificationException",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The list becomes [Welcome, in, Java].\n2. The first next() prints Welcome.\n3. 'to' is gone, so strList.add(\"World\") changes the list during iteration.\n4. The next call to next() throws ConcurrentModificationException."
+  },
+  {
+    "id": "obj-b3",
+    "num": "B · Q3",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What does the list display?",
+    "code": "public class Tester {\n  public static void main(String[] args) {\n    // TODO Auto-generated method stub\n    Tester obj = new Tester();\n    LinkedList linkedList = new LinkedList();\n    linkedList.addAtEnd(1);\n    linkedList.addAtEnd(4);\n    linkedList.addAtEnd(6);\n    linkedList.addAtEnd(7);\n    linkedList.addAtEnd(9);\n    obj.arrangeElements(linkedList.getHead(),5);\n    linkedList.display();\n  }\n  public void arrangeElements(Node head, int num)\n  {\n    Node temp = head;\n    int index,temp1,val;\n    if(head==null)\n    {\n      return;\n    }\n    else\n    {\n      index = 1;\n      while(index < num)\n      {\n        val = temp.getData();\n        temp = temp.getNext();\n        head.setData(val);\n        index +=1;\n      }\n      temp1 = head.getData();\n      temp.setData(temp1);\n    }\n  }\n}",
+    "options": [
+      "7 4 6 7 7",
+      "9 4 6 7 1",
+      "1 4 6 7 9",
+      "7 4 6 7 9"
+    ],
+    "answer": "7 4 6 7 7",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Only head and the last node reached by temp are changed.\n2. In the loop head takes 1, 4, 6, then 7.\n3. temp ends on the last node (9).\n4. The last node gets head's value, 7: 7 4 6 7 7."
+  },
+  {
+    "id": "obj-b4",
+    "num": "B · Q4",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "A garage is one car wide. Red is parked first, then blue, then white. To take out red, white and blue must leave first. Which data structure is this?",
+    "options": [
+      "Queue",
+      "Stack",
+      "LinkedList",
+      "HashMap"
+    ],
+    "answer": "Stack",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The last car in (white) must come out first.\n2. That is LIFO: last in, first out.\n3. A stack works this way."
+  },
+  {
+    "id": "obj-b5",
+    "num": "B · Q5",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What goes at Line 1 and Line 2 so both tests pass?",
+    "code": "class Computation {\n  public int add(int num1,int num2)\n  {\n    return num1+num2;\n  }\n  public int divide(int num1,int num2)\n  {\n    return num1/num2;\n  }\n}\npublic class TestComputation\n{\n  Computation comput = new Computation();\n  @Test\n  public void testAdd()\n  {\n    int expected = 5;\n    int actual = comput.add(2, 3);\n    //Line 1\n  }\n  @Test\n  public void testDivide1()\n  {\n    int expected = 7;\n    int actual = comput.divide(2, 5);\n    //line 2\n  }\n}",
+    "options": [
+      "assertEquals, then assertNotEquals",
+      "assertEquals, then assertEquals",
+      "assertNotEquals, then assertEquals",
+      "assertNotEquals, then assertNotEquals"
+    ],
+    "answer": "assertEquals, then assertNotEquals",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. add(2, 3) = 5 and expected is 5: use assertEquals.\n2. divide(2, 5) = 0 (integer division) and expected is 7.\n3. They differ, so use assertNotEquals."
+  },
+  {
+    "id": "obj-b6",
+    "num": "B · Q6",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String[] args)\n  {\n    int numOne = 4;\n    int numTwo= -4;\n    int result =0;\n    for(int index=0; index <numOne; index++)\n    {\n      if(index % 2 !=0)\n      {\n        result +=index+numOne;\n      }\n      else\n      {\n        result+=index+numTwo;\n      }\n    }\n    System.err.println(result);\n  }\n}",
+    "options": [
+      "6",
+      "-6",
+      "10",
+      "2"
+    ],
+    "answer": "6",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. index 0: 0 + (-4) = -4.\n2. index 1: 1 + 4 = 5, total 1.\n3. index 2: 2 - 4 = -2, total -1.\n4. index 3: 3 + 4 = 7, total 6."
+  },
+  {
+    "id": "obj-b7",
+    "num": "B · Q7",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Demo2 {\n  public static void main(String args[])\n  {\n    String ten=\"10\";\n    Integer value1 = Integer.parseInt(ten);\n    Integer value2 = new Integer(ten);\n    Integer value3;\n    if(value1)\n    {\n      System.out.println(value2==value3);\n    }\n  }\n}",
+    "options": [
+      "true",
+      "false",
+      "Compilation error",
+      "NullPointerException"
+    ],
+    "answer": "Compilation error",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. if() needs a boolean.\n2. value1 is an Integer, so if(value1) does not compile.\n3. value3 is also never given a value."
+  },
+  {
+    "id": "obj-b8",
+    "num": "B · Q8",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is printed?",
+    "code": "class Movie {\n  private String[] availMoviesArr = { \"Tarzan\", \"Transformers\", \"Avengers\" };\n  private double[] moviePriceArr = { 300.0, 250.0, 220.0 };\n  public void calculateTotalPrice(String[] reqMovieArr) {\n    try {\n      double price = 0.0;\n      for (int index1 = 0; index1 <= reqMovieArr.length; index1++) {\n        for (int index2 = 0; index2 <= availMoviesArr.length; index2++)\n        {\n          price += moviePriceArr[index2];\n          break;\n        }\n      }\n    } catch (ArithmeticException e) {\n      System.out.println(\"Arithmetic Exception occurred\");\n    } catch (ArrayIndexOutOfBoundsException e) {\n      System.out.println(\"Array index out of bounds occurred\");\n    } catch (NullPointerException e) {\n      System.out.println(\"Null pointer exception occurred\");\n    } catch (Exception e) {\n      System.out.println(\"Some error occurred\");\n    } finally {\n      System.out.println(\"Exiting calculateTotalPrice method.\");\n    }\n  }\n}\npublic class tester2 {\n  public static void main(String[] args) {\n    String[] reqMovieArr = { \"Avengers\", \"Tarzan\" };\n    Movie movies = new Movie();\n    movies.calculateTotalPrice(reqMovieArr);\n  }\n}",
+    "options": [
+      "Array index out of bounds, then Exiting...",
+      "Only 'Exiting calculateTotalPrice method.'",
+      "Arithmetic Exception occurred",
+      "Some error occurred"
+    ],
+    "answer": "Only 'Exiting calculateTotalPrice method.'",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The inner loop breaks on its first pass, so it only reads index 0.\n2. reqMovieArr is never indexed, so going up to <= length is harmless.\n3. No exception occurs and only finally prints.\nNote: the PDF says array index out of bounds; running the code shows otherwise."
+  },
+  {
+    "id": "obj-b9",
+    "num": "B · Q9",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester1 {\n  public static void main(String[] args)\n  {\n    int num1=4;\n    int sum=0;\n    for(int index=0;index<=num1;index++)\n    {\n      sum=sum+num1;\n    }\n    System.out.println(index);\n    System.out.println(sum);\n  }\n}",
+    "options": [
+      "4 then 16",
+      "5 then 20",
+      "Compilation error",
+      "4 then 20"
+    ],
+    "answer": "Compilation error",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. index is declared inside the for statement.\n2. It only exists inside the loop.\n3. println(index) after the loop cannot find it."
+  },
+  {
+    "id": "obj-b10",
+    "num": "B · Q10",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "After Line #1, how many reference variables exist and how many objects are still reachable?",
+    "code": "class Client\n{\n  String clientName;\n  //getters and setters\n}\npublic class Tester1 {\n  public static void main(String[] args)\n  {\n    Client clientOne;\n    clientOne = new Client();\n    Client clienttwo = new Client();\n    new Client();\n    clientOne=null;//line #1\n  }\n}",
+    "options": [
+      "2 variables, 1 object",
+      "2 variables, 3 objects",
+      "3 variables, 2 objects",
+      "1 variable, 1 object"
+    ],
+    "answer": "2 variables, 1 object",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Variables: clientOne and clienttwo.\n2. Three objects were created.\n3. The third had no reference, and clientOne = null drops the first.\n4. Only clienttwo's object is reachable."
+  },
+  {
+    "id": "obj-b11",
+    "num": "B · Q11",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What happens with this code?",
+    "code": "abstract class OnlinePaymentService\n{\n  private String itemName;\n  private double amount;\n  public OnlinePaymentService(String itemName, double amount)\n  {\n    this.itemName=itemName;\n    this.amount=amount;\n  }\n  String getItemName()\n  {\n    return this.itemName;\n  }\n  public double getAmount()\n  {\n    return this.amount;\n  }\n  public void display()\n  {\n    System.out.println(\"Online Payment Service class\");\n  }\n  abstract double computeBill();\n}\nclass PayPal extends OnlinePaymentService\n{\n  public int discount;\n  public PayPal(String itemName, double amount,int discount) {\n    super(itemName, amount);\n    this.discount=discount;\n    // TODO Auto-generated constructor stub\n  }\n  @Override\n  public double computeBill()\n  {\n    double initialAmount = this.getAmount();\n    double finalAmount = initialAmount+(initialAmount*discount/100.0);\n    return finalAmount;\n  }\n}\nclass GooglePay extends OnlinePaymentService\n{\n  private int cashBackAmounnt;\n  public GooglePay(String itemName,double amount,int cashBackAmount)\n  {\n    super(itemName, amount);\n    this.cashBackAmounnt=cashBackAmount;\n  }\n}\npublic class Tester1 {\n  public static void main(String[] args)\n  {\n    PayPal objPal = new PayPal(\"chocolate\", 75, 5);\n    objPal.display();\n    System.out.println(objPal.getItemName()+\",\"+objPal.computeBill());\n  }\n}",
+    "options": [
+      "Online Payment Service class, then chocolate,78.75",
+      "Only chocolate,78.75",
+      "Compilation error",
+      "Runtime exception"
+    ],
+    "answer": "Compilation error",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. computeBill() is abstract in OnlinePaymentService.\n2. PayPal implements it, but GooglePay does not.\n3. GooglePay is not abstract, so the code does not compile.\nNote: the PDF gives the output as if GooglePay were complete (it would be 78.75)."
+  },
+  {
+    "id": "obj-b12",
+    "num": "B · Q12",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the correct order of steps performed by the JVM?",
+    "options": [
+      "Load, verify, convert to machine code, execute",
+      "Verify, load, execute, convert",
+      "Load, execute, verify, convert",
+      "Convert, load, verify, execute"
+    ],
+    "answer": "Load, verify, convert to machine code, execute",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. The class loader loads the bytecode.\n2. The verifier checks it.\n3. The interpreter or JIT converts it to machine code.\n4. It is executed."
+  },
+  {
+    "id": "obj-b13",
+    "num": "B · Q13",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "How many merge operations does merge sort need for 5,7,8,3,1,9,4?",
+    "options": [
+      "3",
+      "6",
+      "7",
+      "12"
+    ],
+    "answer": "6",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. Merge sort splits until each part has one element: 7 parts.\n2. Every merge turns two parts into one.\n3. Going from 7 parts to 1 takes 6 merges.\nShortcut: n elements need n - 1 merges."
+  },
+  {
+    "id": "obj-b14",
+    "num": "B · Q14",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Test {\n  public double mtdDivision(float num1,int num2)\n  {\n    System.out.println(\"Inside float division\");\n    return(num1/num2);\n  }\n  public int mtdDivision(char num1,int num2)\n  {\n    System.out.println(\"Inside Integer division\");\n    return(num1/num2);\n  }\n  public static void main(String args[])\n  {\n    double num1=10.5f;\n    int num2=4;\n    Test objOne= new Test();\n    double result = objOne.mtdDivision((float)num1, num2);\n    System.out.println(\"Result\"+result);\n  }\n}",
+    "options": [
+      "Inside float division, Result2.625",
+      "Inside Integer division, Result2",
+      "Inside float division, Result2",
+      "Compilation error"
+    ],
+    "answer": "Inside float division, Result2.625",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. The arguments are (float, int).\n2. A float cannot become a char, so only the first method fits.\n3. 10.5 / 4 = 2.625."
+  },
+  {
+    "id": "obj-b16",
+    "num": "B · Q16",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Resort\n{\n  public static String resortId;\n  static {\n    System.out.println(\"Initializing resort Id\");\n    resortId=\"Cr1900\";\n  }\n}\nclass ClubResort extends Resort\n{\n  public static int noOfRooms;\n  public static String rating;\n  static\n  {\n    System.out.println(\"Initializing no of rooms\");\n    noOfRooms=10;\n  }\n  public String identifyResortRating()\n  {\n    if(Resort.resortId.substring(0, 2).equalsIgnoreCase(\"CR\"))\n    {\n      ClubResort.rating=\"A+\";\n    }\n    else\n    {\n      ClubResort.rating=\"B+\";\n    }\n    return(ClubResort.rating);\n  }\n}\npublic class Tester3 {\n  static\n  {\n    System.out.println(\"Welcome to resort\");\n  }\n  public static void main(String[] args)\n  {\n    ClubResort club = new ClubResort();\n    System.out.println(ClubResort.resortId+\",\"+ClubResort.noOfRooms+\",\"+club.identifyResortRating());\n  }\n}",
+    "options": [
+      "Welcome, resort Id, rooms, then Cr1900,10,A+",
+      "Resort Id, rooms, Welcome, then Cr1900,10,A+",
+      "Welcome, rooms, resort Id, then Cr1900,10,A+",
+      "Welcome, then Cr1900,0,A+"
+    ],
+    "answer": "Welcome, resort Id, rooms, then Cr1900,10,A+",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Tester3's static block runs before main: Welcome to resort.\n2. new ClubResort() loads the parent first: Initializing resort Id.\n3. Then the child: Initializing no of rooms.\n4. 'Cr' matches 'CR' ignoring case, so the rating is A+."
+  },
+  {
+    "id": "obj-b17",
+    "num": "B · Q17",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "class Base\n{\n  private static int courseId=0;\n  protected static int studentId=0;\n  public Base()\n  {\n    courseId++;\n  }\n  protected void display()\n  {\n    System.out.println(courseId+\" \");\n  }\n}\nclass subClass extends Base\n{\n  private int allocationId=0;\n  public subClass()\n  {\n    studentId++;\n    allocationId++;\n  }\n  public void display()\n  {\n    System.out.println(allocationId);\n  }\n}\npublic class Demo5 {\n  public static void main(String args[])\n  {\n    Base childOne = new subClass();\n    subClass childTwo = new subClass();\n    childOne.display();\n  }\n}",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Compilation error"
+    ],
+    "answer": "1",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. childOne holds a subClass object.\n2. display() is overridden, so subClass's version runs.\n3. allocationId is an instance field, incremented once for this object: 1."
+  },
+  {
+    "id": "obj-b18",
+    "num": "B · Q18",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "An online shop has Customer, ShoppingCart and Item classes. Which relationship fits best?",
+    "options": [
+      "Customer uses Cart, Cart uses Item",
+      "Customer uses Cart, Cart has Item",
+      "Customer has Cart, Cart has Item",
+      "Customer has Cart, Cart uses Item"
+    ],
+    "answer": "Customer has Cart, Cart has Item",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. 'has a' means one object holds another as a field.\n2. A customer keeps a cart.\n3. A cart keeps items."
+  },
+  {
+    "id": "obj-b20",
+    "num": "B · Q20",
+    "cat": "OOP",
+    "isNew": true,
+    "q": "Choose the TWO incorrect statements about access modifiers.",
+    "options": [
+      "Protected members can't be accessed by a non-child class in another package",
+      "Default members can be accessed by child classes in the same package",
+      "Protected members can't be accessed by a non-child class in the same package",
+      "Default members can be accessed by child classes in a different package"
+    ],
+    "answer": "Protected members can't be accessed by a non-child class in the same package; Default members can be accessed by child classes in a different package",
+    "correctIndices": [
+      2,
+      3
+    ],
+    "explain": "1. protected = same package, plus child classes elsewhere.\n2. So a non-child in the same package CAN access it: C is wrong.\n3. default = same package only, so D is wrong."
+  },
+  {
+    "id": "obj-sa1",
+    "num": "SA · Q1",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What is the output? (each character on its own line)",
+    "code": "class Tester{\n  public static void main(String args[]){\n    char arr[]=new char[4];\n    arr[0]='A';\n    arr[1]='S';\n    arr[2]='D';\n    arr[3]='F';\n    ArrayTest.insert(arr, 4, 'J');\n    for(int index=0; index<arr.length; index++)\n    System.out.println(arr[index]);\n  }\n}\nclass ArrayTest {\n  public static void insert(char[] ar, int pos, char val){\n    for(int index=ar.length-1; index>=pos; index--) {\n      ar[index]=ar[index-1];\n    }\n    ar[pos-1]=val;\n  }\n}",
+    "options": [
+      "A S D J",
+      "A S J D",
+      "J A S D",
+      "A S D F"
+    ],
+    "answer": "A S D J",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. The loop starts at index 3 but needs index >= 4, so it never runs.\n2. ar[pos-1] = ar[3] = 'J'.\n3. F is overwritten: A S D J."
+  },
+  {
+    "id": "obj-sa2",
+    "num": "SA · Q2",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What does the list display?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    LinkedList list = new LinkedList();\n    list.addAtEnd(\"11\");\n    list.addAtEnd(\"13\");\n    list.addAtEnd(\"18\");\n    list.addAtEnd(\"34\");\n    list.addAtEnd(\"46\");\n    operate(list);\n    list.display();\n  }\n  public static void operate(LinkedList list) {\n    Node temp = list.getHead();\n    while (temp.getNext().getNext() != null) {\n      temp.setData(temp.getNext().getData());\n      temp = temp.getNext();\n    }\n  }\n}",
+    "options": [
+      "11,13,18,34,46",
+      "13,18,34,34,46",
+      "13,18,34,46,46",
+      "13,18,34,46"
+    ],
+    "answer": "13,18,34,34,46",
+    "correctIndices": [
+      1
+    ],
+    "explain": "1. The loop copies the next node's value into the current node.\n2. Node 1 = 13, node 2 = 18, node 3 = 34.\n3. It stops at node 4, so nodes 4 and 5 stay 34 and 46.\nNote: the PDF says the list is unchanged, which is wrong."
+  },
+  {
+    "id": "obj-sa3",
+    "num": "SA · Q3",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What does the stack display (top to bottom)?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    Stack stack = new Stack(10);\n    stack.push(18);\n    stack.push(10);\n    stack.push(24);\n    stack.push(56);\n    stack.push(27);\n    operate(stack);\n    stack.display();\n  }\n  public static void operate(Stack stack) {\n    for (int i = 0; i <= 2; i++) {\n      if (stack.pop() % 3 == 0) {\n        int temp = stack.pop();\n        stack.push(++temp);\n        stack.push(++temp);\n      }\n    }\n  }\n}",
+    "options": [
+      "26,25,10,18",
+      "27,56,24,10,18",
+      "58,57,24,10,18",
+      "25,26,10,18"
+    ],
+    "answer": "26,25,10,18",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Pop 27 (divisible by 3): pop 56, push 57 and 58.\n2. Next pop 58: not divisible, nothing else.\n3. Pop 57: pop 24, push 25 and 26.\n4. Top to bottom: 26, 25, 10, 18."
+  },
+  {
+    "id": "obj-sa4",
+    "num": "SA · Q4",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    Stack stack = new Stack(10);\n    stack.push(11);\n    stack.push(19);\n    stack.push(18);\n    stack.push(20);\n    stack.push(15);\n    stack.push(13);\n    stack.push(17);\n    System.out.println(operate(stack));\n  }\n  public static int operate(Stack stack) {\n    int value = 0;\n    while (!stack.isEmpty()) {\n      if (stack.peek() % 2 != 0) {\n        value += stack.pop();\n        stack.pop();\n      } else {\n        stack.pop();\n      }\n    }\n    return value;\n  }\n}",
+    "options": [
+      "51",
+      "32",
+      "62",
+      "113"
+    ],
+    "answer": "51",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Odd on top: add it, then pop one more without adding.\n2. 17 (drop 13), 15 (drop 20).\n3. 18 is even: just pop. Then 19 (drop 11).\n4. 17 + 15 + 19 = 51."
+  },
+  {
+    "id": "obj-sa5",
+    "num": "SA · Q5",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What does the queue display?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    Queue queue = new Queue(10);\n    operate(queue);\n    queue.display();\n  }\n  public static void operate(Queue queue) {\n    int[] numbers = {12, 18, 17, 16, 28, 34, 36};\n    int count = 6;\n    for (int number : numbers) {\n      if (count == 0) {\n        break;\n      }\n      if (number % count == 0) {\n        queue.enqueue(number);\n      }\n      --count;\n    }\n  }\n}",
+    "options": [
+      "12, 28, 34",
+      "12, 18, 28",
+      "12, 28, 34, 36",
+      "12, 16, 28"
+    ],
+    "answer": "12, 28, 34",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. count starts at 6 and drops by 1 each loop.\n2. 12%6 = 0 (add). 18%5, 17%4, 16%3 are not 0.\n3. 28%2 = 0 and 34%1 = 0 (add).\n4. count is 0, so the loop breaks before 36.\nNote: the PDF gives no answer for this one."
+  },
+  {
+    "id": "obj-sa9",
+    "num": "SA · Q9",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "How many times is 'Infosys' printed?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    List<Integer> elements = new LinkedList<Integer>();\n    elements.add(10);\n    elements.add(12);\n    elements.add(33);\n    elements.add(44);\n    elements.add(75);\n    elements.add(67);\n    int temp = 0;\n    int sum = 0;\n    for (int element : elements) {\n      temp = element;\n      while (temp != 0) {\n        sum += temp % 10;\n        temp = temp / 10;\n      }\n      if (sum % 2 == 0) {\n        System.out.println(\"Infosys\");\n      }\n    }\n  }\n}",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "4",
+    "correctIndices": [
+      2
+    ],
+    "explain": "1. sum is never reset, so digit totals build up.\n2. After each number: 1, 4, 10, 18, 30, 43.\n3. Even totals are 4, 10, 18, 30: four times.\nNote: the PDF gives no answer for this one."
+  },
+  {
+    "id": "obj-sa11",
+    "num": "SA · Q11",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String[] args) {\n    Set<String> treeSet = new TreeSet<String>();\n    treeSet.add(new String(\"A\"));\n    treeSet.add(new String(\"B\"));\n    treeSet.add(new String(\"C\"));\n    treeSet.add(new String(\"C\"));\n    treeSet.add(new String(\"E\"));\n    treeSet.add(new String(\"D\"));\n    treeSet.add(new String(\"a\"));\n    treeSet.add(new String(\"F\"));\n    Object[] elements = treeSet.toArray();\n    for (Object element : elements)\n    System.out.print(element + \" \");\n  }\n}",
+    "options": [
+      "A B C D E F a",
+      "a A B C D E F",
+      "A B C C E D a F",
+      "A B C E D a F"
+    ],
+    "answer": "A B C D E F a",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. TreeSet removes duplicates (one C).\n2. It sorts by character code.\n3. Capitals come before lowercase, so 'a' is last."
+  },
+  {
+    "id": "obj-sa12",
+    "num": "SA · Q12",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "Which entries are printed? (HashMap order may differ.)",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    Map<String, Integer> studentDetails = new HashMap<String, Integer>();\n    studentDetails.put(\"Max\", 337);\n    studentDetails.put(\"Stocks\", 480);\n    studentDetails.put(\"Malinda\", 570);\n    studentDetails.put(\"Mathew\", 640);\n    studentDetails.put(\"Max\", 340);\n    if (studentDetails.replace(\"stocks\", 480, 650)) {\n      studentDetails.remove(\"Max\");\n    } else {\n      studentDetails.put(\"Sam\", 490);\n    }\n    System.out.println(studentDetails);\n  }\n}",
+    "options": [
+      "Max=340, Stocks=480, Malinda=570, Mathew=640, Sam=490",
+      "Stocks=650, Malinda=570, Mathew=640",
+      "Max=337, Stocks=480, Malinda=570, Mathew=640, Sam=490",
+      "Max=340, Stocks=650, Malinda=570, Mathew=640"
+    ],
+    "answer": "Max=340, Stocks=480, Malinda=570, Mathew=640, Sam=490",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Putting 'Max' again replaces 337 with 340.\n2. replace(\"stocks\", ...) fails: keys are case-sensitive.\n3. So else runs and adds Sam=490."
+  },
+  {
+    "id": "obj-sa13",
+    "num": "SA · Q13",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    Map<Integer, Integer> hashMap = new HashMap<Integer, Integer>();\n    for (int counter1 = 0; counter1 <= 5; counter1++) {\n      for (int counter2 = 5; counter2 >= 1; counter2--) {\n        hashMap.put(counter1, counter2);\n      }\n    }\n    System.out.println(hashMap);\n  }\n}",
+    "options": [
+      "{0=1, 1=1, 2=1, 3=1, 4=1, 5=1}",
+      "{0=5, 1=5, 2=5, 3=5, 4=5, 5=5}",
+      "{0=1, 1=2, 2=3, 3=4, 4=5}",
+      "{5=1}"
+    ],
+    "answer": "{0=1, 1=1, 2=1, 3=1, 4=1, 5=1}",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. Each key counter1 is written five times.\n2. put replaces the old value.\n3. The last counter2 is 1, so every key maps to 1."
+  },
+  {
+    "id": "obj-sa14",
+    "num": "SA · Q14",
+    "cat": "DSA",
+    "isNew": true,
+    "q": "What is printed (one per line)?",
+    "code": "public class Tester {\n  public static void main(String[] args) {\n    Deque<String> brands = new ArrayDeque<String>();\n    brands.add(\"Apple\");\n    brands.add(\"Samsung\");\n    brands.add(\"One Plus\");\n    brands.add(\"Nokia\");\n    brands.add(\"Blueberry\");\n    brands.poll();\n    brands.add(\"Microsoft\");\n    brands.element();\n    brands.peek();\n    brands.remove();\n    for (String brand : brands) {\n      System.out.println(brand);\n    }\n  }\n}",
+    "options": [
+      "One Plus, Nokia, Blueberry, Microsoft",
+      "Samsung, One Plus, Nokia, Blueberry",
+      "Nokia, Blueberry, Microsoft",
+      "Apple, One Plus, Nokia, Microsoft"
+    ],
+    "answer": "One Plus, Nokia, Blueberry, Microsoft",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. poll() removes Apple.\n2. element() and peek() only look.\n3. remove() removes Samsung.\n4. Four names remain."
+  },
+  {
+    "id": "obj-sa10",
+    "num": "SA · Q10",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String[] args) {\n    Set<String> linkedHashSet = new LinkedHashSet<String>();\n    linkedHashSet.add(new String(\"A\"));\n    linkedHashSet.add(new String(\"B\"));\n    linkedHashSet.add(new String(\"C\"));\n    linkedHashSet.add(new String(\"C\"));\n    linkedHashSet.add(new String(\"E\"));\n    linkedHashSet.add(new String(\"D\"));\n    linkedHashSet.add(new String(\"E\"));\n    linkedHashSet.add(null);\n    linkedHashSet.add(new String(\"E\"));\n    Object[] elements = linkedHashSet.toArray();\n    for (Object element : elements)\n    System.out.print(element + \" \");\n  }\n}",
+    "options": [
+      "A B C E D null",
+      "A B C D E null",
+      "A B C C E D E null E",
+      "Compilation error"
+    ],
+    "answer": "A B C E D null",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. LinkedHashSet keeps insertion order.\n2. Duplicates are ignored.\n3. One null is allowed.\nNote: the PDF gives no answer for this one."
+  },
+  {
+    "id": "obj-sa7",
+    "num": "SA · Q7",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String[] args) {\n    List<String> employees = new ArrayList<String>();\n    employees.add(\"Alex\");\n    employees.add(\"Tom\");\n    employees.add(\"Sam\");\n    employees.add(\"john\");\n    employees.add(\"Jack\");\n    updateEmployee(employees);\n    for (String employee : employees) {\n      System.out.print(employee + \" \");\n    }\n  }\n  public static void updateEmployee(List<String> employees) {\n    String[] newEmployees = {\"John\", \"Jack\", \"Robert\", \"Steve\"};\n    for (int counter = 0; counter <= newEmployees.length - 1; counter++) {\n      if (!employees.contains(newEmployees[counter])) {\n        employees.add(counter + 1, newEmployees[counter]);\n      }\n    }\n  }\n}",
+    "options": [
+      "Alex John Tom Robert Steve Sam john Jack",
+      "Alex Tom Sam john Jack John Robert Steve",
+      "Alex John Tom Robert Steve Sam Jack",
+      "Alex Tom Sam john Jack Robert Steve"
+    ],
+    "answer": "Alex John Tom Robert Steve Sam john Jack",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. contains() is case-sensitive, so John differs from john.\n2. John is inserted at index 1.\n3. Jack is already there.\n4. Robert goes to index 3 and Steve to index 4.\nNote: the PDF gives no answer for this one."
+  },
+  {
+    "id": "obj-sa8",
+    "num": "SA · Q8",
+    "cat": "JAVA",
+    "isNew": true,
+    "q": "What is the output?",
+    "code": "public class Tester {\n  public static void main(String args[]) {\n    List<Integer> elements = new LinkedList<Integer>();\n    elements.add(1);\n    elements.add(2);\n    elements.add(3);\n    elements.add(4);\n    elements.add(5);\n    elements.add(6);\n    elements.remove(1);\n    elements.add(3, 34);\n    elements.set(5, 15);\n    System.out.println(elements);\n  }\n}",
+    "options": [
+      "[1, 3, 4, 34, 5, 15]",
+      "[2, 3, 4, 34, 5, 15]",
+      "[1, 3, 4, 34, 15, 6]",
+      "[1, 3, 4, 34, 5, 6, 15]"
+    ],
+    "answer": "[1, 3, 4, 34, 5, 15]",
+    "correctIndices": [
+      0
+    ],
+    "explain": "1. remove(1) removes index 1 (the value 2).\n2. add(3, 34) inserts at index 3.\n3. set(5, 15) replaces the value 6.\nNote: the PDF gives no answer for this one."
   }
 ];
 
@@ -3155,7 +4616,9 @@ b = next;</code>
       points: 0,    // House points earned by Swa
       streak: 0,    // Current consecutive "Got it" streak
       bestStreak: 0,
-      theme: "light"
+      theme: "light",
+      added: {},    // ids of New Topics questions moved to Studied
+      newMiss: {}   // New Topics questions answered wrong
     };
 
     let mode = "coding";      // "coding" | "objective"
@@ -3169,6 +4632,8 @@ b = next;</code>
     let traceOpen = true;
     let roundDone = false;
     let quizPicks = new Map();     // card id -> option indices picked in this deck
+    let revealed = new Set();      // cards shown with "Revelio", not picked
+    let retryDeck = null;          // holds the full deck during a retry round
 
     const stage = document.getElementById("stage");
     const dockInner = document.getElementById("dockInner");
@@ -3180,12 +4645,19 @@ b = next;</code>
     const tabCoding = document.getElementById("tabCoding");
     const tabObjective = document.getElementById("tabObjective");
 
+    let section = "studied";   // "studied" | "new" (Objective tab)
+    let lastAdded = null;      // for Undo
+
+    function sectionCards() {
+      return OBJECTIVE_CARDS.filter(c => !!(!c.isNew || state.added[c.id]) === (section === "studied"));
+    }
+
     function getPool() {
       if (mode === "coding") return CARDS;
       if (objCategory && objCategory !== "ALL") {
-        return OBJECTIVE_CARDS.filter(c => c.cat === objCategory);
+        return sectionCards().filter(c => c.cat === objCategory);
       }
-      return OBJECTIVE_CARDS;
+      return sectionCards();
     }
 
     function loadState() {
@@ -3199,6 +4671,8 @@ b = next;</code>
           state.streak = Number.isFinite(parsed.streak) ? parsed.streak : 0;
           state.bestStreak = Number.isFinite(parsed.bestStreak) ? parsed.bestStreak : 0;
           state.theme = parsed.theme || "light";
+          state.added = parsed.added || {};
+          state.newMiss = parsed.newMiss || {};
         }
       } catch (e) {}
       applyTheme(state.theme);
@@ -3228,6 +4702,7 @@ b = next;</code>
     function getFilteredIds(filter) {
       const pool = getPool();
       if (filter === "all") return pool.map(c => c.id);
+      if (filter === "miss" && mode === "objective" && section === "new") return pool.filter(c => state.newMiss[c.id]).map(c => c.id);
       if (filter === "miss") return pool.filter(c => state.status[c.id] === "miss").map(c => c.id);
       if (filter === "ok") return pool.filter(c => state.status[c.id] === "ok").map(c => c.id);
       return pool.filter(c => c.topic === filter).map(c => c.id);
@@ -3256,6 +4731,9 @@ b = next;</code>
 
     function buildDeck(filter, shouldShuffle = false) {
       quizPicks = new Map();
+      revealed = new Set();
+      retryDeck = null;
+      lastAdded = null;
       activeFilter = filter;
       let ids = getFilteredIds(filter);
       if (shouldShuffle) ids = shuffleArray(ids);
@@ -3360,11 +4838,29 @@ b = next;</code>
       const ok = pool.filter(c => state.status[c.id] === "ok").length;
       const miss = pool.filter(c => state.status[c.id] === "miss").length;
 
-      document.getElementById("progressText").textContent = `${ok} / ${pool.length} mastered`;
+      document.getElementById("progressText").textContent = (mode === "objective" && section === "new")
+        ? `${pool.length} new to learn`
+        : `${ok} / ${pool.length} mastered`;
       document.getElementById("okCount").textContent = `✓ ${ok}`;
       document.getElementById("missCount").textContent = `↻ ${miss}`;
       document.getElementById("progOk").style.width = `${(ok / total) * 100}%`;
       document.getElementById("progMiss").style.width = `${(miss / total) * 100}%`;
+
+      // New Topics: the bar follows this visit's answers (no points here).
+      if (mode === "objective" && section === "new") {
+        const all = OBJECTIVE_CARDS.filter(c => c.isNew && (!objCategory || objCategory === "ALL" || c.cat === objCategory));
+        const tried = all.filter(c => quizPicks.has(c.id) && !revealed.has(c.id));
+        const wrong = tried.filter(c => hasWrong(c)).length;
+        const right = tried.filter(c => !hasWrong(c) && isSolved(c)).length;
+        const added = all.filter(c => state.added[c.id]).length;
+        document.getElementById("progressText").textContent = objCategory
+          ? `${right + wrong} answered · ${added} of ${all.length} added`
+          : `${pool.length} new to learn`;
+        document.getElementById("okCount").textContent = `✓ ${right}`;
+        document.getElementById("missCount").textContent = `↻ ${wrong}`;
+        document.getElementById("progOk").style.width = `${(right / (all.length || 1)) * 100}%`;
+        document.getElementById("progMiss").style.width = `${(wrong / (all.length || 1)) * 100}%`;
+      }
 
       const pill = document.getElementById("pointsPill");
       pill.textContent = `✦ ${state.points} pts`;
@@ -3410,7 +4906,8 @@ b = next;</code>
           { key: "miss", label: `Revise (${missCount})`, cls: "revise-chip" },
           { key: "ok", label: `Mastered (${okCount})` }
         ];
-        defs.forEach(d => {
+        if (section === "new") defs[1].label = `Revise (${pool.filter(c => state.newMiss[c.id]).length})`;
+        (section === "new" ? defs.slice(0, 2) : defs).forEach(d => {
           const btn = el("button", `chip ${d.cls || ""} ${activeFilter === d.key ? "active" : ""}`, d.label);
           btn.addEventListener("click", () => buildDeck(d.key, false));
           chipsRow.appendChild(btn);
@@ -3436,8 +4933,20 @@ b = next;</code>
       const wrap = el("div", "");
       const intro = el("div", "cat-intro");
       intro.appendChild(el("h2", "", "Choose Your Objective Deck"));
-      intro.appendChild(el("p", "", "Q1–Q47 + Page 34+ (Q1, Q3, Q8, Q10) · Tap a subject to start!"));
+      intro.appendChild(el("p", "", section === "new"
+        ? "Learn a question, then add it to Studied."
+        : "Questions you have studied · Tap a subject to revise!"));
       wrap.appendChild(intro);
+
+      const toggle = el("div", "chips-row");
+      toggle.style.marginBottom = "12px";
+      const total = OBJECTIVE_CARDS.filter(c => !c.isNew || state.added[c.id]).length;
+      [["studied", `Studied (${total})`], ["new", `New Topics (${OBJECTIVE_CARDS.length - total})`]].forEach(([key, label]) => {
+        const b = el("button", `chip ${section === key ? "active" : ""}`, label);
+        b.addEventListener("click", () => { section = key; render(); });
+        toggle.appendChild(b);
+      });
+      wrap.appendChild(toggle);
 
       const grid = el("div", "cat-grid");
       const metaList = [
@@ -3447,7 +4956,7 @@ b = next;</code>
       ];
 
       metaList.forEach(m => {
-        const items = OBJECTIVE_CARDS.filter(c => c.cat === m.key);
+        const items = sectionCards().filter(c => c.cat === m.key);
         const mastered = items.filter(c => state.status[c.id] === "ok").length;
         const pct = items.length ? Math.round((mastered / items.length) * 100) : 0;
 
@@ -3461,7 +4970,7 @@ b = next;</code>
 
         const right = el("div", "cat-right");
         right.appendChild(el("div", "cat-count", `${items.length} cards`));
-        right.appendChild(el("div", "cat-prog", `${mastered} mastered`));
+        right.appendChild(el("div", "cat-prog", section === "new" ? "to learn" : `${mastered} mastered`));
         const bar = el("div", "cat-mini-bar");
         const fill = el("span", "");
         fill.style.width = `${pct}%`;
@@ -3475,9 +4984,9 @@ b = next;</code>
 
       wrap.appendChild(grid);
 
-      const allBtn = el("button", "btn btn-primary", `Mix All Objective (${OBJECTIVE_CARDS.length} cards)`);
+      const allBtn = el("button", "btn btn-primary", section === "new" ? `Learn All New (${sectionCards().length})` : `Mix All Studied (${sectionCards().length} cards)`);
       allBtn.style.width = "100%";
-      allBtn.addEventListener("click", () => openObjectiveCategory("ALL", true));
+      allBtn.addEventListener("click", () => openObjectiveCategory("ALL", section === "studied"));
       wrap.appendChild(allBtn);
 
       stage.appendChild(wrap);
@@ -3583,7 +5092,23 @@ b = next;</code>
 
     function isSolved(data) {
       const picks = quizPicks.get(data.id);
-      return !!picks && data.correctIndices.every(i => picks.has(i));
+      return !!picks && (hasWrong(data) || data.correctIndices.every(i => picks.has(i)));
+    }
+
+    function hasWrong(data) {
+      return [...(quizPicks.get(data.id) || [])].some(i => !data.correctIndices.includes(i));
+    }
+
+    // Colour an option and label it, so it does not rely on colour alone.
+    function markOption(node, data, i, picks, solved) {
+      const right = data.correctIndices.includes(i);
+      const mine = picks.has(i) && !revealed.has(data.id);
+      if (right && (solved || picks.has(i))) node.classList.add("picked-ok");
+      else if (!right && picks.has(i)) node.classList.add("picked-bad");
+      let tag = "";
+      if (solved && right) tag = mine ? "✓ Your answer" : "✓ Correct answer";
+      else if (mine) tag = right ? "✓ Your answer" : "✗ Your answer";
+      if (tag) node.appendChild(el("span", "mcq-tag", tag));
     }
 
     // Score an objective question the moment an option is tapped.
@@ -3597,13 +5122,13 @@ b = next;</code>
 
       let gained = false;
       if (!data.correctIndices.includes(i)) {
-        if (!hadWrong) {
+        if (!hadWrong && !retryDeck) {
           state.status[data.id] = "miss";
           state.misses[data.id] = (state.misses[data.id] || 0) + 1;
           state.streak = 0;
           saveState();
         }
-      } else if (isSolved(data) && !hadWrong && state.status[data.id] !== "ok") {
+      } else if (isSolved(data) && !hasWrong(data) && !retryDeck && state.status[data.id] !== "ok") {
         state.status[data.id] = "ok";
         state.streak = (state.streak || 0) + 1;
         if (state.streak > state.bestStreak) state.bestStreak = state.streak;
@@ -3626,16 +5151,158 @@ b = next;</code>
         flipped = false;
         showHint = false;
       } else {
-        roundDone = true;
+        const missed = retryDeck ? [] : missedThisRound();
+        if (missed.length) {
+          retryDeck = deck;
+          deck = shuffleArray(missed);
+          quizPicks = new Map();
+          revealed = new Set();
+          index = 0;
+          flipped = false;
+        } else {
+          if (retryDeck) { deck = retryDeck; retryDeck = null; }
+          roundDone = true;
+        }
       }
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function missedThisRound() {
+      return deck.filter(id => quizPicks.has(id) && hasWrong(getCardById(id)));
+    }
+
     function nextQuestionButton() {
-      const btn = el("button", "btn btn-primary", index + 1 < deck.length ? "Next →" : "Finish ✨");
+      const missed = retryDeck ? 0 : missedThisRound().length;
+      const last = missed ? `Retry missed (${missed}) →` : "Finish ✨";
+      const btn = el("button", "btn btn-primary", index + 1 < deck.length ? "Next →" : last);
       btn.addEventListener("click", goNextQuestion);
       return btn;
+    }
+
+    function addToStudied(id) {
+      state.added[id] = true;
+      const wasMiss = !!state.newMiss[id];
+      if (wasMiss) {
+        delete state.newMiss[id];
+        state.status[id] = "miss";
+        state.misses[id] = (state.misses[id] || 0) + 1;
+      }
+      saveState();
+      const at = deck.indexOf(id);
+      deck.splice(at, 1);
+      index = Math.max(0, Math.min(at, deck.length - 1));
+      lastAdded = { id, at, wasMiss };
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function undoAdd() {
+      const { id, at, wasMiss } = lastAdded;
+      if (wasMiss) state.newMiss[id] = true;
+      delete state.added[id];
+      delete state.status[id];
+      delete state.misses[id];
+      saveState();
+      deck.splice(at, 0, id);
+      index = at;
+      lastAdded = null;
+      render();
+    }
+
+    // New Topics: answer and reason are shown straight away, with an Add button.
+    function renderNew() {
+      dockInner.className = "dock-inner";
+      dockInner.innerHTML = "";
+
+      if (lastAdded) {
+        const bar = el("button", "chip", "✓ Added to Studied · Tap to Undo");
+        bar.style.cssText = "width:100%;margin-bottom:10px";
+        bar.addEventListener("click", undoAdd);
+        stage.appendChild(bar);
+      }
+
+      const card = el("div", "card");
+      if (quizPicks.size) card.style.animation = "none";
+      if (!deck.length) {
+        navRow.classList.add("hidden");
+        card.appendChild(el("p", "", activeFilter === "miss" ? "Nothing to revise here. Tap the subject chip to see all new questions." : "Nothing new left here. Switch to Studied to revise."));
+        stage.appendChild(card);
+        return;
+      }
+
+      navRow.classList.remove("hidden");
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index >= deck.length - 1;
+
+      const data = getCardById(deck[index]);
+      const picks = quizPicks.get(data.id) || new Set();
+      const solved = isSolved(data);
+      const meta = el("div", "card-meta");
+      const left = el("div", "meta-left");
+      left.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat));
+      left.appendChild(el("span", "badge", data.num));
+      meta.appendChild(left);
+      meta.appendChild(el("span", "counter", `${index + 1} of ${deck.length}`));
+      card.appendChild(meta);
+      card.appendChild(el("p", "obj-qtext", data.q));
+      if (data.code) card.appendChild(codeBlock(data.code));
+
+      if (!solved) card.appendChild(el("div", "mcq-hint", "Pick your answer first"));
+      const list = el("div", "mcq-list");
+      data.options.forEach((text, i) => {
+        let cls = "mcq-opt";
+        const row = el("button", cls);
+        row.appendChild(el("span", "mcq-letter", "ABCDE"[i]));
+        row.appendChild(el("span", "", text));
+        markOption(row, data, i, picks, solved);
+        row.addEventListener("click", () => {
+          if (isSolved(data)) return;
+          picks.add(i);
+          quizPicks.set(data.id, picks);
+          if (data.correctIndices.includes(i)) delete state.newMiss[data.id];
+          else state.newMiss[data.id] = true;
+          saveState();
+          render();
+        });
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+
+      if (solved) {
+        const why = el("div", "obj-explain");
+        why.style.marginTop = "12px";
+        why.appendChild(el("strong", "", "Owl explanation:\n"));
+        why.appendChild(document.createTextNode(data.explain));
+        card.appendChild(why);
+      }
+      stage.appendChild(card);
+
+      const add = el("button", "btn btn-primary", "➕ Add to Studied");
+      add.addEventListener("click", () => addToStudied(data.id));
+      const reveal = el("button", "btn btn-primary", "Revelio Answer ✨");
+      reveal.addEventListener("click", () => {
+        revealed.add(data.id);
+        quizPicks.set(data.id, new Set([...picks, ...data.correctIndices]));
+        render();
+      });
+      dockInner.appendChild(solved ? add : reveal);
+    }
+
+    function hangIndent(node, text, base) {
+      const spaces = text.length - text.trimStart().length;
+      node.style.paddingLeft = `calc(${base} + ${spaces + 2}ch)`;
+      node.style.textIndent = "-2ch";
+    }
+
+    function codeBlock(code) {
+      const box = el("div", "obj-code");
+      code.split("\n").forEach(text => {
+        const line = el("div", "", text.trimStart() || "\u00a0");
+        hangIndent(line, text, "0px");
+        box.appendChild(line);
+      });
+      return box;
     }
 
     function renderObjectiveFront(data) {
@@ -3658,7 +5325,7 @@ b = next;</code>
       card.appendChild(meta);
 
       card.appendChild(el("p", "obj-qtext", data.q));
-      if (data.code) card.appendChild(el("pre", "obj-code", data.code));
+      if (data.code) card.appendChild(codeBlock(data.code));
 
       const multi = data.correctIndices.length > 1;
       card.appendChild(el("div", "mcq-hint", multi ? `Tap to test yourself (${data.correctIndices.length} correct answers)` : "Tap an option to test yourself"));
@@ -3667,12 +5334,10 @@ b = next;</code>
       const letters = ["A", "B", "C", "D", "E"];
       data.options.forEach((optText, i) => {
         let cls = "mcq-opt";
-        if (picks.has(i)) {
-          cls += data.correctIndices.includes(i) ? " picked-ok" : " picked-bad";
-        }
         const optBtn = el("button", cls);
         optBtn.appendChild(el("span", "mcq-letter", letters[i] || String(i + 1)));
         optBtn.appendChild(el("span", "", optText));
+        markOption(optBtn, data, i, picks, solved);
         optBtn.addEventListener("click", () => pickOption(data, i));
         list.appendChild(optBtn);
       });
@@ -3687,6 +5352,7 @@ b = next;</code>
         card.appendChild(why);
       }
 
+      if (retryDeck) stage.appendChild(el("div", "mcq-hint", "Retry round: questions you missed"));
       stage.appendChild(card);
 
       dockInner.className = "dock-inner";
@@ -3851,7 +5517,8 @@ b = next;</code>
       const codeWrap = el("div", "code-wrap");
       const lines = codeView === "core" ? data.core : data.full;
       lines.forEach(line => {
-        const div = el("div", `code-line ${line.type}`, line.type === "blank" ? " " : line.text);
+        const div = el("div", `code-line ${line.type}`, line.type === "blank" ? " " : line.text.trimStart());
+        if (line.type !== "blank") hangIndent(div, line.text, "12px");
         codeWrap.appendChild(div);
       });
       card.appendChild(codeWrap);
@@ -3939,6 +5606,11 @@ b = next;</code>
         return;
       }
 
+      if (mode === "objective" && section === "new") {
+        renderNew();
+        return;
+      }
+
       if (deck.length === 0) {
         renderEmptyState();
         return;
@@ -4002,6 +5674,7 @@ b = next;</code>
       if (!confirm("Reset Swa's mastered counts, revise counts, and House Points for all tabs?")) return;
       state.status = {};
       state.misses = {};
+      state.newMiss = {};
       state.points = 0;
       state.streak = 0;
       state.bestStreak = 0;
