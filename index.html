@@ -1372,6 +1372,7 @@
     .cat-icon.java { background: var(--var-bg); }
     .cat-icon.oop { background: var(--logic-bg); }
     .cat-icon.dsa { background: var(--ok-bg); }
+    .cat-icon.self-assess { background: var(--gold-soft); }
 
     .cat-name {
       font-family: "Cinzel", Georgia, serif;
@@ -1578,6 +1579,7 @@
     .obj-cat-badge.java { background: var(--var-bg); color: var(--var-ink); }
     .obj-cat-badge.oop { background: var(--logic-bg); color: var(--logic-ink); }
     .obj-cat-badge.dsa { background: var(--ok-bg); color: var(--ok-ink); }
+    .obj-cat-badge.self-assess { background: var(--gold-soft); color: var(--var-ink); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
 
     .chip.back-chip {
       background: var(--gold-soft);
@@ -4341,8 +4343,7 @@ b = next;</code>
   {
     "id": "obj-sa1",
     "num": "SA · Q1",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output? (each character on its own line)",
     "code": "class Tester{\n  public static void main(String args[]){\n    char arr[]=new char[4];\n    arr[0]='A';\n    arr[1]='S';\n    arr[2]='D';\n    arr[3]='F';\n    ArrayTest.insert(arr, 4, 'J');\n    for(int index=0; index<arr.length; index++)\n    System.out.println(arr[index]);\n  }\n}\nclass ArrayTest {\n  public static void insert(char[] ar, int pos, char val){\n    for(int index=ar.length-1; index>=pos; index--) {\n      ar[index]=ar[index-1];\n    }\n    ar[pos-1]=val;\n  }\n}",
     "options": [
@@ -4360,8 +4361,7 @@ b = next;</code>
   {
     "id": "obj-sa2",
     "num": "SA · Q2",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What does the list display?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    LinkedList list = new LinkedList();\n    list.addAtEnd(\"11\");\n    list.addAtEnd(\"13\");\n    list.addAtEnd(\"18\");\n    list.addAtEnd(\"34\");\n    list.addAtEnd(\"46\");\n    operate(list);\n    list.display();\n  }\n  public static void operate(LinkedList list) {\n    Node temp = list.getHead();\n    while (temp.getNext().getNext() != null) {\n      temp.setData(temp.getNext().getData());\n      temp = temp.getNext();\n    }\n  }\n}",
     "options": [
@@ -4379,8 +4379,7 @@ b = next;</code>
   {
     "id": "obj-sa3",
     "num": "SA · Q3",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What does the stack display (top to bottom)?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    Stack stack = new Stack(10);\n    stack.push(18);\n    stack.push(10);\n    stack.push(24);\n    stack.push(56);\n    stack.push(27);\n    operate(stack);\n    stack.display();\n  }\n  public static void operate(Stack stack) {\n    for (int i = 0; i <= 2; i++) {\n      if (stack.pop() % 3 == 0) {\n        int temp = stack.pop();\n        stack.push(++temp);\n        stack.push(++temp);\n      }\n    }\n  }\n}",
     "options": [
@@ -4398,8 +4397,7 @@ b = next;</code>
   {
     "id": "obj-sa4",
     "num": "SA · Q4",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    Stack stack = new Stack(10);\n    stack.push(11);\n    stack.push(19);\n    stack.push(18);\n    stack.push(20);\n    stack.push(15);\n    stack.push(13);\n    stack.push(17);\n    System.out.println(operate(stack));\n  }\n  public static int operate(Stack stack) {\n    int value = 0;\n    while (!stack.isEmpty()) {\n      if (stack.peek() % 2 != 0) {\n        value += stack.pop();\n        stack.pop();\n      } else {\n        stack.pop();\n      }\n    }\n    return value;\n  }\n}",
     "options": [
@@ -4417,8 +4415,7 @@ b = next;</code>
   {
     "id": "obj-sa5",
     "num": "SA · Q5",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What does the queue display?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    Queue queue = new Queue(10);\n    operate(queue);\n    queue.display();\n  }\n  public static void operate(Queue queue) {\n    int[] numbers = {12, 18, 17, 16, 28, 34, 36};\n    int count = 6;\n    for (int number : numbers) {\n      if (count == 0) {\n        break;\n      }\n      if (number % count == 0) {\n        queue.enqueue(number);\n      }\n      --count;\n    }\n  }\n}",
     "options": [
@@ -4436,8 +4433,7 @@ b = next;</code>
   {
     "id": "obj-sa9",
     "num": "SA · Q9",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "How many times is 'Infosys' printed?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    List<Integer> elements = new LinkedList<Integer>();\n    elements.add(10);\n    elements.add(12);\n    elements.add(33);\n    elements.add(44);\n    elements.add(75);\n    elements.add(67);\n    int temp = 0;\n    int sum = 0;\n    for (int element : elements) {\n      temp = element;\n      while (temp != 0) {\n        sum += temp % 10;\n        temp = temp / 10;\n      }\n      if (sum % 2 == 0) {\n        System.out.println(\"Infosys\");\n      }\n    }\n  }\n}",
     "options": [
@@ -4455,8 +4451,7 @@ b = next;</code>
   {
     "id": "obj-sa11",
     "num": "SA · Q11",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String[] args) {\n    Set<String> treeSet = new TreeSet<String>();\n    treeSet.add(new String(\"A\"));\n    treeSet.add(new String(\"B\"));\n    treeSet.add(new String(\"C\"));\n    treeSet.add(new String(\"C\"));\n    treeSet.add(new String(\"E\"));\n    treeSet.add(new String(\"D\"));\n    treeSet.add(new String(\"a\"));\n    treeSet.add(new String(\"F\"));\n    Object[] elements = treeSet.toArray();\n    for (Object element : elements)\n    System.out.print(element + \" \");\n  }\n}",
     "options": [
@@ -4474,8 +4469,7 @@ b = next;</code>
   {
     "id": "obj-sa12",
     "num": "SA · Q12",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "Which entries are printed? (HashMap order may differ.)",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    Map<String, Integer> studentDetails = new HashMap<String, Integer>();\n    studentDetails.put(\"Max\", 337);\n    studentDetails.put(\"Stocks\", 480);\n    studentDetails.put(\"Malinda\", 570);\n    studentDetails.put(\"Mathew\", 640);\n    studentDetails.put(\"Max\", 340);\n    if (studentDetails.replace(\"stocks\", 480, 650)) {\n      studentDetails.remove(\"Max\");\n    } else {\n      studentDetails.put(\"Sam\", 490);\n    }\n    System.out.println(studentDetails);\n  }\n}",
     "options": [
@@ -4493,8 +4487,7 @@ b = next;</code>
   {
     "id": "obj-sa13",
     "num": "SA · Q13",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    Map<Integer, Integer> hashMap = new HashMap<Integer, Integer>();\n    for (int counter1 = 0; counter1 <= 5; counter1++) {\n      for (int counter2 = 5; counter2 >= 1; counter2--) {\n        hashMap.put(counter1, counter2);\n      }\n    }\n    System.out.println(hashMap);\n  }\n}",
     "options": [
@@ -4512,8 +4505,7 @@ b = next;</code>
   {
     "id": "obj-sa14",
     "num": "SA · Q14",
-    "cat": "DSA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is printed (one per line)?",
     "code": "public class Tester {\n  public static void main(String[] args) {\n    Deque<String> brands = new ArrayDeque<String>();\n    brands.add(\"Apple\");\n    brands.add(\"Samsung\");\n    brands.add(\"One Plus\");\n    brands.add(\"Nokia\");\n    brands.add(\"Blueberry\");\n    brands.poll();\n    brands.add(\"Microsoft\");\n    brands.element();\n    brands.peek();\n    brands.remove();\n    for (String brand : brands) {\n      System.out.println(brand);\n    }\n  }\n}",
     "options": [
@@ -4531,8 +4523,7 @@ b = next;</code>
   {
     "id": "obj-sa10",
     "num": "SA · Q10",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String[] args) {\n    Set<String> linkedHashSet = new LinkedHashSet<String>();\n    linkedHashSet.add(new String(\"A\"));\n    linkedHashSet.add(new String(\"B\"));\n    linkedHashSet.add(new String(\"C\"));\n    linkedHashSet.add(new String(\"C\"));\n    linkedHashSet.add(new String(\"E\"));\n    linkedHashSet.add(new String(\"D\"));\n    linkedHashSet.add(new String(\"E\"));\n    linkedHashSet.add(null);\n    linkedHashSet.add(new String(\"E\"));\n    Object[] elements = linkedHashSet.toArray();\n    for (Object element : elements)\n    System.out.print(element + \" \");\n  }\n}",
     "options": [
@@ -4550,8 +4541,7 @@ b = next;</code>
   {
     "id": "obj-sa7",
     "num": "SA · Q7",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String[] args) {\n    List<String> employees = new ArrayList<String>();\n    employees.add(\"Alex\");\n    employees.add(\"Tom\");\n    employees.add(\"Sam\");\n    employees.add(\"john\");\n    employees.add(\"Jack\");\n    updateEmployee(employees);\n    for (String employee : employees) {\n      System.out.print(employee + \" \");\n    }\n  }\n  public static void updateEmployee(List<String> employees) {\n    String[] newEmployees = {\"John\", \"Jack\", \"Robert\", \"Steve\"};\n    for (int counter = 0; counter <= newEmployees.length - 1; counter++) {\n      if (!employees.contains(newEmployees[counter])) {\n        employees.add(counter + 1, newEmployees[counter]);\n      }\n    }\n  }\n}",
     "options": [
@@ -4569,8 +4559,7 @@ b = next;</code>
   {
     "id": "obj-sa8",
     "num": "SA · Q8",
-    "cat": "JAVA",
-    "isNew": true,
+    "cat": "SELF-ASSESS",
     "q": "What is the output?",
     "code": "public class Tester {\n  public static void main(String args[]) {\n    List<Integer> elements = new LinkedList<Integer>();\n    elements.add(1);\n    elements.add(2);\n    elements.add(3);\n    elements.add(4);\n    elements.add(5);\n    elements.add(6);\n    elements.remove(1);\n    elements.add(3, 34);\n    elements.set(5, 15);\n    System.out.println(elements);\n  }\n}",
     "options": [
@@ -4792,11 +4781,14 @@ b = next;</code>
     let lastAdded = null;      // for Undo
 
     function sectionCards() {
-      return OBJECTIVE_CARDS.filter(c => !!(!c.isNew || state.added[c.id]) === (section === "studied"));
+      return OBJECTIVE_CARDS.filter(c => c.cat !== "SELF-ASSESS" && !!(!c.isNew || state.added[c.id]) === (section === "studied"));
     }
 
     function getPool() {
       if (mode === "coding") return CARDS;
+      if (objCategory === "SELF-ASSESS") {
+        return OBJECTIVE_CARDS.filter(c => c.cat === "SELF-ASSESS");
+      }
       if (objCategory && objCategory !== "ALL") {
         return sectionCards().filter(c => c.cat === objCategory);
       }
@@ -4873,6 +4865,7 @@ b = next;</code>
     }
 
     function openObjectiveCategory(cat, shouldShuffle = false) {
+      if (cat === "SELF-ASSESS") section = "studied";
       objCategory = cat;
       buildDeck("all", shouldShuffle);
     }
@@ -5050,7 +5043,7 @@ b = next;</code>
         chipsRow.appendChild(backChip);
 
         const defs = [
-          { key: "all", label: `${objCategory === "ALL" ? "All" : objCategory} (${pool.length})` },
+          { key: "all", label: `${objCategory === "ALL" ? "All" : objCategory === "SELF-ASSESS" ? "Self-Assess" : objCategory} (${pool.length})` },
           { key: "miss", label: `Revise (${missCount})`, cls: "revise-chip" },
           { key: "ok", label: `Mastered (${okCount})` }
         ];
@@ -5088,8 +5081,9 @@ b = next;</code>
 
       const toggle = el("div", "chips-row");
       toggle.style.marginBottom = "12px";
-      const total = OBJECTIVE_CARDS.filter(c => !c.isNew || state.added[c.id]).length;
-      [["studied", `Studied (${total})`], ["new", `New Topics (${OBJECTIVE_CARDS.length - total})`]].forEach(([key, label]) => {
+      const nonSA = OBJECTIVE_CARDS.filter(c => c.cat !== "SELF-ASSESS");
+      const total = nonSA.filter(c => !c.isNew || state.added[c.id]).length;
+      [["studied", `Studied (${total})`], ["new", `New Topics (${nonSA.length - total})`]].forEach(([key, label]) => {
         const b = el("button", `chip ${section === key ? "active" : ""}`, label);
         b.addEventListener("click", () => { section = key; render(); });
         toggle.appendChild(b);
@@ -5129,6 +5123,30 @@ b = next;</code>
         btn.addEventListener("click", () => openObjectiveCategory(m.key, false));
         grid.appendChild(btn);
       });
+
+      // Dedicated Self-Assess card (pages 56–63, always visible, zero duplicates)
+      const saItems = OBJECTIVE_CARDS.filter(c => c.cat === "SELF-ASSESS");
+      const saMastered = saItems.filter(c => state.status[c.id] === "ok").length;
+      const saPct = saItems.length ? Math.round((saMastered / saItems.length) * 100) : 0;
+      const saBtn = el("button", "cat-card");
+      saBtn.style.borderColor = "var(--border-gold)";
+      const saLeft = el("div", "cat-left");
+      saLeft.appendChild(el("div", "cat-icon self-assess", "📝"));
+      const saInfo = el("div", "");
+      saInfo.appendChild(el("div", "cat-name", "Self-Assess"));
+      saInfo.appendChild(el("div", "cat-desc", "PDF p.56–63 Self-Assessment Qs (unique, no duplicates)"));
+      saLeft.appendChild(saInfo);
+      const saRight = el("div", "cat-right");
+      saRight.appendChild(el("div", "cat-count", `${saItems.length} cards`));
+      saRight.appendChild(el("div", "cat-prog", `${saMastered} mastered`));
+      const saBar = el("div", "cat-mini-bar");
+      const saFill = el("span", "");
+      saFill.style.width = `${saPct}%`;
+      saBar.appendChild(saFill);
+      saRight.appendChild(saBar);
+      saBtn.append(saLeft, saRight);
+      saBtn.addEventListener("click", () => openObjectiveCategory("SELF-ASSESS", false));
+      grid.appendChild(saBtn);
 
       wrap.appendChild(grid);
 
@@ -5388,7 +5406,7 @@ b = next;</code>
       const solved = isSolved(data);
       const meta = el("div", "card-meta");
       const left = el("div", "meta-left");
-      left.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat));
+      left.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat === "SELF-ASSESS" ? "Self-Assess" : data.cat));
       left.appendChild(el("span", "badge", data.num));
       meta.appendChild(left);
       meta.appendChild(el("span", "counter", `${index + 1} of ${deck.length}`));
@@ -5519,7 +5537,7 @@ b = next;</code>
 
       const header = el("div", "back-header");
       const badgeWrap = el("div", "meta-left");
-      badgeWrap.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat));
+      badgeWrap.appendChild(el("span", `obj-cat-badge ${data.cat.toLowerCase()}`, data.cat === "SELF-ASSESS" ? "Self-Assess" : data.cat));
       badgeWrap.appendChild(el("span", "badge", data.num));
       header.appendChild(badgeWrap);
 
